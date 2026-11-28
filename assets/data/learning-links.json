@@ -8,5 +8,6 @@
   "windows": "windows-learning-path",
   "tutorial": "lab-learning-path",
   "troubleshoot": "troubleshoot-learning-path",
-  "guide": "learning-paths"
+  "guide": "learning-paths",
+  "sql": "sql-learning-path"
 }

@@ -69,6 +69,7 @@
 - 排障页面按“现象 → 快速定位 → 常见根因 → 修复 → 相关命令”组织,面向**具体报错或故障现象**,而不是介绍某个工具。
 - 中间件页面沿用 DevOps 工具速查风格:服务端启动/配置 + 真实坑点,命令与配置片段都用 ` ```shell ` 围栏。
 - AI 与 MLOps 页面沿用工具速查风格:安装/启动/调用 + 显存、并发、版本差异等真实坑点。涉及 GPU 的页面要写明显存估算、可见设备和驱动兼容性;涉及推理服务的页面要写清上下文长度、并发和健康检查。
+- SQL 页面沿用内容型写法:先给可执行示例,再讲易错点;示例默认 MySQL 8.0,PostgreSQL/SQLite 差异只放在“方言差异”或注释里。`UPDATE`/`DELETE` 要写“先 SELECT 验证 → 事务内执行 → 复核 → ROLLBACK/COMMIT”;`CREATE/ALTER/TRUNCATE/DROP` 必须说明 DDL 隐式提交、不能用 `ROLLBACK` 撤销。
 - Windows 页面沿用 Linux 紧凑速查风格(40–120 行),CMD 提示符写 `C:\>`,PowerShell 页写 `PS C:\>`;危险命令(`diskpart clean`、`bcdedit`、`reg delete`、`wbadmin`)必须在示例前写影响范围与恢复方式。
 - macOS 页面沿用紧凑速查风格,提示符写 `%`;要标注 BSD 与 GNU 选项差异,以及 Apple Silicon/Intel、macOS 版本差异。危险命令(`csrutil disable`、`diskutil eraseDisk`、`launchctl unload -w`)必须在示例前写影响范围与恢复方式。
 - PowerShell cmdlet 页面使用官方大小写作为文件名与标题(如 `Get-ChildItem.md`);示例默认兼容 Windows PowerShell 5.1,7.x 差异单独标注,不默认展示跳过证书校验或关闭执行策略的参数。
@@ -192,9 +193,9 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 
 页面可以在分支间迁移，更新 `categories.json` 与站内链接即可。
 
-## 新增页面必须归类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office)
+## 新增页面必须归类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL)
 
-十一个分支都已接入二级分类,页面必须在对应文件里归类:
+十二个分支都已接入二级分类,页面必须在对应文件里归类:
 
 - `command/linux/categories.json`:16 个分类、862 条
 - `command/windows/categories.json`:6 个分类、93 条
@@ -202,11 +203,12 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 - `command/k8s/categories.json`:12 个分类、274 条
 - `command/devops/categories.json`:10 个分类、97 条
 - `command/troubleshoot/categories.json`:10 个分类、170 条
-- `command/guide/categories.json`:12 个分类、201 条
+- `command/guide/categories.json`:12 个分类、203 条
 - `command/middleware/categories.json`:11 个分类、71 条
 - `command/tutorial/categories.json`:3 个分类、90 条
 - `command/ai/categories.json`:7 个分类、146 条
 - `command/office/categories.json`:6 个分类、35 条
+- `command/sql/categories.json`:6 个分类、34 条
 
 漏归类、分类 id 不存在、映射了不存在的页面,`npm run build` 都会直接失败。
 新增分类时同时补 `categories` 数组(含 `desc` 与 `longDesc`)和该分类下的页面。

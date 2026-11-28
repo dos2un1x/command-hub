@@ -191,5 +191,35 @@
   "office/powerpoint": [
     "ppt-shortcuts",
     "ppt-master-slides"
+  ],
+  "sql/basics": [
+    "sample-database",
+    "select-basics",
+    "install-mysql"
+  ],
+  "sql/filtering": [
+    "where-basics",
+    "order-by-limit",
+    "null-comparison"
+  ],
+  "sql/aggregation": [
+    "group-by",
+    "aggregate-functions",
+    "having"
+  ],
+  "sql/joins": [
+    "inner-join",
+    "left-join",
+    "table-relationships"
+  ],
+  "sql/modifying": [
+    "insert",
+    "update",
+    "transactions"
+  ],
+  "sql/advanced": [
+    "index-basics",
+    "explain-basics",
+    "common-errors"
   ]
 }
