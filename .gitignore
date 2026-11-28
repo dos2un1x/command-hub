@@ -26,3 +26,6 @@ build/
 # 浏览器自动化测试的临时产物(截图、console 日志),不对外发布
 /.playwright-mcp/
 /.superpowers/
+
+# 本地 agent 配置与 skill,不对外发布
+/.claude/
