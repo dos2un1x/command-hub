@@ -499,7 +499,7 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
                  redis-hotkey elasticsearch-yellow rabbitmq-queue-backlog
 ```
 
-指南分支共 12 个分类、201 页。下面按用途列出主要学习内容(42 个工具对比与替代、44 个速查/矩阵/索引页、15 个路线图/检查清单、30 个学习路径与心智模型、6 个术语与索引页):
+指南分支共 12 个分类、203 页。下面按用途列出主要学习内容(42 个工具对比与替代、44 个速查/矩阵/索引页、15 个路线图/检查清单、32 个学习路径与心智模型、6 个术语与索引页):
 
 ```
 工具对比   ansible-vs-puppet ansible-vs-terraform argocd-vs-flux
@@ -544,13 +544,14 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
            ai-learning-path security-learning-path
            observability-learning-path database-learning-path
            network-learning-path lab-learning-path learning-paths
-           windows-learning-path macos-learning-path role-sre-onboarding
-           role-backend-oncall role-data-platform role-ai-infra-oncall
+           windows-learning-path macos-learning-path sql-learning-path
+           role-sre-onboarding role-backend-oncall role-data-platform
+           role-ai-infra-oncall
 心智模型   linux-mental-model k8s-mental-model devops-mental-model
            troubleshoot-mental-model middleware-mental-model ai-mental-model
            security-mental-model observability-mental-model
            database-mental-model network-mental-model windows-mental-model
-           macos-mental-model
+           macos-mental-model sql-mental-model
 术语与索引 build-index migration-index error-code-index linux-command-map
            linux-long-tail-index glossary-index
 ```
@@ -671,7 +672,7 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 
 本站内容（除另有标注外）采用 [LICENSE](LICENSE) 的 MIT 许可，Copyright © 2026 dos2un1x。
 
-全站 2100 页，按 11 个分支、98 个分类组织：
+全站 2,136 页，按 12 个分支、104 个分类组织：
 
 - Linux：862 页
 - Windows：93 页
@@ -679,11 +680,12 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 - Kubernetes：274 页
 - DevOps：97 页
 - 排障：170 页
-- 指南：201 页
+- 指南：203 页
 - 中间件：71 页
 - 教程：90 页
 - AI 与 MLOps：146 页
 - Office：35 页
+- SQL：34 页
 
 引用第三方工具或文档时，页面内保留官方来源链接；正文、示例取舍与排错说明由本站组织。分发或复用内容时请保留 LICENSE。
 
