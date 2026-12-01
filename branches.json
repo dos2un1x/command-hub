@@ -2,8 +2,8 @@
   "site": {
     "name": "dos2unix 速查栈",
     "baseUrl": "https://www.dos2unix.cn",
-    "slogan": "命令、排障、教程与工程实践的速查手册，覆盖 Linux、Windows、macOS、Kubernetes、DevOps、中间件、AI/MLOps、Office 办公技巧、SQL 数据库查询、Vim 与快捷键。",
-    "keywords": "Linux,Windows,macOS,命令速查,CMD,PowerShell,WSL,Kubernetes,K8s,DevOps,故障排查,运维,中间件,AI,MLOps,GPU,大模型,推理,训练,CI/CD,工具对比,教程,迁移,搭建,Office,Excel,Word,PowerPoint,Excel函数,VBA,宏,透视表,Word快捷键,Excel快捷键,SQL,MySQL,PostgreSQL,SQLite,数据库查询,SQL入门,SELECT,JOIN,GROUP BY,索引,事务,Vim,快捷键,键盘快捷键",
+    "slogan": "命令、排障、教程与工程实践的速查手册，覆盖 Linux、Windows、macOS、Kubernetes、DevOps、中间件、AI/MLOps、Office 办公技巧、SQL 数据库查询、网络工程、虚拟化与私有云、Vim 与快捷键。",
+    "keywords": "Linux,Windows,macOS,命令速查,CMD,PowerShell,WSL,Kubernetes,K8s,DevOps,故障排查,运维,中间件,AI,MLOps,GPU,大模型,推理,训练,CI/CD,工具对比,教程,迁移,搭建,Office,Excel,Word,PowerPoint,Excel函数,VBA,宏,透视表,Word快捷键,Excel快捷键,SQL,MySQL,PostgreSQL,SQLite,数据库查询,SQL入门,SELECT,JOIN,GROUP BY,索引,事务,网络工程,VLAN,Trunk,STP,OSPF,BGP,ACL,NAT,Cisco,华为,H3C,Juniper,锐捷,虚拟化,私有云,Proxmox,VMware,vSphere,KVM,libvirt,OpenStack,Ceph,TrueNAS,ZFS,服务器硬件,SMART,IPMI,RAID,Vim,快捷键,键盘快捷键",
     "sloganLegacy": "最专业的 Linux、Kubernetes 与 DevOps 速查手册，包含命令、排障、工具对比与中间件实践。",
     "repo": "https://github.com/dos2un1x/command-hub",
     "author": "dos2un1x",
@@ -20,7 +20,8 @@
       "dir", "robocopy", "ipconfig", "Get-ChildItem", "wsl", "launchctl", "brew",
       "windows-shortcuts", "vim-basics",
       "excel-shortcuts", "excel-functions", "excel-vlookup", "excel-pivot-table", "excel-macro-recording", "word-shortcuts",
-      "select-basics", "where-basics", "inner-join", "index-basics"
+      "select-basics", "where-basics", "inner-join", "index-basics",
+      "vlan", "ospf", "proxmox-ve", "virsh", "smartctl", "aws-ec2"
     ]
   },
   "branches": [
@@ -91,6 +92,44 @@
         "slug": "troubleshoot-learning-path",
         "title": "故障排查学习路径",
         "desc": "四个阶段：方法论 → 系统与磁盘 → 网络 → 数据库与 K8s"
+      }
+    },
+    {
+      "id": "network",
+      "name": "网络工程",
+      "desc": "交换机、路由器、VLAN、路由协议与网络排障",
+      "searchPlaceholder": "搜索网络协议或设备命令",
+      "default": false,
+      "content": true,
+      "unit": "条目",
+      "seo": {
+        "label": "网络工程命令与配置手册",
+        "intro": "收录 {n} 个网络工程条目，覆盖 VLAN/Trunk、STP、链路聚合、静态路由、OSPF、BGP、ACL、NAT、IPsec、Cisco/华为/H3C/Juniper 命令与抓包排障，按设备侧学习顺序组织。"
+      },
+      "learningPath": {
+        "branch": "guide",
+        "slug": "network-engineering-learning-path",
+        "title": "网络工程学习路径",
+        "desc": "四个阶段：分层与二层 → 交换安全 → 路由与策略 → 厂商运维"
+      }
+    },
+    {
+      "id": "virtualization",
+      "name": "虚拟化与私有云",
+      "desc": "Proxmox、VMware、KVM、OpenStack 与私有云存储",
+      "searchPlaceholder": "搜索虚拟化或私有云命令",
+      "default": false,
+      "content": true,
+      "unit": "条目",
+      "seo": {
+        "label": "虚拟化与私有云运维手册",
+        "intro": "收录 {n} 个虚拟化与私有云条目，覆盖 Hypervisor、虚拟机生命周期、虚拟网络与磁盘、Proxmox VE、VMware vSphere、KVM/libvirt、OpenStack、Ceph、TrueNAS、ZFS 以及迁移、备份与排障。"
+      },
+      "learningPath": {
+        "branch": "guide",
+        "slug": "virtualization-learning-path",
+        "title": "虚拟化与私有云学习路径",
+        "desc": "五个阶段：基础模型 → Proxmox → vSphere → KVM 与私有云 → 迁移备份"
       }
     },
     {

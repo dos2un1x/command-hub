@@ -221,5 +221,75 @@
     "index-basics",
     "explain-basics",
     "common-errors"
+  ],
+  "linux/hardware": [
+    "smartctl",
+    "ipmitool",
+    "storcli"
+  ],
+  "network/basics": [
+    "vlan",
+    "trunk",
+    "link-aggregation"
+  ],
+  "network/switching": [
+    "stp",
+    "spanning-tree-troubleshooting",
+    "port-security"
+  ],
+  "network/routing": [
+    "static-route",
+    "ospf",
+    "bgp-routing"
+  ],
+  "network/security": [
+    "acl",
+    "nat",
+    "firewall-zone"
+  ],
+  "network/vendor": [
+    "vendor-command-compare",
+    "cisco-ios",
+    "huawei-vrp"
+  ],
+  "network/ops": [
+    "network-ops-troubleshooting",
+    "wireshark",
+    "netflow"
+  ],
+  "virtualization/basics": [
+    "virtualization-basics",
+    "vm-lifecycle",
+    "snapshot-backup"
+  ],
+  "virtualization/proxmox": [
+    "proxmox-ve",
+    "pve-cli",
+    "pve-backup"
+  ],
+  "virtualization/vmware": [
+    "vmware-vsphere",
+    "govc",
+    "vmware-snapshot"
+  ],
+  "virtualization/kvm": [
+    "virsh",
+    "virt-install",
+    "cloud-init"
+  ],
+  "virtualization/private-cloud": [
+    "openstack-cli",
+    "ceph-cli",
+    "truenas"
+  ],
+  "virtualization/ops": [
+    "vm-migration",
+    "vm-backup",
+    "virtualization-troubleshooting"
+  ],
+  "devops/cloud": [
+    "aws-ec2",
+    "aliyun-ecs",
+    "cloud-iam"
   ]
 }

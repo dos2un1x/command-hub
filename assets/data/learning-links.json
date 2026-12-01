@@ -9,5 +9,7 @@
   "tutorial": "lab-learning-path",
   "troubleshoot": "troubleshoot-learning-path",
   "guide": "learning-paths",
-  "sql": "sql-learning-path"
+  "sql": "sql-learning-path",
+  "network": "network-engineering-learning-path",
+  "virtualization": "virtualization-learning-path"
 }

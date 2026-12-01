@@ -830,5 +830,145 @@
   "role-ai-infra-oncall": [
     "ai 运维",
     "推理运维"
+  ],
+  "vlan": [
+    "802.1q",
+    "虚拟局域网"
+  ],
+  "trunk": [
+    "trunk port",
+    "802.1q"
+  ],
+  "ospf": [
+    "开放式最短路径优先"
+  ],
+  "bgp-routing": [
+    "bgp",
+    "边界网关协议"
+  ],
+  "acl": [
+    "访问控制列表"
+  ],
+  "nat": [
+    "地址转换",
+    "pat"
+  ],
+  "wireshark": [
+    "抓包",
+    "packet capture"
+  ],
+  "cisco-ios": [
+    "思科",
+    "ios"
+  ],
+  "huawei-vrp": [
+    "华为",
+    "vrp"
+  ],
+  "h3c-comware": [
+    "华三",
+    "comware"
+  ],
+  "juniper-junos": [
+    "瞻博",
+    "junos"
+  ],
+  "ruijie-rgos": [
+    "锐捷",
+    "rgos"
+  ],
+  "proxmox-ve": [
+    "pve",
+    "proxmox"
+  ],
+  "pve-cli": [
+    "qm",
+    "pct"
+  ],
+  "vmware-vsphere": [
+    "vsphere",
+    "vcenter",
+    "esxi"
+  ],
+  "esxcli": [
+    "esxi",
+    "vmware"
+  ],
+  "govc": [
+    "vmware",
+    "vcenter"
+  ],
+  "virsh": [
+    "kvm",
+    "libvirt"
+  ],
+  "kvm-qemu": [
+    "kvm",
+    "qemu"
+  ],
+  "openstack-cli": [
+    "openstack"
+  ],
+  "ceph-cli": [
+    "ceph",
+    "rbd"
+  ],
+  "truenas": [
+    "nas",
+    "存储"
+  ],
+  "zfs-storage": [
+    "zfs",
+    "存储池"
+  ],
+  "smartctl": [
+    "smart",
+    "硬盘健康"
+  ],
+  "nvme": [
+    "ssd",
+    "nvme-cli"
+  ],
+  "ipmitool": [
+    "ipmi",
+    "bmc",
+    "ilo",
+    "idrac"
+  ],
+  "megacli": [
+    "raid",
+    "lsi"
+  ],
+  "storcli": [
+    "raid",
+    "lsi"
+  ],
+  "racadm": [
+    "idrac",
+    "dell"
+  ],
+  "aws-ec2": [
+    "ec2",
+    "aws"
+  ],
+  "aws-s3": [
+    "s3",
+    "对象存储"
+  ],
+  "aliyun-ecs": [
+    "ecs",
+    "阿里云"
+  ],
+  "aliyun-oss": [
+    "oss",
+    "对象存储"
+  ],
+  "tencent-cvm": [
+    "cvm",
+    "腾讯云"
+  ],
+  "huawei-ecs": [
+    "ecs",
+    "华为云"
   ]
 }
