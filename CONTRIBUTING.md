@@ -203,9 +203,9 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 - `command/linux/categories.json`:17 个分类、874 条
 - `command/windows/categories.json`:6 个分类、103 条
 - `command/macos/categories.json`:5 个分类、71 条
-- `command/k8s/categories.json`:12 个分类、274 条
-- `command/devops/categories.json`:10 个分类、117 条
-- `command/troubleshoot/categories.json`:10 个分类、170 条
+- `command/k8s/categories.json`:12 个分类、282 条
+- `command/devops/categories.json`:10 个分类、129 条
+- `command/troubleshoot/categories.json`:10 个分类、182 条
 - `command/network/categories.json`:6 个分类、36 条
 - `command/virtualization/categories.json`:6 个分类、36 条
 - `command/guide/categories.json`:12 个分类、208 条

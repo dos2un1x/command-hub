@@ -318,5 +318,50 @@
     "sql-dialect-differences",
     "sql-reporting-project",
     "sql-cheatsheet"
+  ],
+  "devops/observability": [
+    "otel-collector",
+    "grafana-dashboard",
+    "alertmanager-route"
+  ],
+  "devops/release": [
+    "flagger",
+    "helm-diff",
+    "keptn"
+  ],
+  "devops/quality": [
+    "sonarqube",
+    "shellcheck",
+    "markdownlint"
+  ],
+  "devops/messaging": [
+    "kafka-consumer-groups",
+    "rabbitmqadmin",
+    "kafka-topics"
+  ],
+  "k8s/operator": [
+    "external-dns",
+    "ingress-nginx",
+    "prometheus-operator"
+  ],
+  "troubleshoot/data": [
+    "mongodb-connection-failed",
+    "clickhouse-replica-lag",
+    "pulsar-connection-failed"
+  ],
+  "troubleshoot/runtime": [
+    "node-oom",
+    "python-import-error",
+    "php-502-bad-gateway"
+  ],
+  "troubleshoot/windows": [
+    "windows-bsod",
+    "windows-ad-login-failed",
+    "windows-dns-failed"
+  ],
+  "troubleshoot/macos": [
+    "macos-slow-boot",
+    "macos-app-crash",
+    "macos-dns-failed"
   ]
 }

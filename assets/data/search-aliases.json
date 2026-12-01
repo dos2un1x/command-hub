@@ -1150,5 +1150,111 @@
   "faiss": [
     "向量索引",
     "faiss"
+  ],
+  "otel-collector": [
+    "opentelemetry collector",
+    "otel"
+  ],
+  "grafana-dashboard": [
+    "grafana 仪表盘"
+  ],
+  "loki-query": [
+    "logql",
+    "loki"
+  ],
+  "alertmanager-route": [
+    "alertmanager",
+    "告警路由"
+  ],
+  "flagger": [
+    "金丝雀发布",
+    "canary"
+  ],
+  "helm-diff": [
+    "helm diff"
+  ],
+  "keptn": [
+    "交付门禁"
+  ],
+  "sonarqube": [
+    "sonar",
+    "代码质量"
+  ],
+  "shellcheck": [
+    "shell 检查"
+  ],
+  "markdownlint": [
+    "markdown 检查"
+  ],
+  "kafka-consumer-groups": [
+    "消费组",
+    "kafka lag"
+  ],
+  "rabbitmqadmin": [
+    "rabbitmq 管理"
+  ],
+  "external-dns": [
+    "外部 dns"
+  ],
+  "ingress-nginx": [
+    "ingress",
+    "nginx ingress"
+  ],
+  "prometheus-operator": [
+    "prometheus operator"
+  ],
+  "kube-prometheus-stack": [
+    "kube-prometheus"
+  ],
+  "opentelemetry-operator": [
+    "otel operator"
+  ],
+  "grafana-operator": [
+    "grafana operator"
+  ],
+  "minio-operator": [
+    "minio operator"
+  ],
+  "cloudnative-pg": [
+    "cnpg",
+    "postgres operator"
+  ],
+  "mongodb-connection-failed": [
+    "mongodb 连接失败"
+  ],
+  "clickhouse-replica-lag": [
+    "clickhouse 副本延迟"
+  ],
+  "pulsar-connection-failed": [
+    "pulsar 连接失败"
+  ],
+  "trino-query-failed": [
+    "trino 查询失败"
+  ],
+  "node-oom": [
+    "node 内存溢出",
+    "node oom"
+  ],
+  "python-import-error": [
+    "modulenotfound"
+  ],
+  "php-502-bad-gateway": [
+    "php 502"
+  ],
+  "dotnet-crash": [
+    "dotnet 崩溃"
+  ],
+  "windows-bsod": [
+    "蓝屏",
+    "bsod"
+  ],
+  "windows-ad-login-failed": [
+    "ad 登录失败"
+  ],
+  "macos-slow-boot": [
+    "mac 启动慢"
+  ],
+  "macos-app-crash": [
+    "mac 应用崩溃"
   ]
 }

@@ -90,7 +90,7 @@ public/  public.zip        发布暂存与打包产物(gitignore,由 npm run pac
 - 公开事故复盘:指南分支收录 AWS S3 2017、GitLab 2017、GitHub 2018、Cloudflare 2019/2020、CircleCI 2023、Slack 2021、Datadog 2023、Roblox 2021、Facebook 2021、Google Cloud 2019、AWS Kinesis 2020 共 12 篇摘要与检查清单,事实以原始报告为准;`public-postmortem-index` 按根因分组,把事故、教训和对应 Runbook 串起来。
 - 精确错误页:排障分支覆盖 `x509`、`connection reset`、`context deadline exceeded`、`i/o timeout`、`TLS handshake timeout` 等精确报错;Windows/macOS 排障单独成类。
 - 企业运维:Windows 侧新增 WinRM、GPO 诊断、AD 复制排障、Defender/Intune;macOS 侧新增 MDM、FileVault、钥匙串,覆盖注册、策略下发、复制健康和凭据管理。
-- 读完自测:全部 2,295 个页面在页尾有 3 道自测题,答案折叠;`/review.html` 从全站 6,885 道题中抽题,支持按分支筛选、只练错题、连续答对两次移出随机池、每日一题和掌握进度。
+- 读完自测:全部 2,327 个页面在页尾有 3 道自测题,答案折叠;`/review.html` 从全站 6,980 道题中抽题,支持按分支筛选、只练错题、连续答对两次移出随机池、每日一题和掌握进度。
 - 版本与生命周期:指南分支的 `version-eol-matrix` 集中记录 Kubernetes、AI 推理与中间件的当前版本、EOL/归档状态和迁移建议;`npm run freshness` 负责检查这些页面的最后核对日期。
 - `/diagnose.html`:6 棵可点击的故障决策树,覆盖 502/504、Pod Pending/CrashLoop、磁盘满/inode、DNS/网络、CPU/负载和数据库连接/慢查询;每步给出引导问题、验证命令和对应条目。
 
@@ -243,7 +243,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 构建会自动产出:
 
 - `robots.txt`:允许抓取,并指向 `https://www.dos2unix.cn/sitemap.xml`
-- `sitemap.xml`:首页、分支页、`hot.html`、`diagnose.html`、分类页与全部命令页(2,430 条)
+- `sitemap.xml`:首页、分支页、`hot.html`、`diagnose.html`、分类页与全部命令页(2,462 条)
 - 每页独立的 `<title>` / `meta description` / `canonical` / Open Graph
 - 详情页 JSON-LD:`BreadcrumbList` + `FAQPage`;Lab 页额外输出 `HowTo`
 - `404.html`:托管平台若默认读取根目录 404 页面,可直接生效(不需要 nginx)
@@ -251,7 +251,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 标题与描述的文本处理在 `scripts/lib/seo.mjs`,页面级参数在 `scripts/build.mjs` 的渲染段集中生成,不再使用模板拼接。
 `list.html`、`snake.html`、`tetris.html`、`404.html` 均为 `noindex,follow`。
 
-当前构建规模:2,435 个 HTML、2,295 个内容页、sitemap 2,430 条、站内链接 101,606 条(校验零 404)。
+当前构建规模:2,467 个 HTML、2,327 个内容页、sitemap 2,462 条、站内链接 102,951 条(校验零 404)。
 
 ## 二级分类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL)
 
@@ -265,9 +265,9 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 - `command/linux/categories.json`:17 个分类、874 条
 - `command/windows/categories.json`:6 个分类、103 条
 - `command/macos/categories.json`:5 个分类、71 条
-- `command/k8s/categories.json`:12 个分类、274 条
-- `command/devops/categories.json`:10 个分类、117 条
-- `command/troubleshoot/categories.json`:10 个分类、170 条
+- `command/k8s/categories.json`:12 个分类、282 条
+- `command/devops/categories.json`:10 个分类、129 条
+- `command/troubleshoot/categories.json`:10 个分类、182 条
 - `command/network/categories.json`:6 个分类、36 条
 - `command/virtualization/categories.json`:6 个分类、36 条
 - `command/guide/categories.json`:12 个分类、208 条
@@ -436,8 +436,8 @@ npm run test:visits-api      # SQLite + MySQL 5.7 两套 Docker 集成测试
 | Linux | 874 | 基础命令集 + 现代 CLI/诊断/开发/网络/备份/密钥/数据/系统工具,数据库客户端与语言运行时,Git 进阶与数据库服务端运维,存储/网络/终端效率/主机安全,LUKS/DRBD/GlusterFS 与 Doris/StarRocks/Druid/Pinot,OpenSCAP/SSSD/PAM/Firejail/TargetCLI/NBD/BIRD/StrongSwan 与 ripgrep/btop,以及 bcc-tools/火焰图/namespace/cgroup v2/page cache/IO 调度/网络栈/内存回收/eBPF 探针/sysdig 等性能与 eBPF 工具;服务器硬件方面补充 smartctl/nvme/ipmitool/megacli/storcli 等运维项 |
 | Windows | 103 | CMD 文件/系统/网络命令、21 个 PowerShell 核心 cmdlet、WSL 与 wslconfig、Windows Server/AD 的 dcdiag/repadmin/dsquery/diskpart/wbadmin 等诊断与运维命令,以及 WinRM、GPO 诊断、AD 复制排障、Defender/Intune 策略排查、WSL GPU/systemd/网络/Docker、Get-WinEvent/Get-CimInstance/CSV/对象比较与 certutil/BitLocker |
 | macOS | 71 | BSD 文件命令、launchctl/pmset/softwareupdate/tmutil/csrutil 等系统命令、ifconfig/tcpdump/dscacheutil 等网络工具、Xcode 命令行工具与 Homebrew、diskutil/hdiutil 磁盘维护,以及 MDM、FileVault、钥匙串管理、networksetup/scutil、systemsetup/fdesetup/spctl、统一日志与 sysdiagnose、plutil/pkgutil/installer |
-| DevOps | 117 | GitHub Actions、GitLab CI、Jenkins、Buildkite、发布自动化、云 CLI、Terraform/OpenTofu/Pulumi/Ansible、Helmfile/cdk8s、ORAS/SLSA/in-toto、tfsec/KICS/TFLint/Terrascan、Atlantis/Infracost/Backstage,以及 SLO/错误预算、事故指挥/复盘、容量预测、FinOps、IDP、策略即代码、混沌工程、渐进式发布、多集群、DR 演练、on-call/runbook/toil 等 SRE 与平台工程实践;云平台服务覆盖 AWS/Azure/GCP/阿里云/腾讯云/华为云的常用资源操作 |
-| 排障 | 170 | 按报错/现象组织:系统、磁盘、网络、权限证书、JVM/Go/Node、etcd/APIServer/CNI/CSI、Nginx、MySQL/PostgreSQL、Redis/Kafka/RabbitMQ、K8s 控制面与中间件连接问题,以及 Python/Ruby/PHP 运行时、MongoDB/ClickHouse/Pulsar、IPv6/gRPC/WebSocket/DNS ndots/TCP 状态等运行时与数据排障 |
+| DevOps | 129 | GitHub Actions、GitLab CI、Jenkins、Buildkite、发布自动化、云 CLI、Terraform/OpenTofu/Pulumi/Ansible、Helmfile/cdk8s、ORAS/SLSA/in-toto、tfsec/KICS/TFLint/Terrascan、Atlantis/Infracost/Backstage,以及 SLO/错误预算、事故指挥/复盘、容量预测、FinOps、IDP、策略即代码、混沌工程、渐进式发布、多集群、DR 演练、on-call/runbook/toil 等 SRE 与平台工程实践;云平台服务覆盖 AWS/Azure/GCP/阿里云/腾讯云/华为云的常用资源操作;补充 OTel Collector/Grafana 仪表盘/LogQL/Alertmanager、Flagger/Helm Diff/Keptn、SonarQube/ShellCheck/Markdownlint、Kafka 消费组/RabbitMQ 管理 |
+| 排障 | 182 | 按报错/现象组织:系统、磁盘、网络、权限证书、JVM/Go/Node、etcd/APIServer/CNI/CSI、Nginx、MySQL/PostgreSQL、Redis/Kafka/RabbitMQ、K8s 控制面与中间件连接问题,以及 Python/Ruby/PHP 运行时、MongoDB/ClickHouse/Pulsar/Trino、Node OOM、.NET 崩溃、Windows 蓝屏/AD 登录、macOS 启动/崩溃、IPv6/gRPC/WebSocket/DNS ndots/TCP 状态等运行时与数据排障 |
 | 网络工程 | 36 | VLAN/Trunk、链路聚合、STP、端口安全、DHCP Snooping、ARP Inspection、静态路由、OSPF、BGP、路由策略、VRF、BFD、ACL、NAT、安全区域、IPsec VPN、AAA、Cisco/华为/H3C/Juniper/锐捷命令对照,以及 Wireshark/NetFlow/SNMP/NTP/配置备份与分层排障 |
 | 虚拟化与私有云 | 36 | Hypervisor、虚拟机生命周期、虚拟网络/磁盘/快照、Proxmox VE、VMware vSphere、KVM/libvirt、OpenStack、Ceph、TrueNAS、ZFS,以及迁移、备份、性能、安全和私有云运维 |
 | 指南 | 208 | 工具对比、速查表、路线图/检查清单、学习路径与心智模型、Windows 系统操作、PowerShell 概念、Vim 系列、快捷键与跨平台对照,以及恢复 Runbook、公开事故复盘、复盘索引、技术选型决策地图、速查表索引、快捷键总览和平台生命周期矩阵;学习路径覆盖 16 条领域路径、4 条岗位路径和 15 个心智模型,并串联教程分支的 35 个故障演练,覆盖选型、上线检查、性能排查、可观测性、容器安全、CI/CD 成熟度、SRE 值班、迁移、成本、事故响应、AI 基础设施、RAG 与 GPU 集群 |
@@ -689,14 +689,14 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 
 本站内容（除另有标注外）采用 [LICENSE](LICENSE) 的 MIT 许可，Copyright © 2026 dos2un1x。
 
-全站 2,295 页，按 14 个分支、118 个分类组织：
+全站 2,327 页，按 14 个分支、118 个分类组织：
 
 - Linux：874 页
 - Windows：103 页
 - macOS：71 页
-- Kubernetes：274 页
-- DevOps：117 页
-- 排障：170 页
+- Kubernetes：282 页
+- DevOps：129 页
+- 排障：182 页
 - 网络工程：36 页
 - 虚拟化与私有云：36 页
 - 指南：208 页
