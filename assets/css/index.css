@@ -571,15 +571,11 @@ body,html,ul,li,p{margin:0;padding:0}body,html{font-size:12px;font-family:'HanHe
   flex:0 0 100%;
   width:100%;
   margin:0;
-  flex-wrap:nowrap;
-  justify-content:flex-start;
+  flex-wrap:wrap;
+  justify-content:center;
   gap:6px;
-  overflow-x:auto;
-  overscroll-behavior-x:contain;
-  scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;
+  overflow:visible;
 }
-.header_list .branches::-webkit-scrollbar{display:none}
 .header_list .branch-tab{flex:0 0 auto}
 .header_list .github-link{margin-left:12px}
 /* sticky 顶栏已占位，内页只需保留正常的内容上边距。 */
@@ -589,9 +585,18 @@ body,html,ul,li,p{margin:0;padding:0}body,html{font-size:12px;font-family:'HanHe
   .header_list .logo{padding-right:0}
   .hotlist,.search_list,.markdown-body{padding-top:24px}
 }
-/* 宽屏时分支标签在整行居中；窄屏内容放不下，保持左对齐横向滚动。 */
-@media screen and (min-width:760px){
-  .header_list .branches{justify-content:center}
+/* 平板/手机宽度：分支标签不换行，改为从左侧开始横向滚动。
+   flex-start 很关键：居中的溢出内容会把第一项裁到不可滚动的负偏移里。 */
+@media screen and (max-width:840px){
+  .header_list .branches{
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    overflow-x:auto;
+    padding:0 4px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .header_list .branches::-webkit-scrollbar{display:none}
 }
 
 @media screen and (max-width:760px){
