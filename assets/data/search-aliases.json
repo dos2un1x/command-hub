@@ -970,5 +970,185 @@
   "huawei-ecs": [
     "ecs",
     "华为云"
+  ],
+  "ppt-create": [
+    "powerpoint",
+    "演示文稿"
+  ],
+  "ppt-transitions-animations": [
+    "动画",
+    "切换"
+  ],
+  "ppt-presenter-view": [
+    "演讲者视图"
+  ],
+  "ppt-export-templates": [
+    "导出ppt",
+    "模板"
+  ],
+  "excel-power-pivot": [
+    "powerpivot",
+    "数据模型"
+  ],
+  "excel-what-if": [
+    "模拟分析",
+    "单变量求解"
+  ],
+  "excel-dashboard": [
+    "仪表盘",
+    "dashboard"
+  ],
+  "word-headers-footers": [
+    "页眉页脚"
+  ],
+  "word-tables": [
+    "word表格"
+  ],
+  "word-forms": [
+    "窗体",
+    "表单"
+  ],
+  "sql-advanced-joins": [
+    "多表连接",
+    "自连接"
+  ],
+  "sql-window-practice": [
+    "窗口函数实战"
+  ],
+  "sql-query-optimization": [
+    "慢查询",
+    "sql优化"
+  ],
+  "sql-transaction-isolation": [
+    "事务隔离级别",
+    "死锁"
+  ],
+  "sql-dialect-differences": [
+    "mysql postgresql sqlite 差异",
+    "方言"
+  ],
+  "sql-data-modeling": [
+    "数据库设计",
+    "范式"
+  ],
+  "sql-import-export": [
+    "导入导出",
+    "csv"
+  ],
+  "sql-reporting-project": [
+    "sql报表",
+    "实战"
+  ],
+  "sql-cheatsheet": [
+    "sql速查"
+  ],
+  "sql-practice-questions": [
+    "sql练习"
+  ],
+  "networksetup": [
+    "mac网络设置"
+  ],
+  "scutil": [
+    "mac dns"
+  ],
+  "systemsetup": [
+    "mac系统设置"
+  ],
+  "fdesetup": [
+    "filevault"
+  ],
+  "spctl": [
+    "gatekeeper"
+  ],
+  "log": [
+    "统一日志",
+    "unified logging"
+  ],
+  "sysdiagnose": [
+    "诊断报告"
+  ],
+  "plutil": [
+    "plist"
+  ],
+  "pkgutil": [
+    "pkg",
+    "软件包"
+  ],
+  "installer": [
+    "pkg安装"
+  ],
+  "wsl-gpu": [
+    "wsl cuda",
+    "wsl gpu"
+  ],
+  "wsl-systemd": [
+    "wsl systemd"
+  ],
+  "wsl-network": [
+    "wsl 网络"
+  ],
+  "wsl-docker": [
+    "wsl docker"
+  ],
+  "Get-WinEvent": [
+    "事件日志",
+    "event log"
+  ],
+  "Get-CimInstance": [
+    "wmi",
+    "cim"
+  ],
+  "Export-Csv": [
+    "csv导出"
+  ],
+  "Compare-Object": [
+    "对象比较"
+  ],
+  "certutil": [
+    "证书",
+    "certificate"
+  ],
+  "manage-bde": [
+    "bitlocker"
+  ],
+  "minio-server": [
+    "minio",
+    "对象存储"
+  ],
+  "harbor-registry": [
+    "harbor",
+    "镜像仓库"
+  ],
+  "consul-config": [
+    "consul",
+    "服务发现"
+  ],
+  "etcd-config": [
+    "etcd",
+    "键值存储"
+  ],
+  "pulsar-cluster": [
+    "pulsar",
+    "消息队列"
+  ],
+  "nats-jetstream": [
+    "nats",
+    "jetstream"
+  ],
+  "dolphinscheduler": [
+    "dolphinscheduler",
+    "调度"
+  ],
+  "xxl-job": [
+    "xxl-job",
+    "任务调度"
+  ],
+  "vespa": [
+    "向量检索",
+    "vespa"
+  ],
+  "faiss": [
+    "向量索引",
+    "faiss"
   ]
 }

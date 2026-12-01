@@ -201,19 +201,19 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 十四个分支都已接入二级分类,页面必须在对应文件里归类:
 
 - `command/linux/categories.json`:17 个分类、874 条
-- `command/windows/categories.json`:6 个分类、93 条
-- `command/macos/categories.json`:5 个分类、61 条
+- `command/windows/categories.json`:6 个分类、103 条
+- `command/macos/categories.json`:5 个分类、71 条
 - `command/k8s/categories.json`:12 个分类、274 条
 - `command/devops/categories.json`:10 个分类、117 条
 - `command/troubleshoot/categories.json`:10 个分类、170 条
 - `command/network/categories.json`:6 个分类、36 条
 - `command/virtualization/categories.json`:6 个分类、36 条
-- `command/guide/categories.json`:12 个分类、207 条
-- `command/middleware/categories.json`:11 个分类、71 条
+- `command/guide/categories.json`:12 个分类、208 条
+- `command/middleware/categories.json`:11 个分类、81 条
 - `command/tutorial/categories.json`:3 个分类、90 条
 - `command/ai/categories.json`:7 个分类、146 条
-- `command/office/categories.json`:6 个分类、35 条
-- `command/sql/categories.json`:6 个分类、34 条
+- `command/office/categories.json`:6 个分类、45 条
+- `command/sql/categories.json`:7 个分类、44 条
 
 漏归类、分类 id 不存在、映射了不存在的页面,`npm run build` 都会直接失败。
 新增分类时同时补 `categories` 数组(含 `desc` 与 `longDesc`)和该分类下的页面。

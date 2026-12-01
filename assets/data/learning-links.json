@@ -10,6 +10,7 @@
   "troubleshoot": "troubleshoot-learning-path",
   "guide": "learning-paths",
   "sql": "sql-learning-path",
+  "office": "office-learning-path",
   "network": "network-engineering-learning-path",
   "virtualization": "virtualization-learning-path"
 }

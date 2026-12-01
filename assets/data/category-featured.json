@@ -81,17 +81,18 @@
   ],
   "middleware/messaging": [
     "kafka",
-    "rabbitmq"
+    "pulsar-cluster",
+    "nats-jetstream"
   ],
   "middleware/vector": [
     "milvus",
-    "qdrant",
-    "weaviate"
+    "vespa",
+    "faiss"
   ],
   "middleware/workflow": [
     "airflow",
-    "temporal",
-    "prefect"
+    "dolphinscheduler",
+    "xxl-job"
   ],
   "guide/cheatsheet": [
     "kubectl-cheatsheet",
@@ -99,9 +100,9 @@
     "bash-cheatsheet"
   ],
   "windows/powershell": [
-    "winrm",
-    "Get-Service",
-    "Get-Process"
+    "Get-WinEvent",
+    "Get-CimInstance",
+    "Get-Service"
   ],
   "windows/server": [
     "gpo-diagnostics",
@@ -109,8 +110,8 @@
     "defender-intune"
   ],
   "macos/system": [
-    "mdm",
-    "keychain",
+    "sysdiagnose",
+    "log",
     "launchctl"
   ],
   "macos/disk": [
@@ -175,8 +176,8 @@
   ],
   "office/excel-analysis": [
     "excel-pivot-table",
-    "excel-dynamic-arrays",
-    "excel-power-query"
+    "excel-power-pivot",
+    "excel-dashboard"
   ],
   "office/excel-vba": [
     "excel-macro-recording",
@@ -189,6 +190,7 @@
     "word-mail-merge"
   ],
   "office/powerpoint": [
+    "ppt-create",
     "ppt-shortcuts",
     "ppt-master-slides"
   ],
@@ -291,5 +293,30 @@
     "aws-ec2",
     "aliyun-ecs",
     "cloud-iam"
+  ],
+  "macos/network": [
+    "networksetup",
+    "scutil",
+    "ifconfig"
+  ],
+  "windows/wsl": [
+    "wsl",
+    "wsl-gpu",
+    "wsl-systemd"
+  ],
+  "middleware/registry": [
+    "minio-server",
+    "harbor-registry",
+    "nexus"
+  ],
+  "middleware/config": [
+    "nacos",
+    "consul-config",
+    "etcd-config"
+  ],
+  "sql/practice": [
+    "sql-dialect-differences",
+    "sql-reporting-project",
+    "sql-cheatsheet"
   ]
 }

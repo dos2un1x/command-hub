@@ -3,7 +3,7 @@
     "name": "dos2unix 速查栈",
     "baseUrl": "https://www.dos2unix.cn",
     "slogan": "命令、排障、教程与工程实践的速查手册，覆盖 Linux、Windows、macOS、Kubernetes、DevOps、中间件、AI/MLOps、Office 办公技巧、SQL 数据库查询、网络工程、虚拟化与私有云、Vim 与快捷键。",
-    "keywords": "Linux,Windows,macOS,命令速查,CMD,PowerShell,WSL,Kubernetes,K8s,DevOps,故障排查,运维,中间件,AI,MLOps,GPU,大模型,推理,训练,CI/CD,工具对比,教程,迁移,搭建,Office,Excel,Word,PowerPoint,Excel函数,VBA,宏,透视表,Word快捷键,Excel快捷键,SQL,MySQL,PostgreSQL,SQLite,数据库查询,SQL入门,SELECT,JOIN,GROUP BY,索引,事务,网络工程,VLAN,Trunk,STP,OSPF,BGP,ACL,NAT,Cisco,华为,H3C,Juniper,锐捷,虚拟化,私有云,Proxmox,VMware,vSphere,KVM,libvirt,OpenStack,Ceph,TrueNAS,ZFS,服务器硬件,SMART,IPMI,RAID,Vim,快捷键,键盘快捷键",
+    "keywords": "Linux,Windows,macOS,命令速查,CMD,PowerShell,WSL,Kubernetes,K8s,DevOps,故障排查,运维,中间件,AI,MLOps,GPU,大模型,推理,训练,CI/CD,工具对比,教程,迁移,搭建,Office,Excel,Word,PowerPoint,Excel函数,VBA,宏,透视表,Word快捷键,Excel快捷键,SQL,MySQL,PostgreSQL,SQLite,数据库查询,SQL入门,SELECT,JOIN,GROUP BY,索引,事务,网络工程,VLAN,Trunk,STP,OSPF,BGP,ACL,NAT,Cisco,华为,H3C,Juniper,锐捷,虚拟化,私有云,Proxmox,VMware,vSphere,KVM,libvirt,OpenStack,Ceph,TrueNAS,ZFS,服务器硬件,SMART,IPMI,RAID,PowerPivot,模拟分析,仪表盘,窗口函数,SQL优化,事务隔离,WSL GPU,BitLocker,FileVault,MinIO,Harbor,Pulsar,NATS,Vespa,FAISS,Vim,快捷键,键盘快捷键",
     "sloganLegacy": "最专业的 Linux、Kubernetes 与 DevOps 速查手册，包含命令、排障、工具对比与中间件实践。",
     "repo": "https://github.com/dos2un1x/command-hub",
     "author": "dos2un1x",
@@ -249,7 +249,13 @@
       "unit": "条目",
       "seo": {
         "label": "Office 办公技巧与函数手册",
-        "intro": "收录 {n} 个 Office 条目，覆盖 Excel 函数、排序筛选、条件格式、透视表、Power Query、VBA 宏，Word 快捷键、样式、目录、邮件合并，以及 PowerPoint 母版与放映技巧，提供可直接照做的步骤与示例。"
+        "intro": "收录 {n} 个 Office 条目，覆盖 Excel 函数、Power Pivot、模拟分析、仪表盘、VBA 宏，Word 样式、目录、页眉页脚、表格、表单与邮件合并，以及 PowerPoint 母版、动画、演讲者视图与导出，提供可直接照做的步骤与示例。"
+      },
+      "learningPath": {
+        "branch": "guide",
+        "slug": "office-learning-path",
+        "title": "Office 学习路径",
+        "desc": "四个阶段：Excel 基础与函数 → 数据分析与 VBA → Word → PowerPoint"
       }
     },
     {
@@ -262,7 +268,7 @@
       "unit": "条目",
       "seo": {
         "label": "SQL 零基础学习与查询手册",
-        "intro": "收录 {n} 个 SQL 条目，从建库建表、SELECT 查询、WHERE 筛选、聚合分组、JOIN 多表查询，到 INSERT/UPDATE/DELETE、事务、索引与 EXPLAIN，按零基础学习顺序组织，示例默认 MySQL 8，并标注 PostgreSQL 与 SQLite 差异。"
+        "intro": "收录 {n} 个 SQL 条目，从建库建表、SELECT 查询、WHERE 筛选、聚合分组、JOIN 多表查询，到 INSERT/UPDATE/DELETE、事务、索引与 EXPLAIN，再到复杂 JOIN、窗口实战、查询优化、方言差异、数据建模与报表项目，按零基础到实战的顺序组织，示例默认 MySQL 8，并标注 PostgreSQL 与 SQLite 差异。"
       },
       "learningPath": {
         "branch": "guide",
