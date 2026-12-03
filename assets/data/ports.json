@@ -1,0 +1,131 @@
+{
+  "slug": "common-ports",
+  "title": "常用端口与协议对照表",
+  "desc": "按 Web、数据库、消息、基础设施与监控分组整理常用端口，标注协议、用途和容易踩的防火墙坑。",
+  "checked": "2026-12-03",
+  "intro": "端口号只是约定，不是服务身份。排查时先看监听地址、进程和 TLS，再看端口；云安全组、防火墙和 NAT 要同时放行数据端口与辅助端口，否则会出现“主端口通、集群不通”的半通状态。",
+  "sections": [
+    {
+      "title": "Web 与代理",
+      "rows": [
+        { "port": "80", "protocol": "TCP", "usage": "HTTP", "note": "明文；生产通常 301 到 443" },
+        { "port": "443", "protocol": "TCP", "usage": "HTTPS", "note": "TLS；证书与 SNI 在这里生效" },
+        { "port": "8080", "protocol": "TCP", "usage": "HTTP 备用/开发服务", "note": "Tomcat、Spring Boot、代理和很多控制台默认用" },
+        { "port": "8443", "protocol": "TCP", "usage": "HTTPS 备用", "note": "Kubernetes API 的常见替代端口" },
+        { "port": "3000", "protocol": "TCP", "usage": "开发服务器", "note": "Node、Grafana、Rails 等常用" },
+        { "port": "5173", "protocol": "TCP", "usage": "Vite 开发服务器", "note": "仅本地开发" },
+        { "port": "4200", "protocol": "TCP", "usage": "Angular 开发服务器", "note": "仅本地开发" }
+      ]
+    },
+    {
+      "title": "数据库与缓存",
+      "rows": [
+        { "port": "3306", "protocol": "TCP", "usage": "MySQL / MariaDB", "note": "不要对公网开放" },
+        { "port": "5432", "protocol": "TCP", "usage": "PostgreSQL", "note": "客户端与复制共用，复制另有 WAL 流" },
+        { "port": "6379", "protocol": "TCP", "usage": "Redis", "note": "Cluster 总线默认 16379，见下方" },
+        { "port": "16379", "protocol": "TCP", "usage": "Redis Cluster 总线", "note": "集群节点通信，常被防火墙漏放" },
+        { "port": "27017", "protocol": "TCP", "usage": "MongoDB", "note": "副本集/分片还有内部通信端口" },
+        { "port": "9200", "protocol": "TCP", "usage": "Elasticsearch HTTP", "note": "REST API；生产应启用认证与 TLS" },
+        { "port": "9300", "protocol": "TCP", "usage": "Elasticsearch 节点传输", "note": "节点间通信，不是 REST" },
+        { "port": "8123", "protocol": "TCP", "usage": "ClickHouse HTTP", "note": "原生协议默认 9000" },
+        { "port": "9000", "protocol": "TCP", "usage": "ClickHouse 原生 / MinIO API / PHP-FPM", "note": "同名端口不同服务，按进程判断" },
+        { "port": "9042", "protocol": "TCP", "usage": "Cassandra CQL", "note": "集群内部还有 7000/7001" },
+        { "port": "11211", "protocol": "TCP/UDP", "usage": "Memcached", "note": "默认无认证，必须限制来源" },
+        { "port": "1433", "protocol": "TCP", "usage": "SQL Server", "note": "命名实例可能使用动态端口" },
+        { "port": "1521", "protocol": "TCP", "usage": "Oracle Listener", "note": "实际服务端口由 listener 分配" }
+      ]
+    },
+    {
+      "title": "消息、协调与缓存集群",
+      "rows": [
+        { "port": "9092", "protocol": "TCP", "usage": "Kafka broker", "note": "客户端通过 advertised.listeners 拿到实际地址" },
+        { "port": "2181", "protocol": "TCP", "usage": "ZooKeeper", "note": "Kafka 旧模式、HBase 等使用" },
+        { "port": "5672", "protocol": "TCP", "usage": "RabbitMQ AMQP", "note": "管理台默认 15672" },
+        { "port": "15672", "protocol": "TCP", "usage": "RabbitMQ 管理台", "note": "不要暴露公网" },
+        { "port": "1883", "protocol": "TCP", "usage": "MQTT", "note": "TLS 通常 8883" },
+        { "port": "8883", "protocol": "TCP", "usage": "MQTT over TLS", "note": "证书与 SNI 要匹配" },
+        { "port": "4222", "protocol": "TCP", "usage": "NATS 客户端", "note": "集群路由 6222，监控 8222" },
+        { "port": "6650", "protocol": "TCP", "usage": "Pulsar 二进制协议", "note": "Admin REST 默认 8080" },
+        { "port": "61616", "protocol": "TCP", "usage": "ActiveMQ OpenWire", "note": "管理台 8161" },
+        { "port": "2379", "protocol": "TCP", "usage": "etcd 客户端", "note": "peer 端口 2380" },
+        { "port": "2380", "protocol": "TCP", "usage": "etcd peer", "note": "集群成员通信，必须互放" }
+      ]
+    },
+    {
+      "title": "基础设施与远程管理",
+      "rows": [
+        { "port": "22", "protocol": "TCP", "usage": "SSH / SFTP", "note": "禁止密码登录时先确认密钥" },
+        { "port": "23", "protocol": "TCP", "usage": "Telnet", "note": "明文，生产不应开放" },
+        { "port": "3389", "protocol": "TCP/UDP", "usage": "RDP", "note": "限制来源并开 NLA" },
+        { "port": "5900", "protocol": "TCP", "usage": "VNC", "note": "通常配 SSH 隧道" },
+        { "port": "53", "protocol": "TCP/UDP", "usage": "DNS", "note": "UDP 查询，TCP 用于大响应和区传送" },
+        { "port": "67/68", "protocol": "UDP", "usage": "DHCP", "note": "服务器 67，客户端 68" },
+        { "port": "123", "protocol": "UDP", "usage": "NTP", "note": "时间漂移会影响证书和集群" },
+        { "port": "161/162", "protocol": "UDP", "usage": "SNMP / Trap", "note": "v3 才适合生产" },
+        { "port": "389/636", "protocol": "TCP", "usage": "LDAP / LDAPS", "note": "AD 还依赖 88、445 等端口" },
+        { "port": "445", "protocol": "TCP", "usage": "SMB", "note": "不要暴露公网" },
+        { "port": "2049", "protocol": "TCP/UDP", "usage": "NFS", "note": "还需 rpcbind/statd 等辅助端口" },
+        { "port": "3260", "protocol": "TCP", "usage": "iSCSI", "note": "存储网络建议独立 VLAN" },
+        { "port": "873", "protocol": "TCP", "usage": "rsync", "note": "常经 SSH 或限制来源" },
+        { "port": "514", "protocol": "UDP/TCP", "usage": "Syslog", "note": "TCP 更可靠，注意磁盘轮转" }
+      ]
+    },
+    {
+      "title": "Kubernetes 与云原生",
+      "rows": [
+        { "port": "6443", "protocol": "TCP", "usage": "Kubernetes API Server", "note": "kubeadm 默认；云托管可能用 443" },
+        { "port": "10250", "protocol": "TCP", "usage": "kubelet API", "note": "metrics/logs/exec 都走这里" },
+        { "port": "10257", "protocol": "TCP", "usage": "controller-manager", "note": "默认只监听 localhost" },
+        { "port": "10259", "protocol": "TCP", "usage": "scheduler", "note": "默认只监听 localhost" },
+        { "port": "30000-32767", "protocol": "TCP", "usage": "NodePort 默认范围", "note": "可在 apiserver 调整，注意冲突" },
+        { "port": "2379/2380", "protocol": "TCP", "usage": "etcd", "note": "控制面高可用必须互放" },
+        { "port": "2375", "protocol": "TCP", "usage": "Docker 未加密 API", "note": "绝不暴露公网" },
+        { "port": "2376", "protocol": "TCP", "usage": "Docker TLS API", "note": "需要客户端证书" },
+        { "port": "8500", "protocol": "TCP", "usage": "Consul HTTP", "note": "DNS 8600，server RPC 8300" },
+        { "port": "8200", "protocol": "TCP", "usage": "Vault API", "note": "生产应启用 TLS" },
+        { "port": "9000/9001", "protocol": "TCP", "usage": "MinIO API / 控制台", "note": "新版本控制台能力有变化" }
+      ]
+    },
+    {
+      "title": "监控、日志与追踪",
+      "rows": [
+        { "port": "9090", "protocol": "TCP", "usage": "Prometheus", "note": "也是很多控制台的默认端口" },
+        { "port": "9093", "protocol": "TCP", "usage": "Alertmanager", "note": "集群 gossip 用 9094" },
+        { "port": "9100", "protocol": "TCP", "usage": "node_exporter", "note": "只应被监控端访问" },
+        { "port": "3000", "protocol": "TCP", "usage": "Grafana", "note": "与开发服务器冲突时改端口" },
+        { "port": "3100", "protocol": "TCP", "usage": "Loki", "note": "推送与查询共用" },
+        { "port": "16686", "protocol": "TCP", "usage": "Jaeger UI", "note": "采集端口通常是 6831/14250" },
+        { "port": "4317", "protocol": "TCP", "usage": "OTLP gRPC", "note": "Collector 默认" },
+        { "port": "4318", "protocol": "TCP", "usage": "OTLP HTTP", "note": "与 4317 成对出现" },
+        { "port": "9411", "protocol": "TCP", "usage": "Zipkin", "note": "HTTP 上报" },
+        { "port": "8086", "protocol": "TCP", "usage": "InfluxDB HTTP API", "note": "不是 Prometheus 端口" },
+        { "port": "8125", "protocol": "UDP/TCP", "usage": "StatsD", "note": "UDP 可能丢包" }
+      ]
+    }
+  ],
+  "notes": [
+    "端口不是服务身份：同一端口可能被不同进程占用，先看 `ss -lntp` 的进程与监听地址。",
+    "云安全组与主机防火墙要同时放行数据端口和辅助端口，例如 Redis 16379、etcd 2380、RabbitMQ 15672。",
+    "`0.0.0.0` 与 `127.0.0.1` 的暴露面完全不同；数据库和内部 API 默认只监听回环或内网。",
+    "NodePort 范围、Pulsar/Kafka 的 advertised 地址、Oracle 动态端口都可能与默认值不同，以实际配置为准。",
+    "明文协议（Telnet、HTTP、未加密 Docker API）不要暴露公网；远程管理优先走 VPN 或 SSH 隧道。"
+  ],
+  "related": [
+    { "label": "ss", "href": "../linux/ss.html", "desc": "查看监听端口、连接与进程" },
+    { "label": "lsof", "href": "../linux/lsof.html", "desc": "按端口反查进程与文件" },
+    { "label": "port-in-use", "href": "../troubleshoot/port-in-use.html", "desc": "端口占用的定位与处理" },
+    { "label": "network-troubleshooting-cheatsheet", "href": "network-troubleshooting-cheatsheet.html", "desc": "分层网络排障速查" },
+    { "label": "tcpdump-cheatsheet", "href": "tcpdump-cheatsheet.html", "desc": "按端口与协议抓包" }
+  ],
+  "links": [
+    { "label": "IANA Service Name and Transport Protocol Port Number Registry", "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml" },
+    { "label": "Kubernetes Service NodePort", "url": "https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport" },
+    { "label": "Redis Cluster specification", "url": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/" },
+    { "label": "etcd configuration", "url": "https://etcd.io/docs/v3.7/op-guide/configuration/" }
+  ],
+  "quiz": [
+    { "q": "etcd 的客户端端口和 peer 端口分别是什么？防火墙为什么两个都要放行？", "a": "客户端 2379，peer 2380；成员之间要交换 Raft 数据，只放 2379 会导致集群无法形成 quorum。" },
+    { "q": "Redis Cluster 除了 6379 还要注意哪个端口？", "a": "集群总线默认 16379，节点通信和故障转移依赖它。" },
+    { "q": "为什么不能只凭端口号判断运行的是什么服务？", "a": "端口只是约定，同一端口可能被不同进程占用；应看监听地址、进程、TLS 和实际协议。" }
+  ]
+}

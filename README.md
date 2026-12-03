@@ -1,6 +1,6 @@
 # 命令速查栈(多分支)
 
-Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL 多分支速查栈。支持多分支切换,新增分支不需要改代码。
+Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL / 测试与质量 多分支速查栈。支持多分支切换,新增分支不需要改代码。
 
 ## 快速开始
 
@@ -71,33 +71,35 @@ public/  public.zip        发布暂存与打包产物(gitignore,由 npm run pac
 
 ## 首页
 
-`template/index.ejs` 渲染十四分支入口,采用蓝紫渐变、圆角卡片与胶囊式分支标签,让首页到内页的过渡保持连续。页面包含品牌文字标识、分支切换、全局搜索、条目/分支/分类统计、按目的进入的“我想…”(查命令 / 学一个领域 / 排故障 / 上线服务 / 跟着向导查)五张场景卡与“每日复习”“故障诊断向导”入口、十四个分支索引卡(名称、描述、分类与条目数)、跨分支高频入口,以及首屏可见的“小彩蛋”游戏入口。样式集中在 `assets/css/index.css` 的首页段落;分支卡片与计数由构建参数 `branchCards` 注入,配置了 `learningPath` 的分支页顶部会注入学习路径入口。
+`template/index.ejs` 渲染十五分支入口,采用蓝紫渐变、圆角卡片与胶囊式分支标签,让首页到内页的过渡保持连续。页面包含品牌文字标识、分支切换、全局搜索、条目/分支/分类统计、按目的进入的“我想…”(查命令 / 学一个领域 / 排故障 / 上线服务 / 跟着向导查)五张场景卡与“每日复习”“故障诊断向导”入口、十五个分支索引卡(名称、描述、分类与条目数)、跨分支高频入口,以及首屏可见的“小彩蛋”游戏入口。样式集中在 `assets/css/index.css` 的首页段落;分支卡片与计数由构建参数 `branchCards` 注入,配置了 `learningPath` 的分支页顶部会注入学习路径入口。
 
-首页不按单一命令栈组织,而是把 Linux、Windows、macOS、Kubernetes、DevOps、排障、网络工程、虚拟化与私有云、指南、中间件、教程、AI 与 MLOps、Office、SQL 作为十四个并列入口;页脚保留“全部条目”“故障诊断向导”“每日复习”、收藏提示、备案号与署名。
+首页不按单一命令栈组织,而是把 Linux、Windows、macOS、Kubernetes、DevOps、排障、网络工程、虚拟化与私有云、指南、中间件、教程、AI 与 MLOps、Office、SQL、测试与质量作为十五个并列入口;页脚保留“全部条目”“故障诊断向导”“每日复习”、收藏提示、备案号与署名。
 
 ## 学习层
 
 站点在“查”之外提供一条“学”的路径,相关页面集中在指南分支的“学习路径”类目:
 
-- `/guide/learning-paths.html`:总入口,列出 16 条领域路径、4 条岗位路径、15 个心智模型和 35 个故障演练,并给出六周推进建议;技术选型从 `technology-selection-map` 的七条决策树进入。
+- `/guide/learning-paths.html`:总入口,列出 17 条领域路径、4 条岗位路径、16 个心智模型和 35 个故障演练,并给出六周推进建议;技术选型从 `technology-selection-map` 的七条决策树进入。
 - 学习路径:多数领域 4 个阶段,SQL 与虚拟化路径为 5 个阶段,每阶段含阅读顺序(通常 7–13 个真实站内链接)、动手任务和过关标准,如 `linux-learning-path`、`k8s-learning-path`;另有可观测性、数据库、网络三条跨域路径。
 - 心智模型:每个领域一页,只讲 5–7 个核心概念和它们的关系,如 `linux-mental-model`、`observability-mental-model`。
 - 故障演练:教程分支 `lab` 类目的 35 页(12 个基础、10 个进阶、13 个变更/恢复),在 kind、Docker Compose 或临时目录里注入故障,按“观察 → 判断 → 修复 → 复盘”练习,不碰生产;其中 13 个变更/恢复演练覆盖 K8s 升级、证书轮换、数据库切换、etcd 快照恢复、区域故障、Redis 切换、Kafka broker 替换、备份恢复验证、Velero 恢复、PostgreSQL PITR、Kafka 恢复、Elasticsearch 恢复和 DNS 提供商切换;`lab-learning-path` 给出四周基础计划和进阶插入方式;各 Lab 的实际执行程度、验证限制和下一批计划见 [LAB-SMOKE-STATUS.md](LAB-SMOKE-STATUS.md)。
 - 故障复盘:排障分支的 15 篇匿名化合成案例(如 `incident-dns-ndots`、`incident-etcd-quorum`),按“现象 → 时间线 → 影响面 → 误导线索 → 根因 → 修复 → 预防”展开,用于练习从错误线索中收敛。
 - 恢复 Runbook:指南分支的 `runbook-etcd-restore`、`runbook-velero-restore`、`runbook-postgres-pitr`、`runbook-kafka-restore`、`runbook-es-restore`、`runbook-k8s-upgrade`、`runbook-cert-rotation`、`runbook-db-failover`、`runbook-redis-failover`、`runbook-kafka-broker-replace`、`runbook-dns-failover`、`runbook-backup-restore-verification`,按“前置检查 → 恢复步骤 → 验证 → 失败回滚”组织;新增页面均从事故响应手册、排障学习路径和灾难恢复页手工入链,其中升级、证书、切换、etcd 恢复和区域综合演练有对应的 `lab-*` 演练页。
 - 平台生命周期:`platform-lifecycle-matrix` 汇总操作系统、Kubernetes 与 DevOps 工具的支持窗口和升级节点;`version-eol-matrix` 继续维护 K8s/AI/中间件的版本与 EOL。
-- 速查与快捷键:`cheatsheet-index` 按系统、K8s、网络、数据库、DevOps、安全和 AI 汇总 42 张速查表;`shortcuts-overview` 汇总 Windows、macOS、Linux 桌面、终端、浏览器、VS Code 和 Office 七类快捷键；指南分支保留三件套总表，Office 分支另有 Word、PowerPoint 与 Excel 的快捷键专题页。
+- 速查与快捷键:`cheatsheet-index` 按系统、K8s、网络、数据库、DevOps、安全和 AI 汇总 43 张速查表;`shortcuts-overview` 汇总 Windows、macOS、Linux 桌面、终端、浏览器、VS Code 和 Office 七类快捷键；指南分支保留三件套总表，Office 分支另有 Word、PowerPoint 与 Excel 的快捷键专题页。
 - 公开事故复盘:指南分支收录 AWS S3 2017、GitLab 2017、GitHub 2018、Cloudflare 2019/2020、CircleCI 2023、Slack 2021、Datadog 2023、Roblox 2021、Facebook 2021、Google Cloud 2019、AWS Kinesis 2020 共 12 篇摘要与检查清单,事实以原始报告为准;`public-postmortem-index` 按根因分组,把事故、教训和对应 Runbook 串起来。
 - 精确错误页:排障分支覆盖 `x509`、`connection reset`、`context deadline exceeded`、`i/o timeout`、`TLS handshake timeout` 等精确报错;Windows/macOS 排障单独成类。
 - 企业运维:Windows 侧新增 WinRM、GPO 诊断、AD 复制排障、Defender/Intune;macOS 侧新增 MDM、FileVault、钥匙串,覆盖注册、策略下发、复制健康和凭据管理。
-- 读完自测:全部 2,327 个页面在页尾有 3 道自测题,答案折叠;`/review.html` 从全站 6,980 道题中抽题,支持按分支筛选、只练错题、连续答对两次移出随机池、每日一题和掌握进度。
-- 版本与生命周期:指南分支的 `version-eol-matrix` 集中记录 Kubernetes、AI 推理与中间件的当前版本、EOL/归档状态和迁移建议;`npm run freshness` 负责检查这些页面的最后核对日期。
-- `/diagnose.html`:6 棵可点击的故障决策树,覆盖 502/504、Pod Pending/CrashLoop、磁盘满/inode、DNS/网络、CPU/负载和数据库连接/慢查询;每步给出引导问题、验证命令和对应条目。
+- 读完自测:全部 2,356 个页面在页尾有 3 道自测题,答案折叠;`/review.html` 从全站 7,067 道题中抽题,支持按分支筛选、只练错题、连续答对两次移出随机池、每日一题和掌握进度。
+- 版本与生命周期:指南分支的 `version-eol-matrix` 集中记录 Kubernetes、AI 推理与中间件的当前版本、EOL/归档状态和迁移建议;`npm run freshness` 负责检查这些页面的最后核对日期。该页的表格由 `assets/data/version-eol.json` 生成,`npm run version-table:check` 校验源数据与页面一致。
+- 主题入口:指南分支新增 `nginx-hub`、`kafka-hub`、`postgres-hub`、`mysql-hub`、`redis-hub`,把跨分支的命令、排障、教程、恢复手册和选型页集中到一个入口;`cloud-equivalence` 对照 AWS/Azure/GCP/阿里云/腾讯云/华为云的常用服务,`common-ports` 收常用端口与防火墙注意项。
+- 结构化速查:`error-code-index` 增加 HTTP、Linux errno、MySQL 与 PostgreSQL 错误码表,数据在 `assets/data/error-codes.json`;`cloud-equivalence`、`common-ports` 与主题 Hub 由 `assets/data/*.json` 生成,`npm run data-pages:check` 校验一致性;版本表与错误码表分别用 `npm run version-table:check`、`npm run error-codes:check` 校验。
+- `/diagnose.html`:10 棵可点击的故障决策树,覆盖 502/504、Pod Pending/CrashLoop、磁盘满/inode、DNS/网络、CPU/负载、数据库连接/慢查询,以及 TLS/证书、K8s 调度与驱逐、数据库复制延迟、磁盘空间与 IO;每步给出引导问题、验证命令和对应条目。
 
 ## 详情页阅读体验
 
 - 长页目录:正文达到 8,000 字时,在标题与简介之后自动插入本页目录,锚点直接跳到对应章节;短页不显示,避免噪声。
-- 相关命令:自动推荐按“同分类同前缀 → 同分类 → 同前缀 → 字母序邻居”排序,以卡片形式展示命令名、所属分支与一句话说明,比纯字母邻居更贴近当前主题;累计核对 590 个高频页,为其中 583 页补齐 4–6 条跨工具链的手工相关命令,AI、DevOps、K8s、中间件、教程、指南、Windows、macOS 的相关命令覆盖均达到 100%,Linux 提升到 71%。
+- 相关命令:自动推荐按“同分类同前缀 → 同分类 → 同前缀 → 字母序邻居”排序,以卡片形式展示命令名、所属分支与一句话说明,比纯字母邻居更贴近当前主题;累计核对 590 个高频页,为其中 583 页补齐 4–6 条跨工具链的手工相关命令。2026-12 又把 248 个 Linux 长尾页的字母邻居链接替换为语义相近的页面,内容报告中的相关区块覆盖为 Linux 98%、其余分支 100%;14 个低置信度页面回退到自动推荐。
 - 面包屑、上一条/下一条与手工维护的 `## 相关命令` 区块保持原样;页面已有手工相关命令时不再叠加自动推荐。版本敏感页显示“版本信息最后核对”日期。
 - 分类页会显示“先读这三篇”,由 `assets/data/category-featured.json` 配置;构建期校验 slug 必须属于该分类,写错直接失败。
 - 搜索支持别名(如 `k8s` → kubectl、`ripgrep` → rg、`fdfind` → fd),配置在 `assets/data/search-aliases.json`。
@@ -120,6 +122,19 @@ public/  public.zip        发布暂存与打包产物(gitignore,由 npm run pac
 - **虚拟化与私有云分支**:Hypervisor 与虚拟机生命周期、虚拟网络/磁盘/快照、Proxmox VE、VMware vSphere、KVM/libvirt、OpenStack、Ceph、TrueNAS、ZFS,以及迁移、备份、性能、安全和私有云运维。
 - **服务器硬件**:Linux 分支新增 `hardware` 分类,覆盖 `smartctl`、`nvme`、`ipmitool`、`megacli`、`storcli`、`sas2ircu`、`mcelog`、`sensors`、`racadm` 与 RAID 重建、硬件排障。
 - **云平台服务**:DevOps 分支的 `cloud` 分类在原有 CLI 基础上补充 AWS EC2/S3/IAM/VPC、Azure VM/Blob/VNet、GCP Compute/Storage/IAM、阿里云 ECS/OSS/RAM/VPC、腾讯云 CVM/COS、华为云 ECS/OBS,以及通用 IAM 与网络排障。
+
+## 测试与质量
+
+新分支 `testing` 收录 20 篇测试与质量内容,分 6 个分类:
+
+- **单元测试**:`pytest`、`pytest-fixtures`、`junit5`、`coverage-py`。
+- **接口测试**:`postman-newman`、`rest-assured`、`supertest`。
+- **端到端测试**:`playwright`、`cypress`、`selenium`。
+- **性能测试**:`k6`、`jmeter`、`locust`。
+- **契约与集成**:`testcontainers`、`pact`、`wiremock`。
+- **质量度量**:`jacoco`、`flaky-tests`、`ci-quality-gates`、`test-data-management`。
+
+指南分支配套 `testing-learning-path`(四阶段:单元与接口 → 端到端 → 性能与契约 → 质量门禁)和 `testing-mental-model`(测试金字塔、隔离与确定性、契约、覆盖率与 flaky test)。每页保留可执行示例、真实易错点和 3 道读完自测。
 
 ## 贪吃蛇小游戏
 
@@ -223,7 +238,10 @@ npm run check-links    # 产物内链完整性(零 404)
 npm run check-external # 参考链接章节的外部 URL 可用性(可选 --strict)
 npm run freshness      # 版本敏感页与已登记页的最后核对日期
 npm run quiz-audit     # 自测题质量(答案过短、缺少原因的是非题)
-npm run verify         # validate + build + check-links
+npm run data-pages     # 重新生成云对照、端口表与主题 Hub
+npm run version-table  # 从 version-eol.json 重新生成版本/EOL 表
+npm run error-codes    # 从 error-codes.json 重新生成错误码速查
+npm run verify         # validate + 数据页检查 + build + check-links
 npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接上传)
 ```
 
@@ -236,14 +254,14 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 
 `npm run content-graph` 统计 Markdown 中指向站内页面的编辑性入链，默认列出 ≤1 条入链的页面、零入链页和分支汇总；`--branch=guide --max=1` 可只看指南分支。仓库同时提供每月自动执行的外链巡检工作流（`.github/workflows/external-links.yml`），报告保留 90 天。
 
-`npm run check-external` 只读取 Markdown 的 `## 参考链接` 章节，HEAD 失败时回退 GET，并对同一 URL 去重。它默认只报告不阻断；需要让 CI 失败时加 `--strict`，可用 `--limit`、`--timeout`、`--concurrency`、`--retry` 控制检查规模；`assets/data/external-link-allowlist.json` 的 host 仅对 403/429 生效，`--no-allowlist` 可关闭。2026-10-25 首轮清理将 Linux 的 67 个 URL 替换为可用官方页面、删除 17 个无可靠替代的死链；非 Linux 分支替换 35 个、删除 19 个，另有 2 个确认已恢复；二次复检又清理 19 个 404，403/超时按 host 汇总在 `docs/external-link-audit-2026-10-25.md`。
+`npm run check-external` 只读取 Markdown 的 `## 参考链接` 章节，HEAD 失败时回退 GET，并对同一 URL 去重。它默认只报告不阻断；需要让 CI 失败时加 `--strict`，可用 `--limit`、`--timeout`、`--concurrency`、`--retry` 控制检查规模；`assets/data/external-link-allowlist.json` 的 host 仅对 403/429 生效，`--no-allowlist` 可关闭。默认对 404 再用浏览器 UA 的 `curl` 复检一次，避免 TLS 指纹导致的误报；`--no-curl` 可关闭。2026-10-25 首轮清理将 Linux 的 67 个 URL 替换为可用官方页面、删除 17 个无可靠替代的死链；非 Linux 分支替换 35 个、删除 19 个，另有 2 个确认已恢复；二次复检又清理 19 个 404，403/超时按 host 汇总在 `docs/external-link-audit-2026-10-25.md`。2026-12-03 又替换 30 个失效链接并修正检查器 UA，记录见 `docs/external-link-fix-2026-12-03.md`。
 
 ## SEO 产物
 
 构建会自动产出:
 
 - `robots.txt`:允许抓取,并指向 `https://www.dos2unix.cn/sitemap.xml`
-- `sitemap.xml`:首页、分支页、`hot.html`、`diagnose.html`、分类页与全部命令页(2,462 条)
+- `sitemap.xml`:首页、分支页、`hot.html`、`diagnose.html`、分类页与全部命令页(2,499 条)
 - 每页独立的 `<title>` / `meta description` / `canonical` / Open Graph
 - 详情页 JSON-LD:`BreadcrumbList` + `FAQPage`;Lab 页额外输出 `HowTo`
 - `404.html`:托管平台若默认读取根目录 404 页面,可直接生效(不需要 nginx)
@@ -251,7 +269,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 标题与描述的文本处理在 `scripts/lib/seo.mjs`,页面级参数在 `scripts/build.mjs` 的渲染段集中生成,不再使用模板拼接。
 `list.html`、`snake.html`、`tetris.html`、`404.html` 均为 `noindex,follow`。
 
-当前构建规模:2,467 个 HTML、2,327 个内容页、sitemap 2,462 条、站内链接 102,951 条(校验零 404)。
+当前构建规模:2,504 个 HTML、2,356 个内容页、sitemap 2,499 条、站内链接 107,206 条(校验零 404)。
 
 ## 二级分类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL)
 
@@ -260,7 +278,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 - `categories`: 分类 id、名称、顺序、短描述 `desc`、长描述 `longDesc`
 - `assignments`: 每个页面 slug → 分类 id
 
-当前有十四份:
+当前有十五份:
 
 - `command/linux/categories.json`:17 个分类、874 条
 - `command/windows/categories.json`:6 个分类、103 条
@@ -270,12 +288,13 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 - `command/troubleshoot/categories.json`:10 个分类、182 条
 - `command/network/categories.json`:6 个分类、36 条
 - `command/virtualization/categories.json`:6 个分类、36 条
-- `command/guide/categories.json`:12 个分类、208 条
+- `command/guide/categories.json`:13 个分类、217 条
 - `command/middleware/categories.json`:11 个分类、81 条
 - `command/tutorial/categories.json`:3 个分类、90 条
 - `command/ai/categories.json`:7 个分类、146 条
 - `command/office/categories.json`:6 个分类、45 条
 - `command/sql/categories.json`:7 个分类、44 条
+- `command/testing/categories.json`:6 个分类、20 条
 
 构建时会校验:
 
@@ -315,6 +334,23 @@ Token 读取顺序:`--token=` > `BAIDU_TOKEN` 环境变量 > `.baidu-token` 文�
 - PV = 页面加载次数;UV = 当日去重访客(优先 localStorage 随机 ID,存不下时回退 IP 哈希)。UV 明细约保留 180 天(低频清理),PV 长期保留。
 - 接口内置 PHP 限流(默认每 IP 每分钟 120 次,`rate_limit` 可调/关闭),不需要 nginx `limit_req` 也能防基本刷量。
 
+### 搜索词聚合
+
+站内搜索在用户提交搜索时（按 Enter 或点击搜索按钮）上报一次聚合数据，用于发现零结果和高频查询：
+
+- 前端请求 `https://www.dos2unix.cn/api/search.php`，DNT 访客不上报，同一查询 1 秒内去重。
+- 服务端只存归一化后的查询词、结果数、分支、日期和命中次数；不存原始 IP、UA 或页面 URL。
+- 部署时把 `server/search.php` 与 `visit.php` 放在同一 `api/` 目录，复用 `config.php` 的数据库、`allowed_origins`、`rate_limit` 与 `secret`；首次请求自动建表。
+- 没有 `CREATE` 权限时，用 `server/schema.sql` 手动导入 `search_daily` 与 `search_rate` 两张表。
+- 查询示例：
+
+```sql
+SELECT day, query, results, hits
+FROM search_daily
+ORDER BY day DESC, hits DESC
+LIMIT 50;
+```
+
 ### 虚拟主机(MySQL)
 
 适用于只有 FTP/面板、没有 nginx 配置和 shell 的虚拟主机。要求 PHP 7.4+(推荐 8.x)、`pdo_mysql`、MySQL 5.7+。
@@ -323,6 +359,7 @@ Token 读取顺序:`--token=` > `BAIDU_TOKEN` 环境变量 > `.baidu-token` 文�
 
    ```text
    htdocs/api/visit.php          ← server/visit.php
+   htdocs/api/search.php         ← server/search.php(搜索词聚合,可选)
    htdocs/api/config.php         ← 由 server/config.sample.php 复制后填写
    htdocs/api/schema.sql         ← 可选,数据库用户没有 CREATE 权限时导入
    ```
@@ -351,6 +388,7 @@ Token 读取顺序:`--token=` > `BAIDU_TOKEN` 环境变量 > `.baidu-token` 文�
 # 1. 建目录并上传接口(路径按实际面板调整)
 mkdir -p /www/wwwroot/dos2unix.cn-api/data
 scp server/visit.php root@<server>:/www/wwwroot/dos2unix.cn-api/visit.php
+scp server/search.php root@<server>:/www/wwwroot/dos2unix.cn-api/search.php
 chown -R www:www /www/wwwroot/dos2unix.cn-api
 chmod 750 /www/wwwroot/dos2unix.cn-api/data
 ```
@@ -366,6 +404,14 @@ location = /api/visit.php {
     fastcgi_param SCRIPT_FILENAME /www/wwwroot/dos2unix.cn-api/visit.php;
     fastcgi_param SCRIPT_NAME /api/visit.php;
     fastcgi_pass unix:/run/php/php8.2-fpm.sock;   # 按实际 socket 或 127.0.0.1:9000 改
+}
+
+location = /api/search.php {
+    limit_req zone=visits burst=10 nodelay;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME /www/wwwroot/dos2unix.cn-api/search.php;
+    fastcgi_param SCRIPT_NAME /api/search.php;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
 }
 ```
 
@@ -440,12 +486,13 @@ npm run test:visits-api      # SQLite + MySQL 5.7 两套 Docker 集成测试
 | 排障 | 182 | 按报错/现象组织:系统、磁盘、网络、权限证书、JVM/Go/Node、etcd/APIServer/CNI/CSI、Nginx、MySQL/PostgreSQL、Redis/Kafka/RabbitMQ、K8s 控制面与中间件连接问题,以及 Python/Ruby/PHP 运行时、MongoDB/ClickHouse/Pulsar/Trino、Node OOM、.NET 崩溃、Windows 蓝屏/AD 登录、macOS 启动/崩溃、IPv6/gRPC/WebSocket/DNS ndots/TCP 状态等运行时与数据排障 |
 | 网络工程 | 36 | VLAN/Trunk、链路聚合、STP、端口安全、DHCP Snooping、ARP Inspection、静态路由、OSPF、BGP、路由策略、VRF、BFD、ACL、NAT、安全区域、IPsec VPN、AAA、Cisco/华为/H3C/Juniper/锐捷命令对照,以及 Wireshark/NetFlow/SNMP/NTP/配置备份与分层排障 |
 | 虚拟化与私有云 | 36 | Hypervisor、虚拟机生命周期、虚拟网络/磁盘/快照、Proxmox VE、VMware vSphere、KVM/libvirt、OpenStack、Ceph、TrueNAS、ZFS,以及迁移、备份、性能、安全和私有云运维 |
-| 指南 | 208 | 工具对比、速查表、路线图/检查清单、学习路径与心智模型、Windows 系统操作、PowerShell 概念、Vim 系列、快捷键与跨平台对照,以及恢复 Runbook、公开事故复盘、复盘索引、技术选型决策地图、速查表索引、快捷键总览和平台生命周期矩阵;学习路径覆盖 16 条领域路径、4 条岗位路径和 15 个心智模型,并串联教程分支的 35 个故障演练,覆盖选型、上线检查、性能排查、可观测性、容器安全、CI/CD 成熟度、SRE 值班、迁移、成本、事故响应、AI 基础设施、RAG 与 GPU 集群 |
+| 指南 | 217 | 工具对比、速查表、路线图/检查清单、学习路径与心智模型、主题入口、Windows 系统操作、PowerShell 概念、Vim 系列、快捷键与跨平台对照,以及恢复 Runbook、公开事故复盘、复盘索引、技术选型决策地图、速查表索引、快捷键总览和平台生命周期矩阵;学习路径覆盖 17 条领域路径、4 条岗位路径和 16 个心智模型,并串联教程分支的 35 个故障演练,覆盖选型、上线检查、性能排查、可观测性、容器安全、CI/CD 成熟度、SRE 值班、迁移、成本、事故响应、AI 基础设施、RAG、GPU 集群与测试质量 |
 | 中间件 | 81 | Elasticsearch/OpenSearch/Logstash/Kibana/Filebeat/Vector、Kafka/ZooKeeper/Schema Registry/ksqlDB/RabbitMQ、Nginx/HAProxy/Keepalived/Keycloak、Nexus/JFrog、PostgreSQL/PgBouncer/ProxySQL/MySQL Router,以及 MQTT、Nacos/Apollo、Temporal/Airflow、Qdrant/Milvus、Valkey/KeyDB,以及 RocketMQ/Dubbo/ShardingSphere/Seata/Canal/Arthas 等 Java 生态中间件;补充 MinIO/Harbor、Consul/etcd、Pulsar/NATS JetStream、DolphinScheduler/XXL-JOB、Vespa/FAISS |
 | 教程 | 90 | 迁移与升级(MySQL→PostgreSQL、Elasticsearch→OpenSearch、Prometheus→VictoriaMetrics、VM/Compose→Kubernetes 等)、搭建实战(Argo Workflows、Tekton、Flux、Gatekeeper、Falco、OpenBao、Temporal、Airflow、ClickHouse、StarRocks、MinIO、Ceph 等),以及 35 个本地故障演练(磁盘满/inode/CPU/网络/K8s/MySQL/PostgreSQL/Kafka/Redis/OOM/镜像/证书/Helm/etcd/K8s 升级/数据库切换/区域故障等) |
 | AI 与 MLOps | 146 | GPU 监控与容器运行时、CUDA/NCCL、Ollama/vLLM/SGLang/TGI/TensorRT-LLM 推理、torchrun/DeepSpeed/Ray/Megatron 训练、PEFT/TRL/Axolotl/Unsloth 微调、LangChain/LlamaIndex/RAGFlow/Dify 应用、MLflow/DVC/W&B/Langfuse 实验与可观测性,以及 Ragas/DeepEval/Guardrails/Llama Guard/promptfoo/Inspect AI/garak/LangSmith 评估与红队、LangGraph/CrewAI/AutoGen/MCP/DSPy/Pydantic AI/smolagents/OpenAI Agents SDK/A2A Agent、GraphRAG/reranker/Milvus 运维、推理调优/量化/投机解码、Weaviate/Chroma 运维、Triton/Ray Serve/Slurm/模型注册,以及 GPU Xid、NCCL 卡死、vLLM OOM、模型加载失败、推理延迟、Ray 调度、训练 loss 异常、checkpoint 损坏、分布式训练卡死、GPU 节点生命周期、RAG 召回质量、embedding 迁移、Agent 运行时观测和推理自动扩缩容等运行态排障 |
 | Office | 45 | Excel 快捷键、单元格与填充、排序筛选、条件格式、数据验证、冻结打印、图表;SUMIFS/IF/VLOOKUP/XLOOKUP/INDEX-MATCH/COUNTIFS/文本/日期函数;透视表、动态数组、Power Query;录制宏、VBA 语法、Range/Cells、循环、工作簿与错误处理;Word 快捷键、样式、目录、分节页眉、邮件合并、修订、域与通配符替换;PowerPoint 快捷键、母版与版式、新建/动画/演讲者视图/导出;Excel Power Pivot、模拟分析、仪表盘;Word 页眉页脚、表格、表单 |
 | SQL | 44 | 零基础入门:数据库/表/行/列/主键、MySQL 8 安装、`sql_tutorial` 五表练习库、SELECT/WHERE/ORDER BY/LIMIT/DISTINCT、COUNT/SUM/AVG/GROUP BY/HAVING、INNER/LEFT/RIGHT/CROSS JOIN、子查询/UNION、INSERT/UPDATE/DELETE、CREATE/ALTER TABLE、事务、索引与 EXPLAIN、窗口函数、CTE、日期字符串函数、SQL 注入防御与常见报错对照;进阶补充复杂 JOIN、窗口实战、查询优化、事务隔离、方言差异、数据建模、导入导出、报表项目、速查表与练习题 |
+| 测试与质量 | 20 | pytest、pytest fixture、JUnit 5、coverage.py、Postman/Newman、REST Assured、Supertest、Playwright、Cypress、Selenium、k6、JMeter、Locust、Testcontainers、Pact、WireMock、JaCoCo、flaky test 治理、CI 质量门禁与测试数据管理 |
 
 Kubernetes 分支按方向划分:
 
@@ -510,7 +557,7 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
                  redis-hotkey elasticsearch-yellow rabbitmq-queue-backlog
 ```
 
-指南分支共 12 个分类、208 页。下面按用途列出主要学习内容(42 个工具对比与替代、44 个速查/矩阵/索引页、15 个路线图/检查清单、37 个学习路径与心智模型、6 个术语与索引页):
+指南分支共 13 个分类、217 页。下面按用途列出主要学习内容(43 个工具对比与替代、45 个速查/矩阵/索引页、15 个路线图/检查清单、39 个学习路径与心智模型、5 个主题入口、6 个术语与索引页):
 
 ```
 工具对比   ansible-vs-puppet ansible-vs-terraform argocd-vs-flux
@@ -526,7 +573,7 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
            vllm-vs-sglang qdrant-vs-milvus emqx-vs-mosquitto
            temporal-vs-airflow valkey-vs-redis crossplane-vs-terraform
            karpenter-vs-cluster-autoscaler envoy-gateway-vs-nginx-ingress
-           pgvector-vs-qdrant deprecated-commands
+           pgvector-vs-qdrant deprecated-commands cloud-equivalence
 速查与矩阵 ansible-cheatsheet awk-cheatsheet bash-cheatsheet
            curl-cheatsheet docker-cheatsheet find-cheatsheet git-cheatsheet
            grep-cheatsheet jq-cheatsheet k8s-troubleshooting-cheatsheet
@@ -542,7 +589,7 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
            linux-signal-cheatsheet http-status-cheatsheet dns-cheatsheet
            tls-cheatsheet k8s-rbac-cheatsheet cron-cheatsheet
            regex-cheatsheet version-eol-matrix platform-lifecycle-matrix
-           cheatsheet-index
+           common-ports cheatsheet-index
 路线图     k8s-production-checklist linux-performance-triage
            observability-roadmap database-selection-roadmap
            container-security-checklist cicd-maturity-roadmap
@@ -557,7 +604,7 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
            network-learning-path lab-learning-path learning-paths
            windows-learning-path macos-learning-path sql-learning-path
            office-learning-path network-engineering-learning-path
-           virtualization-learning-path
+           virtualization-learning-path testing-learning-path
            role-sre-onboarding role-backend-oncall role-data-platform
            role-ai-infra-oncall
 心智模型   linux-mental-model k8s-mental-model devops-mental-model
@@ -565,12 +612,13 @@ Kubernetes       crashloopbackoff imagepullbackoff pod-pending pod-evicted probe
            security-mental-model observability-mental-model
            database-mental-model network-mental-model windows-mental-model
            macos-mental-model sql-mental-model network-engineering-mental-model
-           virtualization-mental-model
+           virtualization-mental-model testing-mental-model
+主题入口   nginx-hub kafka-hub postgres-hub mysql-hub redis-hub
 术语与索引 build-index migration-index error-code-index linux-command-map
            linux-long-tail-index glossary-index
 ```
 
-另有五个入口页:`technology-selection-map` 用七条决策树把 42 篇工具对比与替代页分流,`public-postmortem-index` 按根因把 12 篇公开复盘和 12 篇 Runbook 串起来,`cheatsheet-index` 汇总 42 张速查表,`shortcuts-overview` 汇总 7 个平台的快捷键页,`glossary-index` 汇总 122 条术语与缩写。
+另有入口页:`technology-selection-map` 用七条决策树把 43 篇工具对比与替代页分流,`public-postmortem-index` 按根因把 12 篇公开复盘和 12 篇 Runbook 串起来,`cheatsheet-index` 汇总 43 张速查表,`shortcuts-overview` 汇总 7 个平台的快捷键页,`glossary-index` 汇总 122 条术语与缩写。`nginx-hub`、`kafka-hub`、`postgres-hub`、`mysql-hub`、`redis-hub` 是五个跨分支主题入口,`cloud-equivalence` 做六家云服务对照,`common-ports` 收常用端口。
 
 中间件分支按服务划分:
 
@@ -689,7 +737,7 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 
 本站内容（除另有标注外）采用 [LICENSE](LICENSE) 的 MIT 许可，Copyright © 2026 dos2un1x。
 
-全站 2,327 页，按 14 个分支、118 个分类组织：
+全站 2,356 页，按 15 个分支、125 个分类组织：
 
 - Linux：874 页
 - Windows：103 页
@@ -699,12 +747,13 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 - 排障：182 页
 - 网络工程：36 页
 - 虚拟化与私有云：36 页
-- 指南：208 页
+- 指南：217 页
 - 中间件：81 页
 - 教程：90 页
 - AI 与 MLOps：146 页
 - Office：45 页
 - SQL：44 页
+- 测试与质量：20 页
 
 引用第三方工具或文档时，页面内保留官方来源链接；正文、示例取舍与排错说明由本站组织。分发或复用内容时请保留 LICENSE。
 

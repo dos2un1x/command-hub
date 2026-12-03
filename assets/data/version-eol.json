@@ -1,0 +1,64 @@
+{
+  "checked": "2026-10-24",
+  "sections": [
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes 生态",
+      "rows": [
+        { "project": "Gateway API", "status": "活跃", "version": "v1.6.3；TLSRoute 自 v1.5、TCPRoute/UDPRoute 自 v1.6 进入 standard", "advice": "新部署优先 standard 通道" },
+        { "project": "ingress-nginx", "status": "已退役", "version": "2026-03 停止维护，最后 v1.15.1", "advice": "迁移到 Gateway API 或其他实现" },
+        { "project": "KubeRay", "status": "Sandbox", "version": "v1.7.1；2026-09 获 CNCF Sandbox 接纳", "advice": "仓库已迁至 `kuberay-project`" },
+        { "project": "KServe", "status": "孵化中", "version": "v0.21.0；CNCF incubating", "advice": "默认仍为 Knative 模式" },
+        { "project": "Kubeflow Pipelines", "status": "活跃", "version": "2.17.3；底层 Argo v4.0.6", "advice": "默认存储已从 MinIO 改为 SeaweedFS" },
+        { "project": "Kubeflow", "status": "毕业", "version": "26.03.1；2026-08 从 CNCF 毕业", "advice": "用 kustomize 安装，kfctl 已归档" },
+        { "project": "Volcano", "status": "活跃", "version": "v1.16.0", "advice": "批调度与 gang scheduling" },
+        { "project": "MinIO", "status": "已归档", "version": "2026-02-12 仓库只读；最后 release 2025-10-15", "advice": "新部署改用其他 S3 兼容存储" },
+        { "project": "Dragonfly", "status": "毕业", "version": "2026-01-14 从 CNCF 毕业", "advice": "镜像分发可评估" },
+        { "project": "Karmada", "status": "毕业", "version": "2026-09-07 从 CNCF 毕业", "advice": "多集群编排" },
+        { "project": "Kyverno", "status": "毕业", "version": "2026-03-24 从 CNCF 毕业", "advice": "策略引擎" },
+        { "project": "Confidential Containers", "status": "孵化中", "version": "2026-07-22 晋升 incubating", "advice": "依赖硬件 TEE" },
+        { "project": "Metal3", "status": "孵化中", "version": "2025-08-27 晋升 incubating", "advice": "裸金属管理" },
+        { "project": "Strimzi", "status": "活跃", "version": "0.46 起移除 ZooKeeper，1.x 仅 KRaft", "advice": "旧集群先在 0.45.x 完成迁移" },
+        { "project": "Rook", "status": "活跃", "version": "v1.21.x；支持 Kubernetes 1.32–1.37", "advice": "Ceph Operator" },
+        { "project": "Multus", "status": "活跃", "version": "4.3.x 为稳定线", "advice": "注解不带命名空间时使用 Pod 所在命名空间" },
+        { "project": "Gatekeeper", "status": "活跃", "version": "`enforcementAction` 默认 `deny`", "advice": "违规默认阻断，观察模式需显式设为 dryrun" },
+        { "project": "Grafana chart", "status": "活跃", "version": "kube-prometheus-stack 79.0.0 起移除 `prom-operator` 默认密码", "advice": "未显式设置时随机生成并写入 Secret" }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI 推理与训练",
+      "rows": [
+        { "project": "TGI", "status": "维护模式", "version": "3.3.7；官方建议新项目优先 vLLM/SGLang", "advice": "只接受小型修复" },
+        { "project": "Hugging Face CLI", "status": "活跃", "version": "huggingface_hub v1.0 起移除 `huggingface-cli`", "advice": "改用 `hf` 子命令" },
+        { "project": "llama.cpp", "status": "活跃", "version": "仓库已迁至 `ggml-org/llama.cpp`", "advice": "旧链接需更新" },
+        { "project": "LMDeploy", "status": "活跃", "version": "CLI 保留 `lite/serve/chat`，`convert` 已移除", "advice": "量化转换改用新流程" },
+        { "project": "TensorRT-LLM", "status": "活跃", "version": "v1.2.1", "advice": "Qwen 转换脚本在 `examples/models/core/qwen/`" },
+        { "project": "bitsandbytes", "status": "活跃", "version": "支持 NVIDIA/ROCm/XPU/Gaudi/Apple/CPU", "advice": "不同后端算子覆盖不同" },
+        { "project": "vLLM Marlin", "status": "活跃", "version": "支持 Turing（sm75）及以上", "advice": "Turing 不支持 MXFP4" },
+        { "project": "vLLM LoRA", "status": "活跃", "version": "0.12 起移除 `--lora-extra-vocab-size`", "advice": "扩展词表的 LoRA 适配器需改用不扩展方案" },
+        { "project": "AutoGen", "status": "已归档", "version": "官方建议新项目改用 Microsoft Agent Framework", "advice": "不再维护" },
+        { "project": "OpenLLM", "status": "活跃", "version": "v0.6 CLI 保留 `serve`/`run`/`deploy`", "advice": "`build`/`chat` 已移除" }
+      ]
+    },
+    {
+      "id": "middleware",
+      "title": "中间件",
+      "rows": [
+        { "project": "EMQX", "status": "活跃", "version": "5.8 开源版 2026-02-28 EOL；最新 6.3.2（2026-10-16）", "advice": "5.8 部署应迁移到 6.x" },
+        { "project": "Airflow", "status": "活跃", "version": "3.3.2；回填改用 `airflow backfill create`", "advice": "旧 DAG 命令需同步" },
+        { "project": "Memcached", "status": "活跃", "version": "1.5.6 起 UDP 默认关闭", "advice": "需要时显式 `-U <port>`" },
+        { "project": "Elasticsearch", "status": "活跃", "version": "8.0 起安全功能默认开启（认证与 TLS）", "advice": "公网暴露前仍要核对配置" },
+        { "project": "RocketMQ", "status": "活跃", "version": "4.x/5.x `defaultTopicQueueNums` 默认均为 8", "advice": "建议显式指定" },
+        { "project": "RabbitMQ", "status": "活跃", "version": "4.0 起移除经典镜像队列", "advice": "高可用改用 quorum queue" },
+        { "project": "Redis Cluster", "status": "活跃", "version": "集群总线端口默认 16379", "advice": "防火墙需放行数据端口 +10000" },
+        { "project": "PostgreSQL", "status": "活跃", "version": "默认 `shared_buffers=128MB`、`work_mem=4MB`", "advice": "生产按内存与并发调整" },
+        { "project": "Milvus", "status": "活跃", "version": "最新 v3.0.3（2026-10-14）", "advice": "旧 Compose 示例需同步改资产名" },
+        { "project": "Weaviate", "status": "活跃", "version": "最新 1.40.2（2026-10-22）", "advice": "旧镜像 tag 仍可用但不再更新" },
+        { "project": "JFrog", "status": "活跃", "version": "API Key 2024 年 Q4 EOL", "advice": "改用 reference/identity token" },
+        { "project": "NanoMQ", "status": "活跃", "version": "0.25.7 配置为 `listeners.tcp.bind`", "advice": "旧的 `mqtt { url }` 不再适用" },
+        { "project": "ShardingSphere", "status": "活跃", "version": "5.5.1+ 使用 `dataSourceGroups`", "advice": "旧 `dataSources` 需迁移" }
+      ]
+    }
+  ]
+}

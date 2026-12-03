@@ -18,3 +18,22 @@ CREATE TABLE IF NOT EXISTS visit_rate (
   hits INT UNSIGNED NOT NULL DEFAULT 0,
   PRIMARY KEY (ip_hash, minute)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 搜索词聚合：只存归一化查询词、结果数、命中次数与日期；
+-- 不存原始 IP、UA 或页面 URL。接口首次请求也会自动建表。
+CREATE TABLE IF NOT EXISTS search_daily (
+  day DATE NOT NULL,
+  query_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  query VARCHAR(100) NOT NULL,
+  branch VARCHAR(32) NOT NULL DEFAULT '',
+  results INT UNSIGNED NOT NULL DEFAULT 0,
+  hits INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, query_hash, branch)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS search_rate (
+  ip_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  minute INT UNSIGNED NOT NULL,
+  hits INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (ip_hash, minute)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

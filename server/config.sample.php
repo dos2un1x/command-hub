@@ -27,6 +27,7 @@ return [
 
     // 允许写入计数的域名（Origin 精确匹配）；只读展示不受此限制。
     // 新增域名在这里加一行即可，不需要改代码；GitHub Pages 镜像默认已包含。
+    // search.php 复用同一份白名单与数据库配置。
     'allowed_origins' => [
         'https://www.dos2unix.cn',
         'https://dos2unix.cn',

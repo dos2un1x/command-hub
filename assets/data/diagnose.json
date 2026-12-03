@@ -12,9 +12,18 @@
         "question": "网关或浏览器返回的是哪个状态码？",
         "hint": "用 curl -I 或浏览器开发者工具的 Network 面板确认，不要只看页面文案。",
         "options": [
-          { "label": "502 Bad Gateway", "next": "q-502-log" },
-          { "label": "504 Gateway Timeout", "next": "q-504-upstream" },
-          { "label": "只看到页面打不开，状态码不确定", "next": "r-status-check" }
+          {
+            "label": "502 Bad Gateway",
+            "next": "q-502-log"
+          },
+          {
+            "label": "504 Gateway Timeout",
+            "next": "q-504-upstream"
+          },
+          {
+            "label": "只看到页面打不开，状态码不确定",
+            "next": "r-status-check"
+          }
         ]
       },
       "q-502-log": {
@@ -23,9 +32,18 @@
         "question": "Nginx / Ingress / 负载均衡的 error.log 里，最接近哪一类？",
         "hint": "重点搜 connect() failed、Connection refused、no live upstreams、upstream prematurely closed。",
         "options": [
-          { "label": "connection refused / connect() failed", "next": "r-502-refused" },
-          { "label": "upstream prematurely closed / invalid response", "next": "r-502-bad-response" },
-          { "label": "没有明显错误，只有 access log 里的 502", "next": "q-502-upstream" }
+          {
+            "label": "connection refused / connect() failed",
+            "next": "r-502-refused"
+          },
+          {
+            "label": "upstream prematurely closed / invalid response",
+            "next": "r-502-bad-response"
+          },
+          {
+            "label": "没有明显错误，只有 access log 里的 502",
+            "next": "q-502-upstream"
+          }
         ]
       },
       "q-502-upstream": {
@@ -34,9 +52,18 @@
         "question": "绕过网关直接访问上游，结果是什么？",
         "hint": "在网关所在机器上 curl 上游 IP:端口，排除 DNS 和网关配置干扰。",
         "options": [
-          { "label": "端口没监听，或进程已经不在", "next": "r-502-refused" },
-          { "label": "端口在监听，但健康检查返回非 200", "next": "r-502-health" },
-          { "label": "直连正常，只有经过网关才 502", "next": "r-502-gateway" }
+          {
+            "label": "端口没监听，或进程已经不在",
+            "next": "r-502-refused"
+          },
+          {
+            "label": "端口在监听，但健康检查返回非 200",
+            "next": "r-502-health"
+          },
+          {
+            "label": "直连正常，只有经过网关才 502",
+            "next": "r-502-gateway"
+          }
         ]
       },
       "q-504-upstream": {
@@ -45,9 +72,18 @@
         "question": "上游服务有没有收到这次请求？",
         "hint": "对照上游 access log 的时间戳和请求 ID；没有日志通常意味着请求没到。",
         "options": [
-          { "label": "收到了，但处理时间超过网关超时", "next": "r-504-slow" },
-          { "label": "完全没收到请求", "next": "r-504-network" },
-          { "label": "不确定，日志里找不到", "next": "r-504-check" }
+          {
+            "label": "收到了，但处理时间超过网关超时",
+            "next": "r-504-slow"
+          },
+          {
+            "label": "完全没收到请求",
+            "next": "r-504-network"
+          },
+          {
+            "label": "不确定，日志里找不到",
+            "next": "r-504-check"
+          }
         ]
       },
       "r-status-check": {
@@ -60,9 +96,18 @@
           "tail -n 100 /var/log/nginx/error.log"
         ],
         "links": [
-          { "label": "502 Bad Gateway", "href": "troubleshoot/502-bad-gateway.html" },
-          { "label": "504 Gateway Timeout", "href": "troubleshoot/504-gateway-timeout.html" },
-          { "label": "Nginx 上游超时", "href": "troubleshoot/nginx-upstream-timed-out.html" }
+          {
+            "label": "502 Bad Gateway",
+            "href": "troubleshoot/502-bad-gateway.html"
+          },
+          {
+            "label": "504 Gateway Timeout",
+            "href": "troubleshoot/504-gateway-timeout.html"
+          },
+          {
+            "label": "Nginx 上游超时",
+            "href": "troubleshoot/nginx-upstream-timed-out.html"
+          }
         ]
       },
       "r-502-refused": {
@@ -76,9 +121,18 @@
           "docker ps -a --filter name=your-service"
         ],
         "links": [
-          { "label": "502 Bad Gateway", "href": "troubleshoot/502-bad-gateway.html" },
-          { "label": "Connection refused", "href": "troubleshoot/connection-refused.html" },
-          { "label": "ss 命令", "href": "linux/ss.html" }
+          {
+            "label": "502 Bad Gateway",
+            "href": "troubleshoot/502-bad-gateway.html"
+          },
+          {
+            "label": "Connection refused",
+            "href": "troubleshoot/connection-refused.html"
+          },
+          {
+            "label": "ss 命令",
+            "href": "linux/ss.html"
+          }
         ]
       },
       "r-502-bad-response": {
@@ -92,9 +146,18 @@
           "kubectl -n app describe pod <pod>"
         ],
         "links": [
-          { "label": "502 Bad Gateway", "href": "troubleshoot/502-bad-gateway.html" },
-          { "label": "Nginx 上游超时", "href": "troubleshoot/nginx-upstream-timed-out.html" },
-          { "label": "K8s Ingress 502", "href": "troubleshoot/k8s-ingress-502.html" }
+          {
+            "label": "502 Bad Gateway",
+            "href": "troubleshoot/502-bad-gateway.html"
+          },
+          {
+            "label": "Nginx 上游超时",
+            "href": "troubleshoot/nginx-upstream-timed-out.html"
+          },
+          {
+            "label": "K8s Ingress 502",
+            "href": "troubleshoot/k8s-ingress-502.html"
+          }
         ]
       },
       "r-502-health": {
@@ -108,9 +171,18 @@
           "kubectl -n app logs <pod> --tail=100"
         ],
         "links": [
-          { "label": "K8s Ingress 502", "href": "troubleshoot/k8s-ingress-502.html" },
-          { "label": "探针失败", "href": "troubleshoot/probe-failed.html" },
-          { "label": "Pod", "href": "k8s/pod.html" }
+          {
+            "label": "K8s Ingress 502",
+            "href": "troubleshoot/k8s-ingress-502.html"
+          },
+          {
+            "label": "探针失败",
+            "href": "troubleshoot/probe-failed.html"
+          },
+          {
+            "label": "Pod",
+            "href": "k8s/pod.html"
+          }
         ]
       },
       "r-502-gateway": {
@@ -124,9 +196,18 @@
           "curl -H 'Host: example.com' http://<ingress-ip>/"
         ],
         "links": [
-          { "label": "Nginx 上游超时", "href": "troubleshoot/nginx-upstream-timed-out.html" },
-          { "label": "K8s Ingress 502", "href": "troubleshoot/k8s-ingress-502.html" },
-          { "label": "云负载均衡 502", "href": "troubleshoot/cloud-lb-502.html" }
+          {
+            "label": "Nginx 上游超时",
+            "href": "troubleshoot/nginx-upstream-timed-out.html"
+          },
+          {
+            "label": "K8s Ingress 502",
+            "href": "troubleshoot/k8s-ingress-502.html"
+          },
+          {
+            "label": "云负载均衡 502",
+            "href": "troubleshoot/cloud-lb-502.html"
+          }
         ]
       },
       "r-504-slow": {
@@ -140,9 +221,18 @@
           "grep -n 'proxy_read_timeout\\|proxy_connect_timeout' /etc/nginx/nginx.conf"
         ],
         "links": [
-          { "label": "504 Gateway Timeout", "href": "troubleshoot/504-gateway-timeout.html" },
-          { "label": "Nginx 上游超时", "href": "troubleshoot/nginx-upstream-timed-out.html" },
-          { "label": "慢查询", "href": "troubleshoot/mysql-slow-query.html" }
+          {
+            "label": "504 Gateway Timeout",
+            "href": "troubleshoot/504-gateway-timeout.html"
+          },
+          {
+            "label": "Nginx 上游超时",
+            "href": "troubleshoot/nginx-upstream-timed-out.html"
+          },
+          {
+            "label": "慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          }
         ]
       },
       "r-504-network": {
@@ -156,9 +246,18 @@
           "curl -v --connect-timeout 3 http://<upstream-ip>:8080/"
         ],
         "links": [
-          { "label": "Connection timeout", "href": "troubleshoot/connection-timeout.html" },
-          { "label": "丢包", "href": "troubleshoot/packet-loss.html" },
-          { "label": "NetworkPolicy", "href": "k8s/networkpolicy.html" }
+          {
+            "label": "Connection timeout",
+            "href": "troubleshoot/connection-timeout.html"
+          },
+          {
+            "label": "丢包",
+            "href": "troubleshoot/packet-loss.html"
+          },
+          {
+            "label": "NetworkPolicy",
+            "href": "k8s/networkpolicy.html"
+          }
         ]
       },
       "r-504-check": {
@@ -171,8 +270,14 @@
           "kubectl -n app logs deploy/app --since=10m | grep '<request-id>'"
         ],
         "links": [
-          { "label": "504 Gateway Timeout", "href": "troubleshoot/504-gateway-timeout.html" },
-          { "label": "K8s 排障速查", "href": "guide/k8s-troubleshooting-cheatsheet.html" }
+          {
+            "label": "504 Gateway Timeout",
+            "href": "troubleshoot/504-gateway-timeout.html"
+          },
+          {
+            "label": "K8s 排障速查",
+            "href": "guide/k8s-troubleshooting-cheatsheet.html"
+          }
         ]
       }
     }
@@ -190,10 +295,22 @@
         "question": "kubectl get pod 显示的是什么状态？",
         "hint": "同时看 READY、RESTARTS 和 AGE；状态相同但原因可能完全不同。",
         "options": [
-          { "label": "Pending", "next": "q-pending-events" },
-          { "label": "CrashLoopBackOff / Error", "next": "q-crash-logs" },
-          { "label": "ImagePullBackOff / ErrImagePull", "next": "r-imagepull" },
-          { "label": "Running，但请求没有流量", "next": "q-running-ready" }
+          {
+            "label": "Pending",
+            "next": "q-pending-events"
+          },
+          {
+            "label": "CrashLoopBackOff / Error",
+            "next": "q-crash-logs"
+          },
+          {
+            "label": "ImagePullBackOff / ErrImagePull",
+            "next": "r-imagepull"
+          },
+          {
+            "label": "Running，但请求没有流量",
+            "next": "q-running-ready"
+          }
         ]
       },
       "q-pending-events": {
@@ -202,11 +319,26 @@
         "question": "kubectl describe pod 的 Events 里，最接近哪一类？",
         "hint": "Events 通常只保留最近一小时，必要时用 kubectl get events --sort-by=.lastTimestamp。",
         "options": [
-          { "label": "Insufficient cpu / memory", "next": "r-pending-resource" },
-          { "label": "node(s) had untolerated taint", "next": "r-pending-taint" },
-          { "label": "pod has unbound immediate PersistentVolumeClaims", "next": "r-pending-pvc" },
-          { "label": "didn't match node affinity / topology", "next": "r-pending-affinity" },
-          { "label": "没有明显事件，或事件已被清理", "next": "r-pending-check" }
+          {
+            "label": "Insufficient cpu / memory",
+            "next": "r-pending-resource"
+          },
+          {
+            "label": "node(s) had untolerated taint",
+            "next": "r-pending-taint"
+          },
+          {
+            "label": "pod has unbound immediate PersistentVolumeClaims",
+            "next": "r-pending-pvc"
+          },
+          {
+            "label": "didn't match node affinity / topology",
+            "next": "r-pending-affinity"
+          },
+          {
+            "label": "没有明显事件，或事件已被清理",
+            "next": "r-pending-check"
+          }
         ]
       },
       "q-crash-logs": {
@@ -215,10 +347,22 @@
         "question": "kubectl logs --previous 的最后一段更像什么？",
         "hint": "没有 previous 日志时，容器可能还没真正启动；先看 describe 的 State 和 Last State。",
         "options": [
-          { "label": "应用主动退出、配置错误、端口占用", "next": "r-crash-app" },
-          { "label": "OOMKilled、exit 137、内存持续上涨", "next": "r-crash-oom" },
-          { "label": "探针失败后被杀，日志看起来正常", "next": "r-crash-probe" },
-          { "label": "完全看不到应用日志", "next": "r-crash-start" }
+          {
+            "label": "应用主动退出、配置错误、端口占用",
+            "next": "r-crash-app"
+          },
+          {
+            "label": "OOMKilled、exit 137、内存持续上涨",
+            "next": "r-crash-oom"
+          },
+          {
+            "label": "探针失败后被杀，日志看起来正常",
+            "next": "r-crash-probe"
+          },
+          {
+            "label": "完全看不到应用日志",
+            "next": "r-crash-start"
+          }
         ]
       },
       "q-running-ready": {
@@ -227,8 +371,14 @@
         "question": "Pod 的 READY 列显示什么？",
         "hint": "READY 0/1 表示容器运行但 readinessProbe 没通过，Service 不会把它加入后端。",
         "options": [
-          { "label": "0/1，未就绪", "next": "r-running-probe" },
-          { "label": "1/1，已就绪但 Service 没流量", "next": "r-running-service" }
+          {
+            "label": "0/1，未就绪",
+            "next": "r-running-probe"
+          },
+          {
+            "label": "1/1，已就绪但 Service 没流量",
+            "next": "r-running-service"
+          }
         ]
       },
       "r-pending-resource": {
@@ -242,9 +392,18 @@
           "kubectl -n app get pod -o custom-columns=NAME:.metadata.name,REQ:.spec.containers[*].resources.requests"
         ],
         "links": [
-          { "label": "Pod Pending", "href": "troubleshoot/pod-pending.html" },
-          { "label": "ResourceQuota", "href": "k8s/resource-quota.html" },
-          { "label": "LimitRange", "href": "k8s/limitrange.html" }
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          },
+          {
+            "label": "ResourceQuota",
+            "href": "k8s/resource-quota.html"
+          },
+          {
+            "label": "LimitRange",
+            "href": "k8s/limitrange.html"
+          }
         ]
       },
       "r-pending-taint": {
@@ -257,8 +416,14 @@
           "kubectl describe node <node> | grep -A3 Taints"
         ],
         "links": [
-          { "label": "污点与容忍", "href": "k8s/taints-tolerations.html" },
-          { "label": "Pod Pending", "href": "troubleshoot/pod-pending.html" }
+          {
+            "label": "污点与容忍",
+            "href": "k8s/taints-tolerations.html"
+          },
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          }
         ]
       },
       "r-pending-pvc": {
@@ -272,9 +437,18 @@
           "kubectl -n app get pod <pod> -o yaml | grep -A6 persistentVolumeClaim"
         ],
         "links": [
-          { "label": "PVC", "href": "k8s/pvc.html" },
-          { "label": "StorageClass", "href": "k8s/storageclass.html" },
-          { "label": "PVC Pending", "href": "troubleshoot/k8s-pvc-pending.html" }
+          {
+            "label": "PVC",
+            "href": "k8s/pvc.html"
+          },
+          {
+            "label": "StorageClass",
+            "href": "k8s/storageclass.html"
+          },
+          {
+            "label": "PVC Pending",
+            "href": "troubleshoot/k8s-pvc-pending.html"
+          }
         ]
       },
       "r-pending-affinity": {
@@ -287,9 +461,18 @@
           "kubectl -n app describe pod <pod> | sed -n '/Events/,$p'"
         ],
         "links": [
-          { "label": "亲和性", "href": "k8s/affinity.html" },
-          { "label": "拓扑分布", "href": "k8s/topology-spread.html" },
-          { "label": "Pod Pending", "href": "troubleshoot/pod-pending.html" }
+          {
+            "label": "亲和性",
+            "href": "k8s/affinity.html"
+          },
+          {
+            "label": "拓扑分布",
+            "href": "k8s/topology-spread.html"
+          },
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          }
         ]
       },
       "r-pending-check": {
@@ -302,9 +485,18 @@
           "kubectl -n kube-system logs deploy/kube-scheduler --tail=100"
         ],
         "links": [
-          { "label": "Pod Pending", "href": "troubleshoot/pod-pending.html" },
-          { "label": "kube-scheduler", "href": "k8s/kube-scheduler.html" },
-          { "label": "K8s 排障速查", "href": "guide/k8s-troubleshooting-cheatsheet.html" }
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          },
+          {
+            "label": "kube-scheduler",
+            "href": "k8s/kube-scheduler.html"
+          },
+          {
+            "label": "K8s 排障速查",
+            "href": "guide/k8s-troubleshooting-cheatsheet.html"
+          }
         ]
       },
       "r-imagepull": {
@@ -318,9 +510,18 @@
           "kubectl -n app get secret <secret> -o jsonpath=\"{.data['.dockerconfigjson']}\" | base64 -d"
         ],
         "links": [
-          { "label": "ImagePullBackOff", "href": "troubleshoot/imagepullbackoff.html" },
-          { "label": "镜像仓库", "href": "k8s/registry.html" },
-          { "label": "Secret", "href": "k8s/secret.html" }
+          {
+            "label": "ImagePullBackOff",
+            "href": "troubleshoot/imagepullbackoff.html"
+          },
+          {
+            "label": "镜像仓库",
+            "href": "k8s/registry.html"
+          },
+          {
+            "label": "Secret",
+            "href": "k8s/secret.html"
+          }
         ]
       },
       "r-crash-app": {
@@ -334,9 +535,18 @@
           "kubectl -n app exec <pod> -- env | sort"
         ],
         "links": [
-          { "label": "CrashLoopBackOff", "href": "troubleshoot/crashloopbackoff.html" },
-          { "label": "ConfigMap", "href": "k8s/configmap.html" },
-          { "label": "Secret", "href": "k8s/secret.html" }
+          {
+            "label": "CrashLoopBackOff",
+            "href": "troubleshoot/crashloopbackoff.html"
+          },
+          {
+            "label": "ConfigMap",
+            "href": "k8s/configmap.html"
+          },
+          {
+            "label": "Secret",
+            "href": "k8s/secret.html"
+          }
         ]
       },
       "r-crash-oom": {
@@ -350,9 +560,18 @@
           "cat /sys/fs/cgroup/memory.events"
         ],
         "links": [
-          { "label": "OOMKilled", "href": "troubleshoot/oom-killed.html" },
-          { "label": "内存泄漏", "href": "troubleshoot/memory-leak.html" },
-          { "label": "CrashLoopBackOff", "href": "troubleshoot/crashloopbackoff.html" }
+          {
+            "label": "OOMKilled",
+            "href": "troubleshoot/oom-killed.html"
+          },
+          {
+            "label": "内存泄漏",
+            "href": "troubleshoot/memory-leak.html"
+          },
+          {
+            "label": "CrashLoopBackOff",
+            "href": "troubleshoot/crashloopbackoff.html"
+          }
         ]
       },
       "r-crash-probe": {
@@ -365,9 +584,18 @@
           "kubectl -n app exec <pod> -- wget -qO- http://127.0.0.1:8080/health"
         ],
         "links": [
-          { "label": "探针失败", "href": "troubleshoot/probe-failed.html" },
-          { "label": "CrashLoopBackOff", "href": "troubleshoot/crashloopbackoff.html" },
-          { "label": "Pod", "href": "k8s/pod.html" }
+          {
+            "label": "探针失败",
+            "href": "troubleshoot/probe-failed.html"
+          },
+          {
+            "label": "CrashLoopBackOff",
+            "href": "troubleshoot/crashloopbackoff.html"
+          },
+          {
+            "label": "Pod",
+            "href": "k8s/pod.html"
+          }
         ]
       },
       "r-crash-start": {
@@ -380,9 +608,18 @@
           "kubectl -n app get pod <pod> -o yaml | grep -A10 securityContext"
         ],
         "links": [
-          { "label": "CrashLoopBackOff", "href": "troubleshoot/crashloopbackoff.html" },
-          { "label": "安全上下文", "href": "k8s/securitycontext.html" },
-          { "label": "Pod", "href": "k8s/pod.html" }
+          {
+            "label": "CrashLoopBackOff",
+            "href": "troubleshoot/crashloopbackoff.html"
+          },
+          {
+            "label": "安全上下文",
+            "href": "k8s/securitycontext.html"
+          },
+          {
+            "label": "Pod",
+            "href": "k8s/pod.html"
+          }
         ]
       },
       "r-running-probe": {
@@ -396,9 +633,18 @@
           "kubectl -n app describe pod <pod> | sed -n '/Readiness/,$p'"
         ],
         "links": [
-          { "label": "探针失败", "href": "troubleshoot/probe-failed.html" },
-          { "label": "Service", "href": "k8s/service.html" },
-          { "label": "Pod", "href": "k8s/pod.html" }
+          {
+            "label": "探针失败",
+            "href": "troubleshoot/probe-failed.html"
+          },
+          {
+            "label": "Service",
+            "href": "k8s/service.html"
+          },
+          {
+            "label": "Pod",
+            "href": "k8s/pod.html"
+          }
         ]
       },
       "r-running-service": {
@@ -412,9 +658,18 @@
           "kubectl -n app run tmp --rm -it --image=busybox -- wget -qO- http://<svc>:80/"
         ],
         "links": [
-          { "label": "Service", "href": "k8s/service.html" },
-          { "label": "K8s Ingress 502", "href": "troubleshoot/k8s-ingress-502.html" },
-          { "label": "NetworkPolicy", "href": "k8s/networkpolicy.html" }
+          {
+            "label": "Service",
+            "href": "k8s/service.html"
+          },
+          {
+            "label": "K8s Ingress 502",
+            "href": "troubleshoot/k8s-ingress-502.html"
+          },
+          {
+            "label": "NetworkPolicy",
+            "href": "k8s/networkpolicy.html"
+          }
         ]
       }
     }
@@ -432,9 +687,18 @@
         "question": "df -h 和 df -i 分别是什么情况？",
         "hint": "必须看报错所在的挂载点，不要只看根分区；容器里还要看挂载进去的卷。",
         "options": [
-          { "label": "df -h 使用率接近 100%", "next": "q-disk-space" },
-          { "label": "df -i 使用率接近 100%", "next": "r-inode" },
-          { "label": "两个都正常，但写入仍然报错", "next": "q-disk-other" }
+          {
+            "label": "df -h 使用率接近 100%",
+            "next": "q-disk-space"
+          },
+          {
+            "label": "df -i 使用率接近 100%",
+            "next": "r-inode"
+          },
+          {
+            "label": "两个都正常，但写入仍然报错",
+            "next": "q-disk-other"
+          }
         ]
       },
       "q-disk-space": {
@@ -443,9 +707,18 @@
         "question": "du 统计出的目录大小，和 df 显示的已用空间差得多吗？",
         "hint": "用 du -x 限制在同一文件系统，避免把挂载点下的其它文件系统算进来。",
         "options": [
-          { "label": "du 明显小于 df", "next": "r-deleted-open" },
-          { "label": "du 和 df 基本接近", "next": "q-disk-what" },
-          { "label": "不确定，或没有权限统计全部目录", "next": "r-disk-check" }
+          {
+            "label": "du 明显小于 df",
+            "next": "r-deleted-open"
+          },
+          {
+            "label": "du 和 df 基本接近",
+            "next": "q-disk-what"
+          },
+          {
+            "label": "不确定，或没有权限统计全部目录",
+            "next": "r-disk-check"
+          }
         ]
       },
       "q-disk-what": {
@@ -454,9 +727,18 @@
         "question": "占用增长最快的是哪一类目录？",
         "hint": "先按一级目录排序，再往下钻；不要一上来就全盘 find。",
         "options": [
-          { "label": "日志目录（/var/log、容器日志）", "next": "r-log-growth" },
-          { "label": "数据、上传、备份目录", "next": "r-data-growth" },
-          { "label": "找不到明显的大文件", "next": "r-disk-check" }
+          {
+            "label": "日志目录（/var/log、容器日志）",
+            "next": "r-log-growth"
+          },
+          {
+            "label": "数据、上传、备份目录",
+            "next": "r-data-growth"
+          },
+          {
+            "label": "找不到明显的大文件",
+            "next": "r-disk-check"
+          }
         ]
       },
       "q-disk-other": {
@@ -465,9 +747,18 @@
         "question": "写入失败时的报错最接近哪一种？",
         "hint": "同一句 No space left on device 可能在空间、inode、保留块或只读挂载下出现。",
         "options": [
-          { "label": "Read-only file system", "next": "r-readonly" },
-          { "label": "No space left on device，但 df 看起来正常", "next": "r-reserved" },
-          { "label": "Input/output error 或明显变慢", "next": "r-io" }
+          {
+            "label": "Read-only file system",
+            "next": "r-readonly"
+          },
+          {
+            "label": "No space left on device，但 df 看起来正常",
+            "next": "r-reserved"
+          },
+          {
+            "label": "Input/output error 或明显变慢",
+            "next": "r-io"
+          }
         ]
       },
       "r-deleted-open": {
@@ -481,9 +772,18 @@
           "systemctl restart <service>"
         ],
         "links": [
-          { "label": "磁盘写满", "href": "troubleshoot/no-space-left.html" },
-          { "label": "lsof", "href": "linux/lsof.html" },
-          { "label": "du", "href": "linux/du.html" }
+          {
+            "label": "磁盘写满",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "lsof",
+            "href": "linux/lsof.html"
+          },
+          {
+            "label": "du",
+            "href": "linux/du.html"
+          }
         ]
       },
       "r-log-growth": {
@@ -497,9 +797,18 @@
           "logrotate -d /etc/logrotate.conf"
         ],
         "links": [
-          { "label": "磁盘写满", "href": "troubleshoot/no-space-left.html" },
-          { "label": "logrotate", "href": "linux/logrotate.html" },
-          { "label": "journalctl", "href": "linux/journalctl.html" }
+          {
+            "label": "磁盘写满",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "logrotate",
+            "href": "linux/logrotate.html"
+          },
+          {
+            "label": "journalctl",
+            "href": "linux/journalctl.html"
+          }
         ]
       },
       "r-data-growth": {
@@ -513,8 +822,14 @@
           "lsof +L1 | grep /data"
         ],
         "links": [
-          { "label": "磁盘写满", "href": "troubleshoot/no-space-left.html" },
-          { "label": "磁盘 IO 高", "href": "troubleshoot/disk-io-high.html" }
+          {
+            "label": "磁盘写满",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          }
         ]
       },
       "r-inode": {
@@ -528,8 +843,14 @@
           "du -x -h --max-depth=2 /var | sort -h | tail -20"
         ],
         "links": [
-          { "label": "inode 耗尽", "href": "troubleshoot/inode-exhausted.html" },
-          { "label": "df", "href": "linux/df.html" }
+          {
+            "label": "inode 耗尽",
+            "href": "troubleshoot/inode-exhausted.html"
+          },
+          {
+            "label": "df",
+            "href": "linux/df.html"
+          }
         ]
       },
       "r-readonly": {
@@ -543,8 +864,14 @@
           "touch /mountpoint/test"
         ],
         "links": [
-          { "label": "只读文件系统", "href": "troubleshoot/read-only-filesystem.html" },
-          { "label": "dmesg", "href": "linux/dmesg.html" }
+          {
+            "label": "只读文件系统",
+            "href": "troubleshoot/read-only-filesystem.html"
+          },
+          {
+            "label": "dmesg",
+            "href": "linux/dmesg.html"
+          }
         ]
       },
       "r-reserved": {
@@ -558,8 +885,14 @@
           "docker system df"
         ],
         "links": [
-          { "label": "磁盘写满", "href": "troubleshoot/no-space-left.html" },
-          { "label": "df", "href": "linux/df.html" }
+          {
+            "label": "磁盘写满",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "df",
+            "href": "linux/df.html"
+          }
         ]
       },
       "r-io": {
@@ -573,9 +906,18 @@
           "df -h"
         ],
         "links": [
-          { "label": "磁盘 IO 高", "href": "troubleshoot/disk-io-high.html" },
-          { "label": "iostat", "href": "linux/iostat.html" },
-          { "label": "dmesg", "href": "linux/dmesg.html" }
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "iostat",
+            "href": "linux/iostat.html"
+          },
+          {
+            "label": "dmesg",
+            "href": "linux/dmesg.html"
+          }
         ]
       },
       "r-disk-check": {
@@ -590,9 +932,18 @@
           "dmesg -T | tail -50"
         ],
         "links": [
-          { "label": "磁盘写满", "href": "troubleshoot/no-space-left.html" },
-          { "label": "inode 耗尽", "href": "troubleshoot/inode-exhausted.html" },
-          { "label": "磁盘 IO 高", "href": "troubleshoot/disk-io-high.html" }
+          {
+            "label": "磁盘写满",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "inode 耗尽",
+            "href": "troubleshoot/inode-exhausted.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          }
         ]
       }
     }
@@ -610,9 +961,18 @@
         "question": "现在最符合哪一种现象？",
         "hint": "用 IP 和域名分别测一次，能快速区分解析问题和连接问题。",
         "options": [
-          { "label": "域名解析失败，或 IP 能通但域名不行", "next": "q-dns" },
-          { "label": "IP/端口不通、连接被拒绝或超时", "next": "q-connect" },
-          { "label": "偶发超时、丢包、时快时慢", "next": "q-loss" }
+          {
+            "label": "域名解析失败，或 IP 能通但域名不行",
+            "next": "q-dns"
+          },
+          {
+            "label": "IP/端口不通、连接被拒绝或超时",
+            "next": "q-connect"
+          },
+          {
+            "label": "偶发超时、丢包、时快时慢",
+            "next": "q-loss"
+          }
         ]
       },
       "q-dns": {
@@ -621,10 +981,22 @@
         "question": "用 dig 直接查权威 DNS，能拿到记录吗？",
         "hint": "分别测本机 resolver、公共 DNS 和权威 NS；集群内还要测 CoreDNS。",
         "options": [
-          { "label": "权威能查到，本机解析失败", "next": "r-dns-local" },
-          { "label": "权威也查不到记录", "next": "r-dns-auth" },
-          { "label": "只有 Kubernetes 集群内域名失败", "next": "r-dns-k8s" },
-          { "label": "不确定，或没有 dig", "next": "r-dns-check" }
+          {
+            "label": "权威能查到，本机解析失败",
+            "next": "r-dns-local"
+          },
+          {
+            "label": "权威也查不到记录",
+            "next": "r-dns-auth"
+          },
+          {
+            "label": "只有 Kubernetes 集群内域名失败",
+            "next": "r-dns-k8s"
+          },
+          {
+            "label": "不确定，或没有 dig",
+            "next": "r-dns-check"
+          }
         ]
       },
       "q-connect": {
@@ -633,10 +1005,22 @@
         "question": "用 curl -v 或 nc -vz 测试时，卡在哪一步？",
         "hint": "Connection refused、timed out、TLS handshake 是三类不同问题。",
         "options": [
-          { "label": "Connection refused", "next": "r-refused" },
-          { "label": "Connection timed out", "next": "r-timeout" },
-          { "label": "TCP 能连上，但 TLS 握手失败", "next": "r-tls" },
-          { "label": "小包正常，大包卡住或超时", "next": "r-mtu" }
+          {
+            "label": "Connection refused",
+            "next": "r-refused"
+          },
+          {
+            "label": "Connection timed out",
+            "next": "r-timeout"
+          },
+          {
+            "label": "TCP 能连上，但 TLS 握手失败",
+            "next": "r-tls"
+          },
+          {
+            "label": "小包正常，大包卡住或超时",
+            "next": "r-mtu"
+          }
         ]
       },
       "q-loss": {
@@ -645,9 +1029,18 @@
         "question": "mtr 或 ping 显示丢包主要发生在哪一段？",
         "hint": "先看第一跳和最后一跳，中间节点丢包不一定影响端到端。",
         "options": [
-          { "label": "本机到网关", "next": "r-local-loss" },
-          { "label": "中间路径或目标端", "next": "r-path-loss" },
-          { "label": "只有业务高峰丢包", "next": "r-congestion" }
+          {
+            "label": "本机到网关",
+            "next": "r-local-loss"
+          },
+          {
+            "label": "中间路径或目标端",
+            "next": "r-path-loss"
+          },
+          {
+            "label": "只有业务高峰丢包",
+            "next": "r-congestion"
+          }
         ]
       },
       "r-dns-local": {
@@ -661,9 +1054,18 @@
           "resolvectl status 2>/dev/null || systemd-resolve --status"
         ],
         "links": [
-          { "label": "DNS 解析失败", "href": "troubleshoot/dns-resolution-failed.html" },
-          { "label": "DNS ndots", "href": "troubleshoot/dns-ndots.html" },
-          { "label": "dig", "href": "linux/dig.html" }
+          {
+            "label": "DNS 解析失败",
+            "href": "troubleshoot/dns-resolution-failed.html"
+          },
+          {
+            "label": "DNS ndots",
+            "href": "troubleshoot/dns-ndots.html"
+          },
+          {
+            "label": "dig",
+            "href": "linux/dig.html"
+          }
         ]
       },
       "r-dns-auth": {
@@ -677,8 +1079,14 @@
           "whois example.com | head -30"
         ],
         "links": [
-          { "label": "DNS 解析失败", "href": "troubleshoot/dns-resolution-failed.html" },
-          { "label": "DNS 速查", "href": "guide/dns-cheatsheet.html" }
+          {
+            "label": "DNS 解析失败",
+            "href": "troubleshoot/dns-resolution-failed.html"
+          },
+          {
+            "label": "DNS 速查",
+            "href": "guide/dns-cheatsheet.html"
+          }
         ]
       },
       "r-dns-k8s": {
@@ -692,9 +1100,18 @@
           "kubectl -n app get networkpolicy"
         ],
         "links": [
-          { "label": "K8s DNS 失败", "href": "troubleshoot/k8s-dns-failed.html" },
-          { "label": "CoreDNS", "href": "k8s/coredns.html" },
-          { "label": "NetworkPolicy", "href": "k8s/networkpolicy.html" }
+          {
+            "label": "K8s DNS 失败",
+            "href": "troubleshoot/k8s-dns-failed.html"
+          },
+          {
+            "label": "CoreDNS",
+            "href": "k8s/coredns.html"
+          },
+          {
+            "label": "NetworkPolicy",
+            "href": "k8s/networkpolicy.html"
+          }
         ]
       },
       "r-dns-check": {
@@ -708,9 +1125,18 @@
           "dig NS example.com +short"
         ],
         "links": [
-          { "label": "DNS 解析失败", "href": "troubleshoot/dns-resolution-failed.html" },
-          { "label": "dig", "href": "linux/dig.html" },
-          { "label": "DNS 速查", "href": "guide/dns-cheatsheet.html" }
+          {
+            "label": "DNS 解析失败",
+            "href": "troubleshoot/dns-resolution-failed.html"
+          },
+          {
+            "label": "dig",
+            "href": "linux/dig.html"
+          },
+          {
+            "label": "DNS 速查",
+            "href": "guide/dns-cheatsheet.html"
+          }
         ]
       },
       "r-refused": {
@@ -724,9 +1150,18 @@
           "firewall-cmd --list-all 2>/dev/null"
         ],
         "links": [
-          { "label": "Connection refused", "href": "troubleshoot/connection-refused.html" },
-          { "label": "ss", "href": "linux/ss.html" },
-          { "label": "端口占用", "href": "troubleshoot/port-in-use.html" }
+          {
+            "label": "Connection refused",
+            "href": "troubleshoot/connection-refused.html"
+          },
+          {
+            "label": "ss",
+            "href": "linux/ss.html"
+          },
+          {
+            "label": "端口占用",
+            "href": "troubleshoot/port-in-use.html"
+          }
         ]
       },
       "r-timeout": {
@@ -740,9 +1175,18 @@
           "tcpdump -ni any host <host> and port 8080"
         ],
         "links": [
-          { "label": "Connection timeout", "href": "troubleshoot/connection-timeout.html" },
-          { "label": "丢包", "href": "troubleshoot/packet-loss.html" },
-          { "label": "tcpdump", "href": "linux/tcpdump.html" }
+          {
+            "label": "Connection timeout",
+            "href": "troubleshoot/connection-timeout.html"
+          },
+          {
+            "label": "丢包",
+            "href": "troubleshoot/packet-loss.html"
+          },
+          {
+            "label": "tcpdump",
+            "href": "linux/tcpdump.html"
+          }
         ]
       },
       "r-tls": {
@@ -756,9 +1200,18 @@
           "date -u"
         ],
         "links": [
-          { "label": "证书过期", "href": "troubleshoot/certificate-expired.html" },
-          { "label": "TLS 速查", "href": "guide/tls-cheatsheet.html" },
-          { "label": "openssl", "href": "linux/openssl.html" }
+          {
+            "label": "证书过期",
+            "href": "troubleshoot/certificate-expired.html"
+          },
+          {
+            "label": "TLS 速查",
+            "href": "guide/tls-cheatsheet.html"
+          },
+          {
+            "label": "openssl",
+            "href": "linux/openssl.html"
+          }
         ]
       },
       "r-mtu": {
@@ -772,8 +1225,14 @@
           "kubectl -n kube-system get configmap <cni-config> -o yaml | grep -i mtu"
         ],
         "links": [
-          { "label": "MTU 问题", "href": "troubleshoot/mtu-issue.html" },
-          { "label": "MTU 黑洞", "href": "troubleshoot/mtu-blackhole.html" }
+          {
+            "label": "MTU 问题",
+            "href": "troubleshoot/mtu-issue.html"
+          },
+          {
+            "label": "MTU 黑洞",
+            "href": "troubleshoot/mtu-blackhole.html"
+          }
         ]
       },
       "r-local-loss": {
@@ -787,8 +1246,14 @@
           "dmesg -T | grep -i -E 'link|eth|drop' | tail -30"
         ],
         "links": [
-          { "label": "丢包", "href": "troubleshoot/packet-loss.html" },
-          { "label": "ip", "href": "linux/ip.html" }
+          {
+            "label": "丢包",
+            "href": "troubleshoot/packet-loss.html"
+          },
+          {
+            "label": "ip",
+            "href": "linux/ip.html"
+          }
         ]
       },
       "r-path-loss": {
@@ -802,9 +1267,18 @@
           "tcpdump -ni any 'tcp[tcpflags] & tcp-retransmit != 0'"
         ],
         "links": [
-          { "label": "丢包", "href": "troubleshoot/packet-loss.html" },
-          { "label": "TCP 重传", "href": "troubleshoot/tcp-retransmit.html" },
-          { "label": "ss", "href": "linux/ss.html" }
+          {
+            "label": "丢包",
+            "href": "troubleshoot/packet-loss.html"
+          },
+          {
+            "label": "TCP 重传",
+            "href": "troubleshoot/tcp-retransmit.html"
+          },
+          {
+            "label": "ss",
+            "href": "linux/ss.html"
+          }
         ]
       },
       "r-congestion": {
@@ -818,9 +1292,18 @@
           "nstat -az | grep -i -E 'listenoverflow|retrans|drop'"
         ],
         "links": [
-          { "label": "丢包", "href": "troubleshoot/packet-loss.html" },
-          { "label": "NAT 端口耗尽", "href": "troubleshoot/nat-port-exhausted.html" },
-          { "label": "socket listen overflow", "href": "troubleshoot/socket-listen-overflow.html" }
+          {
+            "label": "丢包",
+            "href": "troubleshoot/packet-loss.html"
+          },
+          {
+            "label": "NAT 端口耗尽",
+            "href": "troubleshoot/nat-port-exhausted.html"
+          },
+          {
+            "label": "socket listen overflow",
+            "href": "troubleshoot/socket-listen-overflow.html"
+          }
         ]
       }
     }
@@ -838,11 +1321,26 @@
         "question": "top 或 mpstat 里，哪一项最突出？",
         "hint": "us 用户态、sy 内核态、wa IO 等待、st 虚拟化被抢占；load 高但 CPU 低是另一条线。",
         "options": [
-          { "label": "us 高", "next": "q-cpu-user" },
-          { "label": "sy 高", "next": "r-cpu-sys" },
-          { "label": "wa 高", "next": "r-cpu-io" },
-          { "label": "st 高", "next": "r-cpu-steal" },
-          { "label": "CPU 不高，但 load average 很高", "next": "r-load-dstate" }
+          {
+            "label": "us 高",
+            "next": "q-cpu-user"
+          },
+          {
+            "label": "sy 高",
+            "next": "r-cpu-sys"
+          },
+          {
+            "label": "wa 高",
+            "next": "r-cpu-io"
+          },
+          {
+            "label": "st 高",
+            "next": "r-cpu-steal"
+          },
+          {
+            "label": "CPU 不高，但 load average 很高",
+            "next": "r-load-dstate"
+          }
         ]
       },
       "q-cpu-user": {
@@ -851,9 +1349,18 @@
         "question": "热点是单个线程/进程，还是很多进程一起高？",
         "hint": "top -Hp、pidstat -t 或 perf top 能区分。",
         "options": [
-          { "label": "单个线程打满一个核", "next": "r-cpu-single" },
-          { "label": "多进程或多线程一起高", "next": "r-cpu-multi" },
-          { "label": "容器内 CPU 不高，但延迟很高", "next": "r-cpu-throttle" }
+          {
+            "label": "单个线程打满一个核",
+            "next": "r-cpu-single"
+          },
+          {
+            "label": "多进程或多线程一起高",
+            "next": "r-cpu-multi"
+          },
+          {
+            "label": "容器内 CPU 不高，但延迟很高",
+            "next": "r-cpu-throttle"
+          }
         ]
       },
       "r-cpu-single": {
@@ -867,9 +1374,18 @@
           "jstack <pid> | grep -A20 'nid=0x<tid>'"
         ],
         "links": [
-          { "label": "CPU 100%", "href": "troubleshoot/cpu-100.html" },
-          { "label": "perf", "href": "linux/perf.html" },
-          { "label": "火焰图", "href": "linux/flamegraph.html" }
+          {
+            "label": "CPU 100%",
+            "href": "troubleshoot/cpu-100.html"
+          },
+          {
+            "label": "perf",
+            "href": "linux/perf.html"
+          },
+          {
+            "label": "火焰图",
+            "href": "linux/flamegraph.html"
+          }
         ]
       },
       "r-cpu-multi": {
@@ -883,9 +1399,18 @@
           "cat /proc/pressure/cpu"
         ],
         "links": [
-          { "label": "CPU 100%", "href": "troubleshoot/cpu-100.html" },
-          { "label": "负载高", "href": "troubleshoot/load-average-high.html" },
-          { "label": "pidstat", "href": "linux/pidstat.html" }
+          {
+            "label": "CPU 100%",
+            "href": "troubleshoot/cpu-100.html"
+          },
+          {
+            "label": "负载高",
+            "href": "troubleshoot/load-average-high.html"
+          },
+          {
+            "label": "pidstat",
+            "href": "linux/pidstat.html"
+          }
         ]
       },
       "r-cpu-throttle": {
@@ -899,8 +1424,14 @@
           "kubectl -n app top pod <pod> --containers"
         ],
         "links": [
-          { "label": "CPU 100%", "href": "troubleshoot/cpu-100.html" },
-          { "label": "cgroups v2", "href": "linux/cgroups-v2.html" }
+          {
+            "label": "CPU 100%",
+            "href": "troubleshoot/cpu-100.html"
+          },
+          {
+            "label": "cgroups v2",
+            "href": "linux/cgroups-v2.html"
+          }
         ]
       },
       "r-cpu-sys": {
@@ -914,9 +1445,18 @@
           "strace -c -p <pid>"
         ],
         "links": [
-          { "label": "CPU 100%", "href": "troubleshoot/cpu-100.html" },
-          { "label": "perf", "href": "linux/perf.html" },
-          { "label": "strace", "href": "linux/strace.html" }
+          {
+            "label": "CPU 100%",
+            "href": "troubleshoot/cpu-100.html"
+          },
+          {
+            "label": "perf",
+            "href": "linux/perf.html"
+          },
+          {
+            "label": "strace",
+            "href": "linux/strace.html"
+          }
         ]
       },
       "r-cpu-io": {
@@ -930,9 +1470,18 @@
           "dmesg -T | tail -50"
         ],
         "links": [
-          { "label": "磁盘 IO 高", "href": "troubleshoot/disk-io-high.html" },
-          { "label": "iostat", "href": "linux/iostat.html" },
-          { "label": "负载高", "href": "troubleshoot/load-average-high.html" }
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "iostat",
+            "href": "linux/iostat.html"
+          },
+          {
+            "label": "负载高",
+            "href": "troubleshoot/load-average-high.html"
+          }
         ]
       },
       "r-cpu-steal": {
@@ -946,8 +1495,14 @@
           "dmesg -T | grep -i -E 'steal|throttl'"
         ],
         "links": [
-          { "label": "CPU 100%", "href": "troubleshoot/cpu-100.html" },
-          { "label": "负载高", "href": "troubleshoot/load-average-high.html" }
+          {
+            "label": "CPU 100%",
+            "href": "troubleshoot/cpu-100.html"
+          },
+          {
+            "label": "负载高",
+            "href": "troubleshoot/load-average-high.html"
+          }
         ]
       },
       "r-load-dstate": {
@@ -961,9 +1516,18 @@
           "cat /proc/pressure/io"
         ],
         "links": [
-          { "label": "负载高", "href": "troubleshoot/load-average-high.html" },
-          { "label": "磁盘 IO 高", "href": "troubleshoot/disk-io-high.html" },
-          { "label": "进程卡住", "href": "troubleshoot/process-stuck.html" }
+          {
+            "label": "负载高",
+            "href": "troubleshoot/load-average-high.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "进程卡住",
+            "href": "troubleshoot/process-stuck.html"
+          }
         ]
       }
     }
@@ -981,9 +1545,18 @@
         "question": "现在的现象更接近哪一种？",
         "hint": "连接被拒绝、连接池超时、查询慢、锁等待是四条不同的线。",
         "options": [
-          { "label": "连不上，或报连接数/连接池错误", "next": "q-db-conn" },
-          { "label": "能连上，但查询明显变慢", "next": "q-db-slow" },
-          { "label": "连接数很高，但业务看起来并不忙", "next": "r-db-idle" }
+          {
+            "label": "连不上，或报连接数/连接池错误",
+            "next": "q-db-conn"
+          },
+          {
+            "label": "能连上，但查询明显变慢",
+            "next": "q-db-slow"
+          },
+          {
+            "label": "连接数很高，但业务看起来并不忙",
+            "next": "r-db-idle"
+          }
         ]
       },
       "q-db-conn": {
@@ -992,10 +1565,22 @@
         "question": "应用或数据库报错最接近哪一种？",
         "hint": "数据库端的 Too many connections 和应用侧的 connection pool timeout 不是同一层问题。",
         "options": [
-          { "label": "Too many connections", "next": "r-db-max" },
-          { "label": "Access denied / authentication failed", "next": "r-db-auth" },
-          { "label": "Connection timed out / 网络不可达", "next": "r-db-network" },
-          { "label": "连接池等待超时，数据库连接数未必满", "next": "r-db-pool" }
+          {
+            "label": "Too many connections",
+            "next": "r-db-max"
+          },
+          {
+            "label": "Access denied / authentication failed",
+            "next": "r-db-auth"
+          },
+          {
+            "label": "Connection timed out / 网络不可达",
+            "next": "r-db-network"
+          },
+          {
+            "label": "连接池等待超时，数据库连接数未必满",
+            "next": "r-db-pool"
+          }
         ]
       },
       "q-db-slow": {
@@ -1004,10 +1589,22 @@
         "question": "数据库慢日志里有对应的 SQL 吗？",
         "hint": "没有慢日志不代表数据库没问题；也可能是应用侧序列化、网络或锁等待。",
         "options": [
-          { "label": "有，且执行计划看起来不对", "next": "q-db-plan" },
-          { "label": "有，但执行计划正常，数据量也不大", "next": "r-db-lock" },
-          { "label": "没有记录，应用侧慢", "next": "r-db-app" },
-          { "label": "不确定，没开慢日志", "next": "r-db-check" }
+          {
+            "label": "有，且执行计划看起来不对",
+            "next": "q-db-plan"
+          },
+          {
+            "label": "有，但执行计划正常，数据量也不大",
+            "next": "r-db-lock"
+          },
+          {
+            "label": "没有记录，应用侧慢",
+            "next": "r-db-app"
+          },
+          {
+            "label": "不确定，没开慢日志",
+            "next": "r-db-check"
+          }
         ]
       },
       "q-db-plan": {
@@ -1016,9 +1613,18 @@
         "question": "EXPLAIN 的结果最接近哪一种？",
         "hint": "重点看 type/rows/filtered/Extra，不要只看有没有用到索引。",
         "options": [
-          { "label": "全表扫描，或 rows 估算很大", "next": "r-db-index" },
-          { "label": "走了索引，但回表或排序很多", "next": "r-db-rows" },
-          { "label": "不确定，或 SQL 是 ORM 生成的", "next": "r-db-check" }
+          {
+            "label": "全表扫描，或 rows 估算很大",
+            "next": "r-db-index"
+          },
+          {
+            "label": "走了索引，但回表或排序很多",
+            "next": "r-db-rows"
+          },
+          {
+            "label": "不确定，或 SQL 是 ORM 生成的",
+            "next": "r-db-check"
+          }
         ]
       },
       "r-db-max": {
@@ -1032,9 +1638,18 @@
           "kubectl -n app logs deploy/app --tail=100 | grep -i -E 'pool|connection'"
         ],
         "links": [
-          { "label": "MySQL 连接过多", "href": "troubleshoot/mysql-too-many-connections.html" },
-          { "label": "PostgreSQL 连接过多", "href": "troubleshoot/postgres-too-many-connections.html" },
-          { "label": "PgBouncer", "href": "middleware/pgbouncer.html" }
+          {
+            "label": "MySQL 连接过多",
+            "href": "troubleshoot/mysql-too-many-connections.html"
+          },
+          {
+            "label": "PostgreSQL 连接过多",
+            "href": "troubleshoot/postgres-too-many-connections.html"
+          },
+          {
+            "label": "PgBouncer",
+            "href": "middleware/pgbouncer.html"
+          }
         ]
       },
       "r-db-auth": {
@@ -1048,9 +1663,18 @@
           "mysql -e \"SELECT user,host,plugin FROM mysql.user;\""
         ],
         "links": [
-          { "label": "MySQL 连接失败", "href": "troubleshoot/mysql-connection-failed.html" },
-          { "label": "PostgreSQL 连接失败", "href": "troubleshoot/postgres-connection-failed.html" },
-          { "label": "MySQL 速查", "href": "guide/mysql-cheatsheet.html" }
+          {
+            "label": "MySQL 连接失败",
+            "href": "troubleshoot/mysql-connection-failed.html"
+          },
+          {
+            "label": "PostgreSQL 连接失败",
+            "href": "troubleshoot/postgres-connection-failed.html"
+          },
+          {
+            "label": "MySQL 速查",
+            "href": "guide/mysql-cheatsheet.html"
+          }
         ]
       },
       "r-db-network": {
@@ -1064,9 +1688,18 @@
           "getent hosts <db-host>"
         ],
         "links": [
-          { "label": "Connection timeout", "href": "troubleshoot/connection-timeout.html" },
-          { "label": "PostgreSQL 连接失败", "href": "troubleshoot/postgres-connection-failed.html" },
-          { "label": "MySQL 连接失败", "href": "troubleshoot/mysql-connection-failed.html" }
+          {
+            "label": "Connection timeout",
+            "href": "troubleshoot/connection-timeout.html"
+          },
+          {
+            "label": "PostgreSQL 连接失败",
+            "href": "troubleshoot/postgres-connection-failed.html"
+          },
+          {
+            "label": "MySQL 连接失败",
+            "href": "troubleshoot/mysql-connection-failed.html"
+          }
         ]
       },
       "r-db-pool": {
@@ -1079,9 +1712,18 @@
           "psql -c \"SELECT state, wait_event_type, count(*) FROM pg_stat_activity GROUP BY 1,2;\""
         ],
         "links": [
-          { "label": "MySQL 连接过多", "href": "troubleshoot/mysql-too-many-connections.html" },
-          { "label": "PgBouncer", "href": "middleware/pgbouncer.html" },
-          { "label": "ProxySQL", "href": "middleware/proxysql.html" }
+          {
+            "label": "MySQL 连接过多",
+            "href": "troubleshoot/mysql-too-many-connections.html"
+          },
+          {
+            "label": "PgBouncer",
+            "href": "middleware/pgbouncer.html"
+          },
+          {
+            "label": "ProxySQL",
+            "href": "middleware/proxysql.html"
+          }
         ]
       },
       "r-db-idle": {
@@ -1094,9 +1736,18 @@
           "mysql -e \"SHOW VARIABLES LIKE 'wait_timeout'; SHOW VARIABLES LIKE 'interactive_timeout';\""
         ],
         "links": [
-          { "label": "MySQL 连接过多", "href": "troubleshoot/mysql-too-many-connections.html" },
-          { "label": "PostgreSQL 连接过多", "href": "troubleshoot/postgres-too-many-connections.html" },
-          { "label": "连接池", "href": "middleware/pgbouncer.html" }
+          {
+            "label": "MySQL 连接过多",
+            "href": "troubleshoot/mysql-too-many-connections.html"
+          },
+          {
+            "label": "PostgreSQL 连接过多",
+            "href": "troubleshoot/postgres-too-many-connections.html"
+          },
+          {
+            "label": "连接池",
+            "href": "middleware/pgbouncer.html"
+          }
         ]
       },
       "r-db-lock": {
@@ -1110,9 +1761,18 @@
           "psql -c \"SELECT * FROM pg_locks WHERE NOT granted;\""
         ],
         "links": [
-          { "label": "MySQL 死锁", "href": "troubleshoot/mysql-deadlock.html" },
-          { "label": "PostgreSQL 死锁", "href": "troubleshoot/postgres-deadlock.html" },
-          { "label": "PostgreSQL 锁等待", "href": "troubleshoot/postgres-lock-wait.html" }
+          {
+            "label": "MySQL 死锁",
+            "href": "troubleshoot/mysql-deadlock.html"
+          },
+          {
+            "label": "PostgreSQL 死锁",
+            "href": "troubleshoot/postgres-deadlock.html"
+          },
+          {
+            "label": "PostgreSQL 锁等待",
+            "href": "troubleshoot/postgres-lock-wait.html"
+          }
         ]
       },
       "r-db-app": {
@@ -1126,8 +1786,14 @@
           "kubectl -n app exec <pod> -- sh -c 'cat /proc/1/status | grep -E \"Threads|VmRSS\"'"
         ],
         "links": [
-          { "label": "慢查询", "href": "troubleshoot/mysql-slow-query.html" },
-          { "label": "PostgreSQL 连接过多", "href": "troubleshoot/postgres-too-many-connections.html" }
+          {
+            "label": "慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          },
+          {
+            "label": "PostgreSQL 连接过多",
+            "href": "troubleshoot/postgres-too-many-connections.html"
+          }
         ]
       },
       "r-db-index": {
@@ -1141,9 +1807,18 @@
           "psql -c \"SELECT * FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;\""
         ],
         "links": [
-          { "label": "MySQL 慢查询", "href": "troubleshoot/mysql-slow-query.html" },
-          { "label": "PostgreSQL 连接过多", "href": "troubleshoot/postgres-too-many-connections.html" },
-          { "label": "MySQL 速查", "href": "guide/mysql-cheatsheet.html" }
+          {
+            "label": "MySQL 慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          },
+          {
+            "label": "PostgreSQL 连接过多",
+            "href": "troubleshoot/postgres-too-many-connections.html"
+          },
+          {
+            "label": "MySQL 速查",
+            "href": "guide/mysql-cheatsheet.html"
+          }
         ]
       },
       "r-db-rows": {
@@ -1157,8 +1832,14 @@
           "psql -c '\\d+ <table>'"
         ],
         "links": [
-          { "label": "MySQL 慢查询", "href": "troubleshoot/mysql-slow-query.html" },
-          { "label": "PostgreSQL 锁等待", "href": "troubleshoot/postgres-lock-wait.html" }
+          {
+            "label": "MySQL 慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          },
+          {
+            "label": "PostgreSQL 锁等待",
+            "href": "troubleshoot/postgres-lock-wait.html"
+          }
         ]
       },
       "r-db-check": {
@@ -1172,9 +1853,914 @@
           "psql -c \"SELECT * FROM pg_stat_activity WHERE state <> 'idle';\""
         ],
         "links": [
-          { "label": "MySQL 慢查询", "href": "troubleshoot/mysql-slow-query.html" },
-          { "label": "PostgreSQL 连接过多", "href": "troubleshoot/postgres-too-many-connections.html" },
-          { "label": "数据库选型", "href": "guide/database-selection-roadmap.html" }
+          {
+            "label": "MySQL 慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          },
+          {
+            "label": "PostgreSQL 连接过多",
+            "href": "troubleshoot/postgres-too-many-connections.html"
+          },
+          {
+            "label": "数据库选型",
+            "href": "guide/database-selection-roadmap.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "tls-cert",
+    "tag": "TLS",
+    "title": "证书与 TLS 握手",
+    "desc": "客户端报证书过期、未知 CA、主机名不匹配或握手超时时，先分清证书、信任链、主机名和网络链路。",
+    "start": "q-symptom",
+    "nodes": {
+      "q-symptom": {
+        "type": "question",
+        "title": "先看客户端报错",
+        "question": "curl、浏览器或客户端最接近哪类错误？",
+        "hint": "用 curl -vI https://host 复现，记录证书链和握手阶段。",
+        "options": [
+          {
+            "label": "certificate expired / not yet valid",
+            "next": "r-expired"
+          },
+          {
+            "label": "unknown authority / self-signed",
+            "next": "r-untrusted"
+          },
+          {
+            "label": "hostname mismatch",
+            "next": "r-hostname"
+          },
+          {
+            "label": "handshake timeout / reset",
+            "next": "q-handshake"
+          }
+        ]
+      },
+      "q-handshake": {
+        "type": "question",
+        "title": "TCP 能连上吗？",
+        "question": "TCP 443 能建立，但 TLS 握手不完成，还是连接本身就不通？",
+        "hint": "用 nc -vz host 443、curl -v --tlsv1.2 和 tcpdump 对照。",
+        "options": [
+          {
+            "label": "TCP 能连上，握手不完成",
+            "next": "r-handshake-timeout"
+          },
+          {
+            "label": "TCP 连接被拒绝或超时",
+            "next": "r-connect"
+          },
+          {
+            "label": "不确定",
+            "next": "r-check"
+          }
+        ]
+      },
+      "r-expired": {
+        "type": "result",
+        "title": "证书过期或尚未生效",
+        "summary": "先确认服务端实际下发的证书和有效期，再核对系统时间与轮换流程；证书过期通常不是网络问题。",
+        "commands": [
+          "openssl s_client -connect host:443 -servername host </dev/null 2>/dev/null | openssl x509 -noout -dates -subject -issuer",
+          "date -u",
+          "curl -vI https://host/"
+        ],
+        "links": [
+          {
+            "label": "证书过期",
+            "href": "troubleshoot/certificate-expired.html"
+          },
+          {
+            "label": "证书轮换 Runbook",
+            "href": "guide/runbook-cert-rotation.html"
+          },
+          {
+            "label": "TLS 速查",
+            "href": "guide/tls-cheatsheet.html"
+          }
+        ]
+      },
+      "r-untrusted": {
+        "type": "result",
+        "title": "CA 不受信任或证书链不完整",
+        "summary": "服务端可能只下发了叶子证书，缺少中间证书；客户端也可能缺少根 CA。先看完整链，再决定补链还是更新信任库。",
+        "commands": [
+          "openssl s_client -connect host:443 -servername host -showcerts </dev/null",
+          "curl -vI https://host/",
+          "update-ca-certificates --fresh"
+        ],
+        "links": [
+          {
+            "label": "证书不受信任",
+            "href": "troubleshoot/certificate-untrusted.html"
+          },
+          {
+            "label": "x509 未知 CA",
+            "href": "troubleshoot/x509-unknown-authority.html"
+          },
+          {
+            "label": "TLS 速查",
+            "href": "guide/tls-cheatsheet.html"
+          }
+        ]
+      },
+      "r-hostname": {
+        "type": "result",
+        "title": "主机名与 SAN 不匹配",
+        "summary": "证书的 SAN 必须覆盖客户端访问的域名；访问 IP、旧域名或 SNI 与证书不一致都会失败。",
+        "commands": [
+          "openssl x509 -noout -text -in server.crt | grep -A2 \"Subject Alternative Name\"",
+          "curl -vI https://host/",
+          "openssl s_client -connect host:443 -servername host </dev/null | openssl x509 -noout -subject -ext subjectAltName"
+        ],
+        "links": [
+          {
+            "label": "证书不受信任",
+            "href": "troubleshoot/certificate-untrusted.html"
+          },
+          {
+            "label": "Nginx SSL 错误",
+            "href": "troubleshoot/nginx-ssl-error.html"
+          },
+          {
+            "label": "TLS 速查",
+            "href": "guide/tls-cheatsheet.html"
+          }
+        ]
+      },
+      "r-handshake-timeout": {
+        "type": "result",
+        "title": "TCP 可达但握手卡住",
+        "summary": "常见于 MTU 黑洞、防火墙丢弃 ClientHello、TLS 版本/密码套件不匹配或服务端证书加载失败。先用最小 TLS 版本和抓包定位。",
+        "commands": [
+          "curl -vI --tlsv1.2 --tls-max 1.2 https://host/",
+          "openssl s_client -connect host:443 -servername host -tls1_2 </dev/null",
+          "tcpdump -ni any port 443 -c 50"
+        ],
+        "links": [
+          {
+            "label": "TLS 握手超时",
+            "href": "troubleshoot/tls-handshake-timeout.html"
+          },
+          {
+            "label": "TLS 握手失败",
+            "href": "troubleshoot/tls-handshake-failed.html"
+          },
+          {
+            "label": "MTU 黑洞",
+            "href": "troubleshoot/mtu-blackhole.html"
+          }
+        ]
+      },
+      "r-connect": {
+        "type": "result",
+        "title": "TCP 连接本身失败",
+        "summary": "先确认端口监听、安全组和防火墙，再检查证书配置；连接不通时改 TLS 参数没有意义。",
+        "commands": [
+          "ss -lntp | grep \":443\"",
+          "nc -vz host 443",
+          "iptables -S | grep 443"
+        ],
+        "links": [
+          {
+            "label": "Connection refused",
+            "href": "troubleshoot/connection-refused.html"
+          },
+          {
+            "label": "Connection timeout",
+            "href": "troubleshoot/connection-timeout.html"
+          },
+          {
+            "label": "Nginx SSL 错误",
+            "href": "troubleshoot/nginx-ssl-error.html"
+          }
+        ]
+      },
+      "r-check": {
+        "type": "result",
+        "title": "先拿到完整握手信息",
+        "summary": "用 curl -v 和 openssl s_client 分别看客户端与服务端视角，确认失败发生在 TCP、TLS 还是 HTTP 阶段。",
+        "commands": [
+          "curl -vI https://host/",
+          "openssl s_client -connect host:443 -servername host </dev/null",
+          "journalctl -u nginx -n 80 --no-pager"
+        ],
+        "links": [
+          {
+            "label": "TLS 速查",
+            "href": "guide/tls-cheatsheet.html"
+          },
+          {
+            "label": "证书过期",
+            "href": "troubleshoot/certificate-expired.html"
+          },
+          {
+            "label": "Nginx SSL 错误",
+            "href": "troubleshoot/nginx-ssl-error.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "k8s-scheduling",
+    "tag": "K8s",
+    "title": "Pod 调度与驱逐",
+    "desc": "Pod 一直 Pending、被 Evicted 或节点 NotReady 时，按资源、亲和性、PVC、配额和节点压力逐层定位。",
+    "start": "q-status",
+    "nodes": {
+      "q-status": {
+        "type": "question",
+        "title": "先看 Pod 状态",
+        "question": "kubectl get pod 里最接近哪种状态？",
+        "hint": "先看 kubectl describe pod 的 Events，再看节点和配额。",
+        "options": [
+          {
+            "label": "Pending",
+            "next": "q-pending"
+          },
+          {
+            "label": "Evicted",
+            "next": "r-evicted"
+          },
+          {
+            "label": "Running 但反复重启",
+            "next": "r-pressure"
+          },
+          {
+            "label": "节点 NotReady",
+            "next": "r-node"
+          }
+        ]
+      },
+      "q-pending": {
+        "type": "question",
+        "title": "Pending 的 Events 更像哪类？",
+        "question": "describe 里最关键的调度失败信息是什么？",
+        "hint": "重点搜 Insufficient、node affinity、taint、unbound PVC、exceeded quota。",
+        "options": [
+          {
+            "label": "Insufficient cpu/memory",
+            "next": "r-resources"
+          },
+          {
+            "label": "affinity / taint / selector",
+            "next": "r-affinity"
+          },
+          {
+            "label": "unbound PVC",
+            "next": "r-pvc"
+          },
+          {
+            "label": "quota / limit",
+            "next": "r-quota"
+          }
+        ]
+      },
+      "r-resources": {
+        "type": "result",
+        "title": "节点资源不足",
+        "summary": "先看 requests 与节点可分配资源，再看是否有大 Pod 占位；扩容节点或调整 requests 前先确认实际使用量。",
+        "commands": [
+          "kubectl describe pod <pod> | sed -n \"/Events/,$p\"",
+          "kubectl top nodes",
+          "kubectl get nodes -o custom-columns=NAME:.metadata.name,CPU:.status.allocatable.cpu,MEM:.status.allocatable.memory"
+        ],
+        "links": [
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          },
+          {
+            "label": "ResourceQuota",
+            "href": "k8s/resource-quota.html"
+          },
+          {
+            "label": "LimitRange",
+            "href": "k8s/limitrange.html"
+          }
+        ]
+      },
+      "r-affinity": {
+        "type": "result",
+        "title": "调度约束不满足",
+        "summary": "节点亲和性、污点/容忍、节点选择器和拓扑分布都会阻止调度；先看节点标签与污点，再简化约束验证。",
+        "commands": [
+          "kubectl describe node <node> | grep -E \"Taints|Labels\"",
+          "kubectl get pod <pod> -o yaml | grep -A20 affinity",
+          "kubectl get nodes --show-labels"
+        ],
+        "links": [
+          {
+            "label": "亲和性",
+            "href": "k8s/affinity.html"
+          },
+          {
+            "label": "污点与容忍",
+            "href": "k8s/taints-tolerations.html"
+          },
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          }
+        ]
+      },
+      "r-pvc": {
+        "type": "result",
+        "title": "PVC 没有绑定",
+        "summary": "存储类、容量、访问模式和拓扑都可能让 PVC 卡住；先看 PVC 事件和 StorageClass 的绑定模式。",
+        "commands": [
+          "kubectl get pvc -n <ns>",
+          "kubectl describe pvc <pvc> -n <ns>",
+          "kubectl get storageclass"
+        ],
+        "links": [
+          {
+            "label": "PVC Pending",
+            "href": "troubleshoot/k8s-pvc-pending.html"
+          },
+          {
+            "label": "PVC",
+            "href": "k8s/pvc.html"
+          },
+          {
+            "label": "StorageClass",
+            "href": "k8s/storageclass.html"
+          }
+        ]
+      },
+      "r-quota": {
+        "type": "result",
+        "title": "配额或限制阻止创建",
+        "summary": "ResourceQuota 和 LimitRange 会在 API 层拒绝创建；看 describe 的 quota 名称和当前用量。",
+        "commands": [
+          "kubectl get resourcequota -n <ns>",
+          "kubectl describe resourcequota -n <ns>",
+          "kubectl get limitrange -n <ns> -o yaml"
+        ],
+        "links": [
+          {
+            "label": "ResourceQuota",
+            "href": "k8s/resource-quota.html"
+          },
+          {
+            "label": "LimitRange",
+            "href": "k8s/limitrange.html"
+          },
+          {
+            "label": "Pod Pending",
+            "href": "troubleshoot/pod-pending.html"
+          }
+        ]
+      },
+      "r-evicted": {
+        "type": "result",
+        "title": "Pod 被节点驱逐",
+        "summary": "驱逐通常由节点磁盘、内存或临时存储压力触发；先看节点压力和 kubelet 事件，再决定扩容或调整 requests。",
+        "commands": [
+          "kubectl describe pod <pod> | grep -A8 Events",
+          "kubectl describe node <node> | grep -A5 Conditions",
+          "df -h /var/lib/kubelet"
+        ],
+        "links": [
+          {
+            "label": "Pod Evicted",
+            "href": "troubleshoot/pod-evicted.html"
+          },
+          {
+            "label": "节点 NotReady",
+            "href": "troubleshoot/node-notready.html"
+          },
+          {
+            "label": "磁盘满",
+            "href": "troubleshoot/no-space-left.html"
+          }
+        ]
+      },
+      "r-pressure": {
+        "type": "result",
+        "title": "节点压力导致重启或驱逐",
+        "summary": "看节点 Conditions、kubelet 日志和 Pod 的 OOM/驱逐记录；Running 不代表节点健康。",
+        "commands": [
+          "kubectl describe node <node>",
+          "kubectl top node <node>",
+          "journalctl -u kubelet -n 120 --no-pager"
+        ],
+        "links": [
+          {
+            "label": "节点 NotReady",
+            "href": "troubleshoot/node-notready.html"
+          },
+          {
+            "label": "kubelet NotReady",
+            "href": "troubleshoot/kubelet-not-ready.html"
+          },
+          {
+            "label": "Pod Evicted",
+            "href": "troubleshoot/pod-evicted.html"
+          }
+        ]
+      },
+      "r-node": {
+        "type": "result",
+        "title": "节点 NotReady",
+        "summary": "先看 kubelet、容器运行时和网络；节点失联时 Pod 可能被重新调度，但状态和卷会受影响。",
+        "commands": [
+          "kubectl describe node <node>",
+          "systemctl status kubelet",
+          "journalctl -u kubelet -n 120 --no-pager"
+        ],
+        "links": [
+          {
+            "label": "节点 NotReady",
+            "href": "troubleshoot/node-notready.html"
+          },
+          {
+            "label": "kubelet NotReady",
+            "href": "troubleshoot/kubelet-not-ready.html"
+          },
+          {
+            "label": "kubelet",
+            "href": "k8s/kubelet.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "db-replication",
+    "tag": "Database",
+    "title": "数据库复制延迟",
+    "desc": "MySQL、PostgreSQL 或 Redis 复制延迟/中断时，先分清是回放慢、WAL/日志积压、网络问题还是磁盘瓶颈。",
+    "start": "q-db",
+    "nodes": {
+      "q-db": {
+        "type": "question",
+        "title": "先选数据库",
+        "question": "出现延迟或中断的是哪类数据库？",
+        "hint": "不同数据库的复制指标和恢复方式不同，不要套用同一条命令。",
+        "options": [
+          {
+            "label": "MySQL / MariaDB",
+            "next": "q-mysql"
+          },
+          {
+            "label": "PostgreSQL",
+            "next": "q-pg"
+          },
+          {
+            "label": "Redis",
+            "next": "r-redis"
+          }
+        ]
+      },
+      "q-mysql": {
+        "type": "question",
+        "title": "MySQL 复制状态",
+        "question": "SHOW REPLICA STATUS 里最接近哪种情况？",
+        "hint": "看 IO/SQL 线程、Seconds_Behind_Master、Last_Error 和 relay log。",
+        "options": [
+          {
+            "label": "延迟持续增长，但两个线程都在",
+            "next": "r-mysql-lag"
+          },
+          {
+            "label": "IO 或 SQL 线程停止",
+            "next": "r-mysql-broken"
+          },
+          {
+            "label": "从库磁盘或 IO 很高",
+            "next": "r-disk"
+          }
+        ]
+      },
+      "q-pg": {
+        "type": "question",
+        "title": "PostgreSQL 复制状态",
+        "question": "pg_stat_replication 或复制槽最接近哪种情况？",
+        "hint": "看 replay_lag、write_lag、复制槽 active 和 pg_wal 大小。",
+        "options": [
+          {
+            "label": "replay lag 持续增长",
+            "next": "r-pg-lag"
+          },
+          {
+            "label": "WAL 无法回收 / 复制槽不活跃",
+            "next": "r-pg-wal"
+          },
+          {
+            "label": "复制中断或连接报错",
+            "next": "r-pg-broken"
+          }
+        ]
+      },
+      "r-mysql-lag": {
+        "type": "result",
+        "title": "MySQL 回放跟不上",
+        "summary": "常见于大事务、从库单线程回放、锁等待或磁盘 IO；先看 SQL 线程在等什么，再考虑并行复制和拆分大事务。",
+        "commands": [
+          "SHOW REPLICA STATUS\\G",
+          "SHOW PROCESSLIST;",
+          "SHOW VARIABLES LIKE \"replica_parallel_workers\";"
+        ],
+        "links": [
+          {
+            "label": "MySQL 复制延迟",
+            "href": "troubleshoot/mysql-replication-lag.html"
+          },
+          {
+            "label": "MySQL 慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          },
+          {
+            "label": "MySQL 高可用",
+            "href": "tutorial/build-mysql-ha.html"
+          }
+        ]
+      },
+      "r-mysql-broken": {
+        "type": "result",
+        "title": "MySQL 复制线程停止",
+        "summary": "先看 Last_IO_Error/Last_SQL_Error；认证、网络、GTID 或数据冲突都可能让线程停止，修复前先确认数据一致性。",
+        "commands": [
+          "SHOW REPLICA STATUS\\G",
+          "tail -n 100 /var/log/mysql/error.log",
+          "SHOW VARIABLES LIKE \"gtid_mode\";"
+        ],
+        "links": [
+          {
+            "label": "MySQL 复制中断",
+            "href": "troubleshoot/mysql-replication-broken.html"
+          },
+          {
+            "label": "MySQL 连接失败",
+            "href": "troubleshoot/mysql-connection-failed.html"
+          },
+          {
+            "label": "MySQL 高可用",
+            "href": "tutorial/build-mysql-ha.html"
+          }
+        ]
+      },
+      "r-pg-lag": {
+        "type": "result",
+        "title": "PostgreSQL 回放延迟",
+        "summary": "看 pg_stat_replication 的 replay_lag 和从库 IO/CPU；长事务、索引重建和磁盘瓶颈都会拉长回放。",
+        "commands": [
+          "SELECT * FROM pg_stat_replication;",
+          "SELECT slot_name, active, restart_lsn FROM pg_replication_slots;",
+          "iostat -x 1"
+        ],
+        "links": [
+          {
+            "label": "PostgreSQL 复制延迟",
+            "href": "troubleshoot/postgres-replication-lag.html"
+          },
+          {
+            "label": "PostgreSQL 高可用",
+            "href": "tutorial/build-postgresql-ha.html"
+          },
+          {
+            "label": "PostgreSQL WAL 满",
+            "href": "troubleshoot/postgres-wal-full.html"
+          }
+        ]
+      },
+      "r-pg-wal": {
+        "type": "result",
+        "title": "WAL 积压或复制槽不活跃",
+        "summary": "不活跃复制槽会阻止 WAL 回收；先确认槽是否仍需要，再处理订阅端或删除废弃槽。",
+        "commands": [
+          "SELECT * FROM pg_replication_slots;",
+          "du -sh $PGDATA/pg_wal",
+          "SELECT * FROM pg_stat_replication;"
+        ],
+        "links": [
+          {
+            "label": "PostgreSQL WAL 满",
+            "href": "troubleshoot/postgres-wal-full.html"
+          },
+          {
+            "label": "PostgreSQL 复制中断",
+            "href": "troubleshoot/postgres-replication-broken.html"
+          },
+          {
+            "label": "PostgreSQL PITR",
+            "href": "guide/runbook-postgres-pitr.html"
+          }
+        ]
+      },
+      "r-pg-broken": {
+        "type": "result",
+        "title": "PostgreSQL 复制连接中断",
+        "summary": "先看主从日志和 pg_stat_replication 是否还有 walsender；网络、认证、时间线和 WAL 丢失都可能中断复制。",
+        "commands": [
+          "SELECT * FROM pg_stat_replication;",
+          "tail -n 100 /var/log/postgresql/postgresql.log",
+          "pg_controldata $PGDATA | grep -E \"state|timeline\""
+        ],
+        "links": [
+          {
+            "label": "PostgreSQL 复制中断",
+            "href": "troubleshoot/postgres-replication-broken.html"
+          },
+          {
+            "label": "PostgreSQL 复制延迟",
+            "href": "troubleshoot/postgres-replication-lag.html"
+          },
+          {
+            "label": "PostgreSQL 高可用",
+            "href": "tutorial/build-postgresql-ha.html"
+          }
+        ]
+      },
+      "r-redis": {
+        "type": "result",
+        "title": "Redis 复制与故障转移",
+        "summary": "看 INFO replication 的 master_link_status 和 offset；Cluster 还要看槽位与节点角色。",
+        "commands": [
+          "redis-cli INFO replication",
+          "redis-cli -h <replica> INFO replication",
+          "redis-cli --latency"
+        ],
+        "links": [
+          {
+            "label": "Redis Cluster 故障转移",
+            "href": "troubleshoot/redis-cluster-failover.html"
+          },
+          {
+            "label": "Redis 慢日志",
+            "href": "troubleshoot/redis-slowlog.html"
+          },
+          {
+            "label": "Redis 切换 Runbook",
+            "href": "guide/runbook-redis-failover.html"
+          }
+        ]
+      },
+      "r-disk": {
+        "type": "result",
+        "title": "从库磁盘或 IO 瓶颈",
+        "summary": "回放慢不一定是复制配置问题；磁盘饱和、云盘限流和文件系统错误都会拖慢从库。",
+        "commands": [
+          "iostat -x 1",
+          "df -h",
+          "dmesg | grep -i -E \"error|timeout\" | tail"
+        ],
+        "links": [
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "MySQL 复制延迟",
+            "href": "troubleshoot/mysql-replication-lag.html"
+          },
+          {
+            "label": "Linux 性能排查",
+            "href": "guide/linux-performance-triage.html"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "disk-io",
+    "tag": "Storage",
+    "title": "磁盘空间与 IO",
+    "desc": "磁盘满、inode 耗尽、IO 高或文件系统只读时，先分清空间、inode、删除未释放、设备错误和只读挂载。",
+    "start": "q-symptom",
+    "nodes": {
+      "q-symptom": {
+        "type": "question",
+        "title": "先看现象",
+        "question": "最接近哪种现象？",
+        "hint": "先跑 df -h、df -i、iostat -x 1 和 mount，再决定深入方向。",
+        "options": [
+          {
+            "label": "磁盘满或 inode 满",
+            "next": "q-full"
+          },
+          {
+            "label": "IO 高或延迟大",
+            "next": "q-io"
+          },
+          {
+            "label": "文件系统只读",
+            "next": "r-ro"
+          }
+        ]
+      },
+      "q-full": {
+        "type": "question",
+        "title": "空间还是 inode？",
+        "question": "df -h 和 df -i 哪个先满？",
+        "hint": "两者都正常但写入失败，查已删除未释放的文件和配额。",
+        "options": [
+          {
+            "label": "空间满",
+            "next": "r-space"
+          },
+          {
+            "label": "inode 满",
+            "next": "r-inode"
+          },
+          {
+            "label": "都正常但写入失败",
+            "next": "r-deleted"
+          }
+        ]
+      },
+      "q-io": {
+        "type": "question",
+        "title": "IO 负载来自哪里？",
+        "question": "哪类负载最可疑？",
+        "hint": "用 iostat、pidstat、iotop 和 dmesg 交叉确认。",
+        "options": [
+          {
+            "label": "数据库或日志写入",
+            "next": "r-db"
+          },
+          {
+            "label": "NFS、云盘或网络存储",
+            "next": "r-network"
+          },
+          {
+            "label": "不确定",
+            "next": "r-iostat"
+          }
+        ]
+      },
+      "r-space": {
+        "type": "result",
+        "title": "磁盘空间耗尽",
+        "summary": "先按目录找增长点，再查已删除但仍被进程占用的文件；不要直接删日志或数据库文件。",
+        "commands": [
+          "df -h",
+          "du -xhd1 / | sort -h",
+          "lsof +L1"
+        ],
+        "links": [
+          {
+            "label": "No space left",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "日志轮转",
+            "href": "linux/logrotate.html"
+          }
+        ]
+      },
+      "r-inode": {
+        "type": "result",
+        "title": "inode 耗尽",
+        "summary": "大量小文件会先用完 inode；按目录统计文件数，确认是缓存、会话、邮件队列还是容器层。",
+        "commands": [
+          "df -i",
+          "find / -xdev -printf \"%h\\n\" 2>/dev/null | sort | uniq -c | sort -nr | head",
+          "find /var -xdev -type f | wc -l"
+        ],
+        "links": [
+          {
+            "label": "inode 耗尽",
+            "href": "troubleshoot/inode-exhausted.html"
+          },
+          {
+            "label": "No space left",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          }
+        ]
+      },
+      "r-deleted": {
+        "type": "result",
+        "title": "已删除文件仍被占用",
+        "summary": "df 显示满但 du 找不到大文件，常见于进程仍持有已删除文件；确认进程后重启或 truncate，不要盲目重启整机。",
+        "commands": [
+          "lsof +L1",
+          "du -sh /var/* 2>/dev/null | sort -h",
+          "truncate -s 0 /proc/<pid>/fd/<fd>"
+        ],
+        "links": [
+          {
+            "label": "No space left",
+            "href": "troubleshoot/no-space-left.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "lsof",
+            "href": "linux/lsof.html"
+          }
+        ]
+      },
+      "r-ro": {
+        "type": "result",
+        "title": "文件系统进入只读",
+        "summary": "先保护现场并看 dmesg/设备健康；只读通常是文件系统错误或云盘掉线，不要直接 remount rw 掩盖问题。",
+        "commands": [
+          "mount | grep \" ro,\"",
+          "dmesg | grep -i -E \"read-only|I/O error\" | tail",
+          "smartctl -a /dev/<disk>"
+        ],
+        "links": [
+          {
+            "label": "只读文件系统",
+            "href": "troubleshoot/read-only-filesystem.html"
+          },
+          {
+            "label": "磁盘只读",
+            "href": "troubleshoot/disk-readonly.html"
+          },
+          {
+            "label": "fsck 失败",
+            "href": "troubleshoot/fsck-failed.html"
+          }
+        ]
+      },
+      "r-db": {
+        "type": "result",
+        "title": "数据库或日志写入造成 IO 高",
+        "summary": "先确认是数据库刷盘、日志同步还是备份任务；再看 IO 调度、云盘 IOPS 和慢查询。",
+        "commands": [
+          "iostat -x 1",
+          "pidstat -d 1",
+          "iotop -o"
+        ],
+        "links": [
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "MySQL 慢查询",
+            "href": "troubleshoot/mysql-slow-query.html"
+          },
+          {
+            "label": "PostgreSQL 复制延迟",
+            "href": "troubleshoot/postgres-replication-lag.html"
+          }
+        ]
+      },
+      "r-network": {
+        "type": "result",
+        "title": "网络存储 IO 异常",
+        "summary": "NFS/云盘的延迟和吞吐受网络、MTU、服务端和挂载参数影响；先看 nfsstat、mountstats 和 dmesg。",
+        "commands": [
+          "nfsstat -o all",
+          "cat /proc/self/mountstats",
+          "dmesg | grep -i -E \"nfs|timeout\" | tail"
+        ],
+        "links": [
+          {
+            "label": "NFS stale file handle",
+            "href": "troubleshoot/nfs-stale-file-handle.html"
+          },
+          {
+            "label": "io timeout",
+            "href": "troubleshoot/io-timeout.html"
+          },
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          }
+        ]
+      },
+      "r-iostat": {
+        "type": "result",
+        "title": "先用 IO 指标定位",
+        "summary": "看 await、util、队列深度和读写比例，区分设备饱和、单进程刷盘和内存回收。",
+        "commands": [
+          "iostat -x 1",
+          "vmstat 1",
+          "sar -d 1"
+        ],
+        "links": [
+          {
+            "label": "磁盘 IO 高",
+            "href": "troubleshoot/disk-io-high.html"
+          },
+          {
+            "label": "Linux 性能排查",
+            "href": "guide/linux-performance-triage.html"
+          },
+          {
+            "label": "Linux 性能与 eBPF",
+            "href": "linux/bcc-tools.html"
+          }
         ]
       }
     }

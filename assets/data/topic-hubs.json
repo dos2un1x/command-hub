@@ -1,0 +1,316 @@
+[
+  {
+    "slug": "nginx-hub",
+    "title": "Nginx 主题入口：配置、排障、迁移与选型",
+    "desc": "把 Nginx 相关命令、状态码排障、Ingress 迁移、对比选型和速查表集中到一个入口。",
+    "intro": "Nginx 的内容分散在中间件、K8s、排障、教程和指南五个分支。先按问题类型选入口：配置与指令看中间件页，状态码与上游故障看排障页，Ingress 迁移看教程页，选型看对比页。",
+    "groups": [
+      {
+        "title": "配置与命令",
+        "items": [
+          { "label": "nginx", "href": "../middleware/nginx.html", "desc": "Nginx 安装、配置结构、常用指令与 reload" },
+          { "label": "nginx-cheatsheet", "href": "nginx-cheatsheet.html", "desc": "反向代理、静态站点、限流与日志速查" },
+          { "label": "ingress-nginx", "href": "../k8s/ingress-nginx.html", "desc": "Kubernetes Ingress 控制器的配置与排障" },
+          { "label": "nginx-ingress", "href": "../k8s/nginx-ingress.html", "desc": "Ingress 资源、注解与后端服务" }
+        ]
+      },
+      {
+        "title": "状态码与上游排障",
+        "items": [
+          { "label": "nginx-401", "href": "../troubleshoot/nginx-401.html", "desc": "认证失败与 401 的定位" },
+          { "label": "nginx-403", "href": "../troubleshoot/nginx-403.html", "desc": "目录权限、autoindex 与 403" },
+          { "label": "nginx-404", "href": "../troubleshoot/nginx-404.html", "desc": "路径、root/alias 与 try_files" },
+          { "label": "nginx-413", "href": "../troubleshoot/nginx-413.html", "desc": "请求体过大与 client_max_body_size" },
+          { "label": "nginx-499", "href": "../troubleshoot/nginx-499.html", "desc": "客户端提前断开与超时" },
+          { "label": "nginx-503", "href": "../troubleshoot/nginx-503.html", "desc": "上游不可用、限流与 503" },
+          { "label": "nginx-upstream-timed-out", "href": "../troubleshoot/nginx-upstream-timed-out.html", "desc": "上游超时与 504" },
+          { "label": "nginx-ssl-error", "href": "../troubleshoot/nginx-ssl-error.html", "desc": "证书链、协议与 SNI 错误" }
+        ]
+      },
+      {
+        "title": "迁移与演练",
+        "items": [
+          { "label": "migrate-nginx-to-caddy", "href": "../tutorial/migrate-nginx-to-caddy.html", "desc": "从 Nginx 迁移到 Caddy" },
+          { "label": "migrate-nginx-ingress-to-traefik", "href": "../tutorial/migrate-nginx-ingress-to-traefik.html", "desc": "Ingress 从 Nginx 迁到 Traefik" },
+          { "label": "migrate-ingress-nginx-to-gateway-api", "href": "../tutorial/migrate-ingress-nginx-to-gateway-api.html", "desc": "迁移到 Gateway API" },
+          { "label": "lab-nginx-502", "href": "../tutorial/lab-nginx-502.html", "desc": "本地复现 502 并验证修复" }
+        ]
+      },
+      {
+        "title": "选型与对比",
+        "items": [
+          { "label": "nginx-vs-caddy", "href": "nginx-vs-caddy.html", "desc": "配置、TLS 与运维方式对比" },
+          { "label": "envoy-vs-nginx", "href": "envoy-vs-nginx.html", "desc": "代理模型、动态配置与可观测性" },
+          { "label": "haproxy-vs-nginx", "href": "haproxy-vs-nginx.html", "desc": "四层/七层负载均衡取舍" },
+          { "label": "traefik-vs-nginx", "href": "traefik-vs-nginx.html", "desc": "K8s 环境下的动态发现" }
+        ]
+      }
+    ],
+    "related": [
+      { "label": "kafka-hub", "href": "kafka-hub.html", "desc": "Kafka 主题入口" },
+      { "label": "k8s-troubleshooting-cheatsheet", "href": "k8s-troubleshooting-cheatsheet.html", "desc": "K8s 排障速查" },
+      { "label": "cheatsheet-index", "href": "cheatsheet-index.html", "desc": "全部速查表" }
+    ],
+    "links": [
+      { "label": "Nginx 官方文档", "url": "https://nginx.org/en/docs/" },
+      { "label": "Ingress-Nginx 文档", "url": "https://kubernetes.github.io/ingress-nginx/" },
+      { "label": "Nginx 常见错误日志", "url": "https://nginx.org/en/docs/http/ngx_http_log_module.html" }
+    ],
+    "quiz": [
+      { "q": "Nginx 返回 502 和 504 的核心区别是什么？", "a": "502 是上游返回了非法响应或连接失败；504 是网关等待上游超时。" },
+      { "q": "`proxy_pass` 后面的路径带不带 `/` 会影响什么？", "a": "会影响转发时是否保留匹配到的 location 前缀，进而改变上游收到的 URI。" },
+      { "q": "迁移 Ingress 前最先要核对什么？", "a": "注解、TLS、路径匹配和上游服务发现方式，不同控制器对这些的语义不同。" }
+    ]
+  },
+  {
+    "slug": "kafka-hub",
+    "title": "Kafka 主题入口：集群、消费、排障与恢复",
+    "desc": "把 Kafka 命令、Broker 运维、消费组、故障演练、恢复 Runbook 和选型对比集中到一个入口。",
+    "intro": "Kafka 的排障先分清是生产端、Broker 端还是消费端：写入失败看 ISR 与 acks，消费滞后看 LAG 与再平衡，磁盘和副本问题看 Broker 日志与分区分布。",
+    "groups": [
+      {
+        "title": "命令与配置",
+        "items": [
+          { "label": "kafka", "href": "../middleware/kafka.html", "desc": "Topic、分区、副本、生产者与消费者要点" },
+          { "label": "kafka-broker", "href": "../middleware/kafka-broker.html", "desc": "Broker 启动、磁盘、副本与 KRaft" },
+          { "label": "kafka-connect", "href": "../middleware/kafka-connect.html", "desc": "连接器与数据集成" },
+          { "label": "kafka-topics", "href": "../devops/kafka-topics.html", "desc": "建 Topic、改分区与副本" },
+          { "label": "kafka-consumer-groups", "href": "../devops/kafka-consumer-groups.html", "desc": "消费组、LAG 与位点重置" },
+          { "label": "kafka-cheatsheet", "href": "kafka-cheatsheet.html", "desc": "Kafka 常用命令速查" }
+        ]
+      },
+      {
+        "title": "排障",
+        "items": [
+          { "label": "kafka-consumer-lag", "href": "../troubleshoot/kafka-consumer-lag.html", "desc": "消费滞后与再平衡" },
+          { "label": "kafka-rebalance", "href": "../troubleshoot/kafka-rebalance.html", "desc": "再平衡风暴与成员超时" },
+          { "label": "kafka-under-replicated", "href": "../troubleshoot/kafka-under-replicated.html", "desc": "副本不足与 ISR 收缩" },
+          { "label": "kafka-disk-full", "href": "../troubleshoot/kafka-disk-full.html", "desc": "日志段占满磁盘" },
+          { "label": "incident-kafka-rebalance", "href": "../troubleshoot/incident-kafka-rebalance.html", "desc": "一次重平衡循环的复盘" }
+        ]
+      },
+      {
+        "title": "搭建、演练与恢复",
+        "items": [
+          { "label": "build-kafka-cluster", "href": "../tutorial/build-kafka-cluster.html", "desc": "从零搭建 Kafka 集群" },
+          { "label": "build-kafka-connect", "href": "../tutorial/build-kafka-connect.html", "desc": "搭建 Kafka Connect" },
+          { "label": "lab-kafka-consumer-lag", "href": "../tutorial/lab-kafka-consumer-lag.html", "desc": "复现消费滞后" },
+          { "label": "lab-kafka-rebalance", "href": "../tutorial/lab-kafka-rebalance.html", "desc": "复现再平衡" },
+          { "label": "lab-kafka-broker-replace", "href": "../tutorial/lab-kafka-broker-replace.html", "desc": "替换 Broker 并验证" },
+          { "label": "runbook-kafka-restore", "href": "runbook-kafka-restore.html", "desc": "Kafka 数据恢复 Runbook" },
+          { "label": "runbook-kafka-broker-replace", "href": "runbook-kafka-broker-replace.html", "desc": "Broker 替换 Runbook" }
+        ]
+      },
+      {
+        "title": "选型",
+        "items": [
+          { "label": "kafka-vs-pulsar", "href": "kafka-vs-pulsar.html", "desc": "分区模型、存储与多租户" },
+          { "label": "kafka-vs-rabbitmq", "href": "kafka-vs-rabbitmq.html", "desc": "日志型与队列型消息系统" },
+          { "label": "nats-vs-kafka", "href": "nats-vs-kafka.html", "desc": "轻量消息与事件流" }
+        ]
+      }
+    ],
+    "related": [
+      { "label": "middleware-learning-path", "href": "middleware-learning-path.html", "desc": "中间件学习路径" },
+      { "label": "public-postmortem-index", "href": "public-postmortem-index.html", "desc": "公开事故复盘索引" },
+      { "label": "cheatsheet-index", "href": "cheatsheet-index.html", "desc": "全部速查表" }
+    ],
+    "links": [
+      { "label": "Kafka 官方文档", "url": "https://kafka.apache.org/documentation/" },
+      { "label": "Kafka 配置参考", "url": "https://kafka.apache.org/documentation/#configuration" },
+      { "label": "Kafka KRaft", "url": "https://kafka.apache.org/documentation/#kraft" }
+    ],
+    "quiz": [
+      { "q": "`acks=all` 与 `min.insync.replicas` 如何共同影响写入可靠性？", "a": "acks=all 要求 ISR 中足够副本确认；若 ISR 小于 min.insync.replicas，写入会失败而不是静默丢数据。" },
+      { "q": "消费 LAG 持续增长时先看哪三件事？", "a": "生产速率、消费处理耗时与 max.poll.interval.ms、分区与消费者数量是否匹配。" },
+      { "q": "KRaft 模式替代了哪个组件？", "a": "用 Controller quorum 替代 ZooKeeper 管理元数据。" }
+    ]
+  },
+  {
+    "slug": "postgres-hub",
+    "title": "PostgreSQL 主题入口：连接、锁、复制与恢复",
+    "desc": "把 PostgreSQL 客户端、连接池、锁与复制排障、PITR、Operator 和选型对比集中到一个入口。",
+    "intro": "PostgreSQL 排障先分清连接、锁、复制和存储四层：连接失败看监听与认证，慢查询看执行计划与锁等待，复制问题看 WAL 与复制槽，恢复问题看备份与 PITR。",
+    "groups": [
+      {
+        "title": "命令与配置",
+        "items": [
+          { "label": "postgresql", "href": "../middleware/postgresql.html", "desc": "PostgreSQL 服务端配置与日常运维" },
+          { "label": "postgres-cheatsheet", "href": "postgres-cheatsheet.html", "desc": "psql、备份、复制与排障速查" },
+          { "label": "pgbouncer", "href": "../middleware/pgbouncer.html", "desc": "连接池模式与参数" },
+          { "label": "postgres-operator", "href": "../k8s/postgres-operator.html", "desc": "K8s 上的 PostgreSQL Operator" }
+        ]
+      },
+      {
+        "title": "连接、锁与查询",
+        "items": [
+          { "label": "postgres-connection-failed", "href": "../troubleshoot/postgres-connection-failed.html", "desc": "连接失败与认证" },
+          { "label": "postgres-connection-exhausted", "href": "../troubleshoot/postgres-connection-exhausted.html", "desc": "连接数耗尽" },
+          { "label": "postgres-too-many-connections", "href": "../troubleshoot/postgres-too-many-connections.html", "desc": "too many clients 的定位" },
+          { "label": "postgres-lock-wait", "href": "../troubleshoot/postgres-lock-wait.html", "desc": "锁等待与阻塞链" },
+          { "label": "postgres-deadlock", "href": "../troubleshoot/postgres-deadlock.html", "desc": "死锁日志与修复" },
+          { "label": "postgres-autovacuum", "href": "../troubleshoot/postgres-autovacuum.html", "desc": "膨胀与 autovacuum" }
+        ]
+      },
+      {
+        "title": "复制、备份与恢复",
+        "items": [
+          { "label": "postgres-replication-lag", "href": "../troubleshoot/postgres-replication-lag.html", "desc": "复制延迟" },
+          { "label": "postgres-replication-broken", "href": "../troubleshoot/postgres-replication-broken.html", "desc": "复制中断" },
+          { "label": "postgres-wal-full", "href": "../troubleshoot/postgres-wal-full.html", "desc": "WAL 满与复制槽" },
+          { "label": "build-postgresql-ha", "href": "../tutorial/build-postgresql-ha.html", "desc": "搭建 PostgreSQL 高可用" },
+          { "label": "build-postgresql-pitr", "href": "../tutorial/build-postgresql-pitr.html", "desc": "搭建 PITR 备份恢复" },
+          { "label": "runbook-postgres-pitr", "href": "runbook-postgres-pitr.html", "desc": "PostgreSQL PITR Runbook" }
+        ]
+      },
+      {
+        "title": "迁移与选型",
+        "items": [
+          { "label": "migrate-mysql-to-postgresql", "href": "../tutorial/migrate-mysql-to-postgresql.html", "desc": "从 MySQL 迁移" },
+          { "label": "migrate-postgresql-major-version", "href": "../tutorial/migrate-postgresql-major-version.html", "desc": "大版本升级" },
+          { "label": "postgres-vs-mongodb", "href": "postgres-vs-mongodb.html", "desc": "关系型与文档型" },
+          { "label": "psql-vs-mysql", "href": "psql-vs-mysql.html", "desc": "两种数据库的用法差异" }
+        ]
+      }
+    ],
+    "related": [
+      { "label": "database-learning-path", "href": "database-learning-path.html", "desc": "数据库学习路径" },
+      { "label": "sql-learning-path", "href": "sql-learning-path.html", "desc": "SQL 零基础学习路径" },
+      { "label": "incident-response-playbook", "href": "incident-response-playbook.html", "desc": "事故响应手册" }
+    ],
+    "links": [
+      { "label": "PostgreSQL 官方文档", "url": "https://www.postgresql.org/docs/current/" },
+      { "label": "PostgreSQL 运行时配置", "url": "https://www.postgresql.org/docs/current/runtime-config.html" },
+      { "label": "PostgreSQL 备份与恢复", "url": "https://www.postgresql.org/docs/current/backup.html" }
+    ],
+    "quiz": [
+      { "q": "连接数耗尽时，先扩 `max_connections` 为什么可能更糟？", "a": "每个连接都占内存和进程资源；应先查连接池、泄漏和慢查询，必要时再配合连接池扩容。" },
+      { "q": "复制槽（replication slot）为什么会把 WAL 撑满？", "a": "槽会保留尚未被消费者确认的 WAL，消费端长期离线时 WAL 无法回收。" },
+      { "q": "PITR 恢复的关键前提是什么？", "a": "有基础备份和连续的 WAL 归档，并知道要恢复到的目标时间点。" }
+    ]
+  },
+  {
+    "slug": "mysql-hub",
+    "title": "MySQL 主题入口：客户端、复制、锁与高可用",
+    "desc": "把 MySQL 客户端、备份、复制排障、高可用搭建、版本迁移和选型对比集中到一个入口。",
+    "intro": "MySQL 问题常集中在连接、锁、复制和磁盘四类。先用 `SHOW PROCESSLIST`、`performance_schema` 和错误日志定位，再决定是改 SQL、加索引、调参数还是切换。",
+    "groups": [
+      {
+        "title": "客户端与备份",
+        "items": [
+          { "label": "mysql", "href": "../linux/mysql.html", "desc": "MySQL 命令行客户端" },
+          { "label": "mysqladmin", "href": "../linux/mysqladmin.html", "desc": "管理命令与状态查看" },
+          { "label": "mysqldump", "href": "../linux/mysqldump.html", "desc": "逻辑备份与恢复" },
+          { "label": "mysqlbinlog", "href": "../linux/mysqlbinlog.html", "desc": "Binlog 解析与恢复" },
+          { "label": "mysql_secure_installation", "href": "../linux/mysql_secure_installation.html", "desc": "初始化安全配置" },
+          { "label": "mysql-cheatsheet", "href": "mysql-cheatsheet.html", "desc": "MySQL 常用命令速查" }
+        ]
+      },
+      {
+        "title": "连接、锁与慢查询",
+        "items": [
+          { "label": "mysql-connection-failed", "href": "../troubleshoot/mysql-connection-failed.html", "desc": "连接失败与认证" },
+          { "label": "mysql-too-many-connections", "href": "../troubleshoot/mysql-too-many-connections.html", "desc": "连接数耗尽" },
+          { "label": "mysql-deadlock", "href": "../troubleshoot/mysql-deadlock.html", "desc": "死锁与锁等待" },
+          { "label": "mysql-slow-query", "href": "../troubleshoot/mysql-slow-query.html", "desc": "慢查询与执行计划" },
+          { "label": "lab-mysql-deadlock", "href": "../tutorial/lab-mysql-deadlock.html", "desc": "本地复现死锁" }
+        ]
+      },
+      {
+        "title": "复制与高可用",
+        "items": [
+          { "label": "mysql-replication-lag", "href": "../troubleshoot/mysql-replication-lag.html", "desc": "主从延迟" },
+          { "label": "mysql-replication-broken", "href": "../troubleshoot/mysql-replication-broken.html", "desc": "复制中断" },
+          { "label": "build-mysql-ha", "href": "../tutorial/build-mysql-ha.html", "desc": "搭建 MySQL 高可用" },
+          { "label": "mysql-operator", "href": "../k8s/mysql-operator.html", "desc": "K8s MySQL Operator" },
+          { "label": "mysql-router", "href": "../middleware/mysql-router.html", "desc": "MySQL Router 路由与故障转移" }
+        ]
+      },
+      {
+        "title": "版本、迁移与选型",
+        "items": [
+          { "label": "migrate-mysql57-to-mysql8", "href": "../tutorial/migrate-mysql57-to-mysql8.html", "desc": "5.7 升级到 8" },
+          { "label": "migrate-mysql-to-postgresql", "href": "../tutorial/migrate-mysql-to-postgresql.html", "desc": "迁移到 PostgreSQL" },
+          { "label": "mysql-vs-mariadb", "href": "mysql-vs-mariadb.html", "desc": "分支差异与选型" },
+          { "label": "psql-vs-mysql", "href": "psql-vs-mysql.html", "desc": "PostgreSQL 与 MySQL 用法差异" }
+        ]
+      }
+    ],
+    "related": [
+      { "label": "database-learning-path", "href": "database-learning-path.html", "desc": "数据库学习路径" },
+      { "label": "sql-learning-path", "href": "sql-learning-path.html", "desc": "SQL 零基础学习路径" },
+      { "label": "cheatsheet-index", "href": "cheatsheet-index.html", "desc": "全部速查表" }
+    ],
+    "links": [
+      { "label": "MySQL 8.4 参考手册", "url": "https://dev.mysql.com/doc/refman/8.4/en/" },
+      { "label": "InnoDB 存储引擎", "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-storage-engine.html" },
+      { "label": "MySQL 复制", "url": "https://dev.mysql.com/doc/refman/8.4/en/replication.html" }
+    ],
+    "quiz": [
+      { "q": "MySQL 主从延迟突然升高，先看哪几类原因？", "a": "大事务、从库单线程回放/并行复制配置、锁等待、磁盘 IO 和网络。" },
+      { "q": "死锁日志里最该关注什么？", "a": "两个事务各自持有的锁、等待的锁和加锁顺序；修复通常从统一加锁顺序或缩小事务开始。" },
+      { "q": "连接数打满时，为什么先查连接池而不是直接调大 `max_connections`？", "a": "连接泄漏、慢查询和连接池配置错误才是常见根因；盲目扩容会放大内存和线程开销。" }
+    ]
+  },
+  {
+    "slug": "redis-hub",
+    "title": "Redis 主题入口：集群、热 Key、持久化与切换",
+    "desc": "把 Redis 客户端、Sentinel/Cluster、热 Key 与内存排障、故障切换、Valkey 迁移和选型对比集中到一个入口。",
+    "intro": "Redis 排障先分清单机、Sentinel 和 Cluster 三种拓扑：连接失败看监听与认证，延迟看慢日志与热 Key，内存问题看淘汰策略与大 Key，切换问题看 Sentinel/Cluster 的 quorum 与槽位。",
+    "groups": [
+      {
+        "title": "命令与集群",
+        "items": [
+          { "label": "redis-cli", "href": "../linux/redis-cli.html", "desc": "Redis 命令行客户端" },
+          { "label": "redis-server", "href": "../linux/redis-server.html", "desc": "服务端启动与配置" },
+          { "label": "redis-sentinel", "href": "../linux/redis-sentinel.html", "desc": "Sentinel 高可用" },
+          { "label": "redis-cluster", "href": "../middleware/redis-cluster.html", "desc": "Cluster 槽位、扩容与故障转移" },
+          { "label": "redis-cheatsheet", "href": "redis-cheatsheet.html", "desc": "Redis 常用命令速查" }
+        ]
+      },
+      {
+        "title": "排障",
+        "items": [
+          { "label": "redis-connection-failed", "href": "../troubleshoot/redis-connection-failed.html", "desc": "连接失败与认证" },
+          { "label": "redis-hotkey", "href": "../troubleshoot/redis-hotkey.html", "desc": "热 Key 与单分片打满" },
+          { "label": "redis-memory-full", "href": "../troubleshoot/redis-memory-full.html", "desc": "内存满与淘汰策略" },
+          { "label": "redis-slowlog", "href": "../troubleshoot/redis-slowlog.html", "desc": "慢日志与延迟" },
+          { "label": "redis-cluster-failover", "href": "../troubleshoot/redis-cluster-failover.html", "desc": "Cluster 故障转移" },
+          { "label": "incident-redis-hotkey", "href": "../troubleshoot/incident-redis-hotkey.html", "desc": "热 Key 事故复盘" }
+        ]
+      },
+      {
+        "title": "搭建、演练与恢复",
+        "items": [
+          { "label": "build-redis-cluster", "href": "../tutorial/build-redis-cluster.html", "desc": "搭建 Redis Cluster" },
+          { "label": "lab-redis-hotkey", "href": "../tutorial/lab-redis-hotkey.html", "desc": "复现热 Key" },
+          { "label": "lab-redis-failover", "href": "../tutorial/lab-redis-failover.html", "desc": "演练故障切换" },
+          { "label": "runbook-redis-failover", "href": "runbook-redis-failover.html", "desc": "Redis 主从切换 Runbook" }
+        ]
+      },
+      {
+        "title": "迁移与选型",
+        "items": [
+          { "label": "migrate-redis-to-valkey", "href": "../tutorial/migrate-redis-to-valkey.html", "desc": "迁移到 Valkey" },
+          { "label": "redis-vs-memcached", "href": "redis-vs-memcached.html", "desc": "数据结构与持久化取舍" },
+          { "label": "valkey-vs-redis", "href": "valkey-vs-redis.html", "desc": "分支、许可与兼容性" }
+        ]
+      }
+    ],
+    "related": [
+      { "label": "middleware-learning-path", "href": "middleware-learning-path.html", "desc": "中间件学习路径" },
+      { "label": "database-learning-path", "href": "database-learning-path.html", "desc": "数据库学习路径" },
+      { "label": "incident-response-playbook", "href": "incident-response-playbook.html", "desc": "事故响应手册" }
+    ],
+    "links": [
+      { "label": "Redis 官方文档", "url": "https://redis.io/docs/latest/" },
+      { "label": "Redis 复制", "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/replication/" },
+      { "label": "Redis Cluster 规范", "url": "https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/" }
+    ],
+    "quiz": [
+      { "q": "Redis Cluster 的 16384 个槽位与节点数是什么关系？", "a": "槽位分配到主节点，客户端按 key 的 CRC16 取模定位；扩容/缩容需要迁移槽位。" },
+      { "q": "热 Key 为什么会导致单分片打满？", "a": "同一个 key 只落在某一个槽位/分片上，所有请求集中到该节点，无法靠加节点线性分摊。" },
+      { "q": "RDB 与 AOF 各自适合什么场景？", "a": "RDB 适合快照备份和快速恢复；AOF 更接近实时持久化，但文件更大、恢复更慢，常组合使用。" }
+    ]
+  }
+]

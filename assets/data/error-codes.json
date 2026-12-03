@@ -1,0 +1,88 @@
+{
+  "checked": "2026-12-03",
+  "sections": [
+    {
+      "id": "http",
+      "title": "HTTP 状态码",
+      "columns": ["状态码", "含义", "先查什么"],
+      "rows": [
+        ["400", "Bad Request", "请求头、JSON/表单格式、必填参数和网关改写"],
+        ["401", "Unauthorized", "凭据是否缺失/过期、认证头是否透传、Token 时钟"],
+        ["403", "Forbidden", "权限、ACL、SELinux、来源 IP 与 WAF 规则"],
+        ["404", "Not Found", "路由、root/alias、重写规则、静态文件和大小写"],
+        ["405", "Method Not Allowed", "方法是否匹配、CORS 预检和网关允许的方法"],
+        ["408", "Request Timeout", "客户端上传慢、网关超时和连接保持"],
+        ["409", "Conflict", "并发写、唯一约束、资源版本和幂等键"],
+        ["413", "Payload Too Large", "client_max_body_size、网关和上游请求体限制"],
+        ["415", "Unsupported Media Type", "Content-Type、字符集和上游解析器"],
+        ["429", "Too Many Requests", "网关/应用/依赖限流、配额和重试风暴"],
+        ["499", "Client Closed Request（Nginx）", "客户端提前断开、上游慢和客户端超时"],
+        ["500", "Internal Server Error", "应用异常栈、依赖调用和错误日志"],
+        ["501", "Not Implemented", "方法/功能未实现、代理不支持"],
+        ["502", "Bad Gateway", "上游端口、进程、DNS、协议和健康检查"],
+        ["503", "Service Unavailable", "无健康后端、过载、维护模式和限流"],
+        ["504", "Gateway Timeout", "上游处理耗时、连接池、锁等待和网络延迟"]
+      ]
+    },
+    {
+      "id": "errno",
+      "title": "Linux errno",
+      "columns": ["errno", "名称", "常见原因"],
+      "rows": [
+        ["2", "ENOENT", "路径/文件不存在、工作目录错误、容器内缺少文件"],
+        ["4", "EINTR", "系统调用被信号中断，通常重试即可"],
+        ["5", "EIO", "磁盘/网络存储 I/O 错误，先看 dmesg 和设备状态"],
+        ["11", "EAGAIN / EWOULDBLOCK", "非阻塞操作暂时不可用、连接队列满或资源限额"],
+        ["12", "ENOMEM", "内存不足、cgroup 限额或内核参数限制"],
+        ["13", "EACCES", "权限位、ACL、SELinux、挂载选项或父目录不可进入"],
+        ["17", "EEXIST", "目标已存在，创建前先判断或使用幂等写法"],
+        ["19", "ENODEV", "设备不存在或驱动未加载"],
+        ["20/21", "ENOTDIR / EISDIR", "路径中间不是目录，或把目录当文件操作"],
+        ["23/24", "ENFILE / EMFILE", "系统级/进程级文件描述符耗尽，查 ulimit 与泄漏"],
+        ["28", "ENOSPC", "磁盘或 inode 耗尽，注意已删除但仍被占用的文件"],
+        ["30", "EROFS", "文件系统只读，常见于磁盘错误、云盘掉线或挂载选项"],
+        ["32", "EPIPE", "管道/套接字对端已关闭，检查上游进程和超时"],
+        ["98", "EADDRINUSE", "端口已被占用，查监听地址、SO_REUSEPORT 和残留进程"],
+        ["99", "EADDRNOTAVAIL", "地址不属于本机或尚未配置"],
+        ["104", "ECONNRESET", "对端重置，常见于进程崩溃、协议不匹配和中间设备"],
+        ["110", "ETIMEDOUT", "连接超时，查路由、ACL、丢包和后端过载"],
+        ["111", "ECONNREFUSED", "端口未监听、地址错误或防火墙拒绝"]
+      ]
+    },
+    {
+      "id": "mysql",
+      "title": "MySQL 错误码",
+      "columns": ["错误码", "含义", "先查什么"],
+      "rows": [
+        ["1040", "Too many connections", "连接泄漏、连接池上限、max_connections 与内存"],
+        ["1045", "Access denied", "用户/主机匹配、密码、认证插件和 SSL 要求"],
+        ["1062", "Duplicate entry", "唯一索引、幂等写入和并发插入"],
+        ["1114", "Table is full", "磁盘、临时表空间和内存表上限"],
+        ["1205", "Lock wait timeout", "长事务、锁顺序、索引缺失和隔离级别"],
+        ["1213", "Deadlock found", "死锁图、加锁顺序和事务范围"],
+        ["2002", "Can't connect via socket", "socket 路径、权限、实例是否启动"],
+        ["2003", "Can't connect to MySQL server", "监听地址、端口、防火墙、bind-address"],
+        ["2013", "Lost connection during query", "查询过久、网络中断、服务端被杀或超时"]
+      ]
+    },
+    {
+      "id": "postgres",
+      "title": "PostgreSQL 错误码",
+      "columns": ["SQLSTATE", "含义", "先查什么"],
+      "rows": [
+        ["28P01", "invalid_password", "密码、pg_hba.conf、认证方法和用户映射"],
+        ["3D000", "invalid_catalog_name", "数据库名、连接串和目标实例"],
+        ["42P01", "undefined_table", "search_path、schema 限定和迁移是否执行"],
+        ["23505", "unique_violation", "唯一约束、幂等写入和并发事务"],
+        ["40P01", "deadlock_detected", "锁顺序、事务范围和等待图"],
+        ["55P03", "lock_not_available", "NOWAIT/锁超时、长事务和 DDL 阻塞"],
+        ["57014", "query_canceled", "statement_timeout、客户端取消和运维终止"],
+        ["25006", "read_only_sql_transaction", "是否连到副本、事务是否只读"],
+        ["53100", "disk_full", "磁盘、WAL、临时文件和归档"],
+        ["53200", "out_of_memory", "work_mem、并发和排序/哈希落盘"],
+        ["53300", "too_many_connections", "连接池、泄漏、max_connections 和保留槽位"],
+        ["57P01", "admin_shutdown", "数据库被管理员关闭、重启或故障转移"]
+      ]
+    }
+  ]
+}

@@ -363,5 +363,265 @@
     "macos-slow-boot",
     "macos-app-crash",
     "macos-dns-failed"
+  ],
+  "ai/experiment": [
+    "mlflow",
+    "wandb",
+    "langfuse"
+  ],
+  "devops/cicd": [
+    "github-actions",
+    "gitlab-ci",
+    "jenkins"
+  ],
+  "devops/iac": [
+    "terraform",
+    "ansible-playbook",
+    "opentofu"
+  ],
+  "devops/container": [
+    "docker-compose",
+    "docker-buildx",
+    "crane"
+  ],
+  "devops/security": [
+    "semgrep",
+    "grype",
+    "syft"
+  ],
+  "devops/sre": [
+    "slo",
+    "incident-command",
+    "on-call"
+  ],
+  "guide/compare": [
+    "docker-vs-podman",
+    "psql-vs-mysql",
+    "kafka-vs-pulsar"
+  ],
+  "guide/roadmap": [
+    "k8s-production-checklist",
+    "incident-response-playbook",
+    "observability-roadmap"
+  ],
+  "guide/windows": [
+    "powershell-remoting",
+    "powershell-errors",
+    "windows-firewall"
+  ],
+  "guide/cross-platform": [
+    "linux-vs-windows",
+    "linux-vs-macos",
+    "gnu-vs-bsd-cli"
+  ],
+  "guide/editor": [
+    "vim-basics",
+    "vim-vs-neovim",
+    "vim-advanced"
+  ],
+  "guide/shortcuts": [
+    "office-shortcuts",
+    "terminal-shortcuts",
+    "vscode-shortcuts"
+  ],
+  "k8s/cluster": [
+    "kubeadm",
+    "kubelet",
+    "etcd"
+  ],
+  "k8s/multicluster": [
+    "karmada",
+    "vcluster",
+    "kubeedge"
+  ],
+  "k8s/config": [
+    "configmap",
+    "secret",
+    "vault"
+  ],
+  "k8s/delivery": [
+    "helm",
+    "kustomize",
+    "argocd"
+  ],
+  "k8s/runtime": [
+    "crictl",
+    "containerd",
+    "harbor"
+  ],
+  "k8s/tooling": [
+    "kubectl",
+    "k9s",
+    "kubectl-debug"
+  ],
+  "linux/archive": [
+    "tar",
+    "gzip",
+    "zip"
+  ],
+  "linux/perm": [
+    "chmod",
+    "chown",
+    "useradd"
+  ],
+  "linux/system": [
+    "systemctl",
+    "journalctl",
+    "dmesg"
+  ],
+  "linux/dev": [
+    "git",
+    "gcc",
+    "gdb"
+  ],
+  "linux/runtime": [
+    "python",
+    "node",
+    "java"
+  ],
+  "linux/shell": [
+    "zsh",
+    "fish",
+    "xargs"
+  ],
+  "linux/security": [
+    "openssl",
+    "ssh-keygen",
+    "gpg"
+  ],
+  "linux/database": [
+    "psql",
+    "mysql",
+    "redis-cli"
+  ],
+  "linux/package": [
+    "apt-get",
+    "dnf",
+    "rpm"
+  ],
+  "linux/misc": [
+    "podman",
+    "systemd-nspawn",
+    "runc"
+  ],
+  "linux/performance": [
+    "bcc-tools",
+    "sysdig",
+    "flamegraph"
+  ],
+  "macos/file": [
+    "ls",
+    "find",
+    "xattr"
+  ],
+  "macos/dev": [
+    "brew",
+    "xcode-select",
+    "xcodebuild"
+  ],
+  "middleware/logging": [
+    "elasticsearch",
+    "kibana",
+    "filebeat"
+  ],
+  "middleware/gateway": [
+    "nginx",
+    "haproxy",
+    "keepalived"
+  ],
+  "middleware/java": [
+    "rocketmq",
+    "dubbo",
+    "arthas"
+  ],
+  "middleware/iot": [
+    "emqx",
+    "mosquitto",
+    "nanomq"
+  ],
+  "middleware/search": [
+    "typesense",
+    "meilisearch",
+    "solr"
+  ],
+  "troubleshoot/system": [
+    "oom-killed",
+    "cpu-100",
+    "memory-leak"
+  ],
+  "troubleshoot/storage": [
+    "no-space-left",
+    "inode-exhausted",
+    "disk-io-high"
+  ],
+  "troubleshoot/security": [
+    "certificate-expired",
+    "permission-denied",
+    "x509-unknown-authority"
+  ],
+  "troubleshoot/service": [
+    "kafka-consumer-lag",
+    "mysql-deadlock",
+    "postgres-connection-exhausted"
+  ],
+  "tutorial/migration": [
+    "migrate-docker-to-containerd",
+    "migrate-mysql-to-postgresql",
+    "migrate-iptables-to-nftables"
+  ],
+  "tutorial/build": [
+    "build-k8s-cluster",
+    "build-postgresql-ha",
+    "build-observability-stack"
+  ],
+  "windows/file": [
+    "icacls",
+    "robocopy",
+    "dir"
+  ],
+  "windows/system": [
+    "sc",
+    "tasklist",
+    "dism"
+  ],
+  "windows/network": [
+    "netstat",
+    "netsh",
+    "nslookup"
+  ],
+  "guide/hub": [
+    "nginx-hub",
+    "kafka-hub",
+    "postgres-hub"
+  ],
+  "testing/unit": [
+    "pytest",
+    "pytest-fixtures",
+    "junit5"
+  ],
+  "testing/api": [
+    "postman-newman",
+    "rest-assured",
+    "supertest"
+  ],
+  "testing/e2e": [
+    "playwright",
+    "cypress",
+    "selenium"
+  ],
+  "testing/performance": [
+    "k6",
+    "jmeter",
+    "locust"
+  ],
+  "testing/contract": [
+    "testcontainers",
+    "pact",
+    "wiremock"
+  ],
+  "testing/quality": [
+    "ci-quality-gates",
+    "flaky-tests",
+    "jacoco"
   ]
 }

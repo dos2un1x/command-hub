@@ -18,6 +18,26 @@ function indexOfCatch(i) {
   return i > -1;
 }
 
+// 搜索词上报：只在用户提交搜索时发送，不记录 IP/UA，失败静默。
+var SEARCH_LOG_API = 'https://www.dos2unix.cn/api/search.php';
+
+function normalizeSearchQuery(value) {
+  return String(value || '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 100);
+}
+
+function dntEnabled() {
+  return (
+    navigator.doNotTrack === '1' ||
+    navigator.doNotTrack === 'yes' ||
+    window.doNotTrack === '1' ||
+    navigator.msDoNotTrack === '1'
+  );
+}
+
 // 转义正则元字符。用户输入会拼进 RegExp,输入 "(" 或 "[" 会抛
 // SyntaxError 并让整个搜索失效。
 function escapeRegExp(s) {
@@ -44,6 +64,9 @@ new (class {
   branchNames = {};
   indexReady = false;
   indexPromise = null;
+  lastReportedQuery = '';
+  lastReportedAt = 0;
+  lastResultCount = 0;
 
   constructor() {
     const $ = (id) => document.getElementById(id);
@@ -237,6 +260,30 @@ new (class {
       li.appendChild(span);
       target.appendChild(li);
     }
+    this.lastResultCount = out.length;
+  }
+
+  /** 只在提交搜索时上报；同一查询 1 秒内去重，DNT 不上报。 */
+  reportSearch() {
+    const query = normalizeSearchQuery(this.query);
+    if (!query || dntEnabled()) return;
+    const now = Date.now();
+    if (query === this.lastReportedQuery && now - this.lastReportedAt < 1000) return;
+    this.lastReportedQuery = query;
+    this.lastReportedAt = now;
+    try {
+      fetch(SEARCH_LOG_API, {
+        method: 'POST',
+        mode: 'cors',
+        keepalive: true,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ q: query, n: this.lastResultCount }),
+      }).catch(function () {
+        /* 统计失败不影响搜索 */
+      });
+    } catch (e) {
+      /* 老浏览器或隐私模式直接跳过 */
+    }
   }
 
   selectedResult(dir) {
@@ -298,6 +345,7 @@ new (class {
     });
 
     this.bindEvent(this.elm_btn, 'click', function () {
+      self.reportSearch();
       if (self.elm_search_result) {
         toggle();
         self.loadIndexThen(() => self.searchResult(true));
@@ -333,7 +381,11 @@ new (class {
       if (e.keyCode === 38) self.selectedResult('up');
       if (e.key === 'Enter') {
         const sel = self.isSelectedResult();
-        if (!sel) return self.elm_btn.click();
+        if (!sel) {
+          self.reportSearch();
+          self.elm_btn.click();
+          return;
+        }
         if (sel.children[0]) sel.children[0].click();
       }
     });

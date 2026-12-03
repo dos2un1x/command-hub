@@ -1,0 +1,78 @@
+{
+  "slug": "cloud-equivalence",
+  "title": "云服务对照表：AWS、Azure、GCP、阿里云、腾讯云与华为云",
+  "desc": "把计算、存储、网络、数据库、消息、身份与运维服务映射到六家云厂商的对应产品，便于跨云迁移和选型。",
+  "checked": "2026-12-03",
+  "intro": "跨云迁移最容易卡在“这个服务在另一家叫什么”。本表按能力而不是产品名组织，覆盖六家主流云厂商的常用服务；同名服务在配额、计费、网络模型和托管程度上仍有差异，迁移前要逐项核对官方文档与当前地域可用性。",
+  "sections": [
+    {
+      "title": "计算与容器",
+      "rows": [
+        { "capability": "虚拟机", "aws": "EC2", "azure": "Virtual Machines", "gcp": "Compute Engine", "aliyun": "ECS", "tencent": "CVM", "huawei": "ECS" },
+        { "capability": "托管 Kubernetes", "aws": "EKS", "azure": "AKS", "gcp": "GKE", "aliyun": "ACK", "tencent": "TKE", "huawei": "CCE" },
+        { "capability": "容器镜像仓库", "aws": "ECR", "azure": "ACR", "gcp": "Artifact Registry", "aliyun": "ACR", "tencent": "TCR", "huawei": "SWR" },
+        { "capability": "Serverless 函数", "aws": "Lambda", "azure": "Azure Functions", "gcp": "Cloud Functions", "aliyun": "Function Compute", "tencent": "SCF", "huawei": "FunctionGraph" },
+        { "capability": "批处理/队列计算", "aws": "Batch", "azure": "Batch", "gcp": "Batch", "aliyun": "E-HPC / BatchCompute", "tencent": "Batch", "huawei": "Batch" }
+      ]
+    },
+    {
+      "title": "存储与数据",
+      "rows": [
+        { "capability": "对象存储", "aws": "S3", "azure": "Blob Storage", "gcp": "Cloud Storage", "aliyun": "OSS", "tencent": "COS", "huawei": "OBS" },
+        { "capability": "块存储", "aws": "EBS", "azure": "Managed Disks", "gcp": "Persistent Disk", "aliyun": "ESSD / 云盘", "tencent": "CBS", "huawei": "EVS" },
+        { "capability": "文件存储", "aws": "EFS / FSx", "azure": "Azure Files / NetApp Files", "gcp": "Filestore", "aliyun": "NAS", "tencent": "CFS", "huawei": "SFS" },
+        { "capability": "关系型数据库", "aws": "RDS / Aurora", "azure": "Azure SQL / Database for MySQL/PostgreSQL", "gcp": "Cloud SQL / AlloyDB", "aliyun": "RDS / PolarDB", "tencent": "TencentDB", "huawei": "RDS / GaussDB" },
+        { "capability": "NoSQL 键值/文档", "aws": "DynamoDB", "azure": "Cosmos DB", "gcp": "Firestore / Bigtable", "aliyun": "Tablestore / MongoDB", "tencent": "MongoDB / CTSDB", "huawei": "GeminiDB" },
+        { "capability": "数据仓库", "aws": "Redshift", "azure": "Synapse Analytics", "gcp": "BigQuery", "aliyun": "MaxCompute", "tencent": "DLC / CDW", "huawei": "DWS" },
+        { "capability": "流式数据", "aws": "Kinesis / MSK", "azure": "Event Hubs", "gcp": "Pub/Sub / Dataflow", "aliyun": "Kafka / Blink", "tencent": "CKafka", "huawei": "DMS Kafka" }
+      ]
+    },
+    {
+      "title": "网络与分发",
+      "rows": [
+        { "capability": "虚拟私有网络", "aws": "VPC", "azure": "Virtual Network", "gcp": "VPC", "aliyun": "VPC", "tencent": "VPC", "huawei": "VPC" },
+        { "capability": "负载均衡", "aws": "ALB / NLB", "azure": "Load Balancer / Application Gateway", "gcp": "Cloud Load Balancing", "aliyun": "ALB / NLB / CLB", "tencent": "CLB", "huawei": "ELB" },
+        { "capability": "CDN", "aws": "CloudFront", "azure": "Front Door / CDN", "gcp": "Cloud CDN", "aliyun": "阿里云 CDN", "tencent": "腾讯云 CDN", "huawei": "华为云 CDN" },
+        { "capability": "DNS", "aws": "Route 53", "azure": "Azure DNS", "gcp": "Cloud DNS", "aliyun": "云解析 DNS", "tencent": "DNSPod", "huawei": "云解析 DNS" },
+        { "capability": "VPN / 专线", "aws": "Site-to-Site VPN / Direct Connect", "azure": "VPN Gateway / ExpressRoute", "gcp": "Cloud VPN / Interconnect", "aliyun": "VPN Gateway / 高速通道", "tencent": "VPN / 专线接入", "huawei": "VPN / 云专线" }
+      ]
+    },
+    {
+      "title": "消息、身份与运维",
+      "rows": [
+        { "capability": "消息队列", "aws": "SQS / SNS", "azure": "Service Bus / Event Grid", "gcp": "Pub/Sub", "aliyun": "MNS / RocketMQ", "tencent": "CMQ / TDMQ", "huawei": "SMN / DMS" },
+        { "capability": "身份与访问", "aws": "IAM", "azure": "Entra ID + RBAC", "gcp": "Cloud IAM", "aliyun": "RAM", "tencent": "CAM", "huawei": "IAM" },
+        { "capability": "密钥管理", "aws": "KMS / Secrets Manager", "azure": "Key Vault", "gcp": "Cloud KMS / Secret Manager", "aliyun": "KMS / 凭据管家", "tencent": "KMS / SSM", "huawei": "DEW / KMS" },
+        { "capability": "监控与日志", "aws": "CloudWatch", "azure": "Azure Monitor", "gcp": "Cloud Monitoring / Logging", "aliyun": "云监控 / SLS", "tencent": "云监控 / CLS", "huawei": "CES / LTS" },
+        { "capability": "基础设施即代码", "aws": "CloudFormation / CDK", "azure": "Bicep / ARM", "gcp": "Deployment Manager / Config Connector", "aliyun": "ROS", "tencent": "TIC", "huawei": "RFS" }
+      ]
+    }
+  ],
+  "notes": [
+    "服务名称和可用地域会变化，表中是常用对应关系，不是完整产品目录。",
+    "同名能力在配额、SLA、计费单位、网络模型和托管程度上不同，迁移前要用官方计算器与兼容性文档核对。",
+    "跨云迁移优先抽象到 Kubernetes、Terraform、S3 兼容接口和标准协议，减少厂商专有 API 的绑定。",
+    "中国区与海外区的产品名、可用区和合规要求可能不同，以目标地域的控制台为准。"
+  ],
+  "links": [
+    { "label": "AWS 产品目录", "url": "https://aws.amazon.com/products/" },
+    { "label": "Azure 产品目录", "url": "https://azure.microsoft.com/en-us/products/" },
+    { "label": "Google Cloud 产品目录", "url": "https://cloud.google.com/products" },
+    { "label": "阿里云产品目录", "url": "https://www.aliyun.com/product/list" },
+    { "label": "腾讯云产品目录", "url": "https://cloud.tencent.com/product" },
+    { "label": "华为云产品目录", "url": "https://www.huaweicloud.com/product/" }
+  ],
+  "related": [
+    { "label": "aws", "href": "../devops/aws.html", "desc": "AWS CLI 常用资源操作" },
+    { "label": "azure-vm", "href": "../devops/azure-vm.html", "desc": "Azure 虚拟机与资源管理" },
+    { "label": "aliyun", "href": "../devops/aliyun.html", "desc": "阿里云 CLI 常用操作" },
+    { "label": "technology-selection-map", "href": "technology-selection-map.html", "desc": "按决策树做技术选型" },
+    { "label": "migration-readiness-checklist", "href": "migration-readiness-checklist.html", "desc": "迁移前的兼容性与回滚检查" },
+    { "label": "platform-lifecycle-matrix", "href": "platform-lifecycle-matrix.html", "desc": "平台与工具的支持窗口" }
+  ],
+  "quiz": [
+    { "q": "对象存储在六家云上分别叫什么？", "a": "S3、Blob Storage、Cloud Storage、OSS、COS、OBS。" },
+    { "q": "为什么不能只按产品名做跨云迁移？", "a": "同名能力在配额、SLA、计费、网络模型和托管程度上不同，必须核对官方文档和目标地域可用性。" },
+    { "q": "跨云抽象通常优先选择哪些接口？", "a": "Kubernetes、Terraform、S3 兼容接口和标准协议，减少厂商专有 API 绑定。" }
+  ]
+}

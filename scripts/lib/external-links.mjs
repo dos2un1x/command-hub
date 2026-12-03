@@ -1,3 +1,10 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
+const BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
 const URL_RE = /https?:\/\/[^\s<>"'）】，。；：！？、]+/g;
 const MD_URL_RE = /\]\((https?:\/\/[^)\s]+)\)/g;
 const TRAILING = /[.,;:!?，。；：！？、）】》]+$/;
@@ -39,7 +46,11 @@ export function mergeReferenceLinks(pageMarkdowns) {
 }
 
 async function probe(url, { fetchImpl = fetch, timeoutMs = 8000 } = {}) {
-  const headers = { 'user-agent': 'command-hub-link-check/1.0 (+https://www.dos2unix.cn)' };
+  // 部分站点会按 UA 区分爬虫：默认 UA 会被返回 404/400，浏览器 UA 才能拿到真实页面或 403。
+  const headers = {
+    'user-agent': BROWSER_UA,
+    'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8',
+  };
   let response;
   try {
     response = await fetchImpl(url, {
@@ -67,6 +78,39 @@ async function probe(url, { fetchImpl = fetch, timeoutMs = 8000 } = {}) {
   return { ok: status >= 200 && status < 400, status, error: null };
 }
 
+/**
+ * 用 curl 复检 404。部分站点会按 TLS 指纹/UA 对 Node fetch 返回 404，
+ * 但浏览器 UA 的 curl 能拿到真实状态（常见 200 或 403 反爬）。
+ */
+async function probeWithCurl(url, { timeoutMs = 8000 } = {}) {
+  try {
+    const { stdout } = await execFileAsync(
+      'curl',
+      [
+        '-sS',
+        '-L',
+        '--max-time',
+        String(Math.max(1, Math.ceil(timeoutMs / 1000))),
+        '-A',
+        BROWSER_UA,
+        '-o',
+        '/dev/null',
+        '-w',
+        '%{http_code}',
+        url,
+      ],
+      { timeout: timeoutMs + 2000 }
+    );
+    const status = Number(String(stdout).trim());
+    if (!Number.isFinite(status) || status === 0) {
+      return { ok: false, status: null, error: 'curl failed' };
+    }
+    return { ok: status >= 200 && status < 400, status, error: null };
+  } catch (error) {
+    return { ok: false, status: null, error: error?.name || 'curl failed' };
+  }
+}
+
 /** host 是否在 allowlist 中；支持精确 host 和 *.example.com 通配。 */
 export function isAllowlisted(url, status, hosts = [], statuses = [403, 429]) {
   if (!hosts.length || !statuses.includes(status)) return false;
@@ -91,6 +135,7 @@ export async function checkExternalLinks(entries, options = {}) {
     retry = 0,
     allowlist = [],
     allowStatuses = [403, 429],
+    curlFallback = false,
   } = options;
   const list = entries instanceof Map ? [...entries.entries()] : entries;
   const results = new Array(list.length);
@@ -103,6 +148,10 @@ export async function checkExternalLinks(entries, options = {}) {
       let probeResult = await probe(url, { fetchImpl, timeoutMs });
       for (let attempt = 0; attempt < retry && !probeResult.ok && probeResult.error; attempt++) {
         probeResult = await probe(url, { fetchImpl, timeoutMs });
+      }
+      if (curlFallback && probeResult.status === 404) {
+        const curlResult = await probeWithCurl(url, { timeoutMs });
+        if (curlResult.status !== null) probeResult = curlResult;
       }
       const allowed = isAllowlisted(url, probeResult.status, allowlist, allowStatuses);
       results[index] = {

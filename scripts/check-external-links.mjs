@@ -27,6 +27,7 @@ const concurrency = concurrencyArg ? Number(concurrencyArg.split('=')[1]) : 12;
 const retryArg = args.find((a) => a.startsWith('--retry='));
 const retry = retryArg ? Number(retryArg.split('=')[1]) : 1;
 const noAllowlist = args.includes('--no-allowlist');
+const curlFallback = !args.includes('--no-curl');
 
 const config = JSON.parse(await FS.readFile(path.join(ROOT, 'branches.json'), 'utf8'));
 let allowlist = [];
@@ -59,9 +60,9 @@ let entries = [...mergeReferenceLinks(pageMarkdowns).entries()];
 if (Number.isFinite(limit) && limit > 0) entries = entries.slice(0, limit);
 
 console.error(
-  `检查 ${entries.length} 个唯一外链（并发 ${concurrency}，超时 ${timeoutMs}ms，重试 ${retry}，allowlist ${allowlist.length} host）…`
+  `检查 ${entries.length} 个唯一外链（并发 ${concurrency}，超时 ${timeoutMs}ms，重试 ${retry}，allowlist ${allowlist.length} host，curl 复检 ${curlFallback ? '开' : '关'}）…`
 );
-const results = await checkExternalLinks(entries, { concurrency, timeoutMs, retry, allowlist });
+const results = await checkExternalLinks(entries, { concurrency, timeoutMs, retry, allowlist, curlFallback });
 const failed = results.filter((r) => !r.ok);
 
 if (json) {

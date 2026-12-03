@@ -12,5 +12,6 @@
   "sql": "sql-learning-path",
   "office": "office-learning-path",
   "network": "network-engineering-learning-path",
-  "virtualization": "virtualization-learning-path"
+  "virtualization": "virtualization-learning-path",
+  "testing": "testing-learning-path"
 }
