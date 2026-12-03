@@ -7,7 +7,7 @@
  *
  * 独立服务器用 SQLite 时可以不需要本文件；需要改限流或路径时再复制。
  */
-if (!defined('VISITS_APP')) {
+if (!defined('VISITS_APP') && !defined('SEARCH_APP')) {
     http_response_code(404);
     exit;
 }

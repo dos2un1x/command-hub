@@ -340,7 +340,7 @@ Token 读取顺序:`--token=` > `BAIDU_TOKEN` 环境变量 > `.baidu-token` 文�
 
 - 前端请求 `https://www.dos2unix.cn/api/search.php`，DNT 访客不上报，同一查询 1 秒内去重。
 - 服务端只存归一化后的查询词、结果数、分支、日期和命中次数；不存原始 IP、UA 或页面 URL。
-- 部署时把 `server/search.php` 与 `visit.php` 放在同一 `api/` 目录，复用 `config.php` 的数据库、`allowed_origins`、`rate_limit` 与 `secret`；首次请求自动建表。
+- 部署时把 `server/search.php` 与 `visit.php` 放在同一 `api/` 目录，复用 `config.php` 的数据库、`allowed_origins`、`rate_limit` 与 `secret`；`search.php` 会定义 `VISITS_APP` 以复用现有 `config.php`，不需要改已部署的配置。首次请求自动建表。
 - 没有 `CREATE` 权限时，用 `server/schema.sql` 手动导入 `search_daily` 与 `search_rate` 两张表。
 - 查询示例：
 

@@ -12,6 +12,8 @@ declare(strict_types=1);
  */
 
 define('SEARCH_APP', true);
+// 复用 visit.php 的 config.php：该文件用 VISITS_APP 作为入口守卫。
+define('VISITS_APP', true);
 
 date_default_timezone_set('Asia/Shanghai');
 ini_set('display_errors', '0');
