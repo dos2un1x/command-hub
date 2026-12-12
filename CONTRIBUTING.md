@@ -102,7 +102,7 @@
 - 必须包含清理/回滚命令;磁盘、CPU、网络实验要明确禁止影响宿主机或生产。
 - 至少指出一个“容易误判”的点,让读者先写假设再验证,而不是照着答案改。
 
-目前有 12 个基础、10 个进阶和 13 个变更/恢复演练,共 35 个。新增或修改演练后,同步更新 `command/guide/lab-learning-path.md` 的总览表、阶段顺序和 `command/tutorial/categories.json` 的 `lab` 分类;同时必须在 `assets/data/lab-status.json` 登记状态、最后核对日期和环境,否则构建会因 Lab 状态校验失败。
+目前有 12 个基础、10 个进阶、13 个变更/恢复演练和 12 个安全/云平台专项,共 47 个。新增或修改演练后,同步更新 `command/guide/lab-learning-path.md` 的总览表、阶段顺序和 `command/tutorial/categories.json` 的 `lab` 分类;同时必须在 `assets/data/lab-status.json` 登记状态、最后核对日期和环境,否则构建会因 Lab 状态校验失败。
 
 ### 读完自测的写法
 
@@ -214,7 +214,7 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 - `command/virtualization/categories.json`:6 个分类、36 条
 - `command/guide/categories.json`:13 个分类、221 条
 - `command/middleware/categories.json`:11 个分类、81 条
-- `command/tutorial/categories.json`:3 个分类、90 条
+- `command/tutorial/categories.json`:3 个分类、102 条
 - `command/ai/categories.json`:7 个分类、146 条
 - `command/office/categories.json`:6 个分类、45 条
 - `command/sql/categories.json`:7 个分类、44 条

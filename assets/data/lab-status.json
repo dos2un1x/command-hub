@@ -194,5 +194,77 @@
     "checked": "2026-10-25",
     "environment": "Docker Compose + CoreDNS",
     "note": "TTL 预降、区导入、NS 切换、回滚与探针均通过；宿主 5353 被占用时用 15353 等价验证"
+  },
+  "lab-security-detection": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "Docker Compose + Falco/Suricata/auditd（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-web-security": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "Docker Compose + DVWA/ZAP（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-k8s-security": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "kind + Kyverno/Falco（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-tls-mtls": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "OpenSSL 本地 CA（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-siem-pipeline": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "Docker Compose + Loki/Vector（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-incident-response": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "一次性 Linux VM（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-cloud-vpc": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "LocalStack + Terraform（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-cloud-object-storage": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "Docker Compose + MinIO（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-cloud-kubernetes": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "kind / k3d（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-cloud-serverless": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "LocalStack + Lambda/API Gateway（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-cloud-cost": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "Terraform + Infracost（静态审查）",
+    "note": "仅静态审查，未实跑"
+  },
+  "lab-cloud-migration": {
+    "status": "static",
+    "checked": "2026-12-12",
+    "environment": "Docker Compose + PostgreSQL（静态审查）",
+    "note": "仅静态审查，未实跑"
   }
 }

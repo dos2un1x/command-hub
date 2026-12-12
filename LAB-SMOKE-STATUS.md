@@ -1,6 +1,6 @@
-# Lab 实跑状态（2026-10-25）
+# Lab 实跑状态（2026-12-12）
 
-本页记录 35 个故障演练的实际执行程度，区分“命令跑通”“只做静态审查”和“尚未实跑”。站点上的 Lab 页会显示同样状态；本页保留完整说明和验证限制。环境为 macOS + Docker 29.9.2 + Compose 5.6.1；本机没有 kind，也没有 GNU `timeout`，部分实跑用临时包装脚本替代。
+本页记录 47 个故障演练的实际执行程度，区分“命令跑通”“只做静态审查”和“尚未实跑”。站点上的 Lab 页会显示同样状态；本页保留完整说明和验证限制。环境为 macOS + Docker 29.9.2 + Compose 5.6.1；本机没有 kind，也没有 GNU `timeout`，部分实跑用临时包装脚本替代。2026-12-12 新增的 12 个安全/云平台 Lab 仅做静态审查，未在本机执行。
 
 ## 状态定义
 
@@ -19,9 +19,9 @@
 | 实跑通过 | 19 |
 | 部分通过 | 2 |
 | 部分验证 | 0 |
-| 静态审查 | 14 |
+| 静态审查 | 26 |
 | 新增未跑 | 0 |
-| **合计** | **35** |
+| **合计** | **47** |
 
 ## 基础演练（12）
 
@@ -73,15 +73,36 @@
 | [lab-es-restore](https://www.dos2unix.cn/tutorial/lab-es-restore.html) | Docker Compose / Elasticsearch 8.15.3 | 实跑通过 | 2026-10-25 | 快照、删除、恢复、mapping/文档数与别名切换均实测通过 |
 | [lab-dns-failover](https://www.dos2unix.cn/tutorial/lab-dns-failover.html) | Docker Compose + CoreDNS | 实跑通过 | 2026-10-25 | TTL 预降、区导入、NS 切换、回滚与探针均通过；宿主 5353 被占用时用 15353 等价验证 |
 
+## 安全与云平台专项（12）
+
+本轮新增，全部仅做静态审查，未在本机执行。命令、依赖、清理顺序和回滚路径已核对；涉及 LocalStack、kind、Infracost 的结论需读者在隔离环境复跑。
+
+| 演练 | 环境 | 状态 | 最后核对 | 说明 |
+| --- | --- | --- | --- | --- |
+| [lab-security-detection](https://www.dos2unix.cn/tutorial/lab-security-detection.html) | Docker Compose + Falco/Suricata/auditd | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-web-security](https://www.dos2unix.cn/tutorial/lab-web-security.html) | Docker Compose + DVWA/ZAP | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-k8s-security](https://www.dos2unix.cn/tutorial/lab-k8s-security.html) | kind + Kyverno/Falco | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-tls-mtls](https://www.dos2unix.cn/tutorial/lab-tls-mtls.html) | OpenSSL 本地 CA | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-siem-pipeline](https://www.dos2unix.cn/tutorial/lab-siem-pipeline.html) | Docker Compose + Loki/Vector | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-incident-response](https://www.dos2unix.cn/tutorial/lab-incident-response.html) | 一次性 Linux VM | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-cloud-vpc](https://www.dos2unix.cn/tutorial/lab-cloud-vpc.html) | LocalStack + Terraform | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-cloud-object-storage](https://www.dos2unix.cn/tutorial/lab-cloud-object-storage.html) | Docker Compose + MinIO | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-cloud-kubernetes](https://www.dos2unix.cn/tutorial/lab-cloud-kubernetes.html) | kind / k3d | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-cloud-serverless](https://www.dos2unix.cn/tutorial/lab-cloud-serverless.html) | LocalStack + Lambda/API Gateway | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-cloud-cost](https://www.dos2unix.cn/tutorial/lab-cloud-cost.html) | Terraform + Infracost | 静态审查 | 2026-12-12 | 未实跑 |
+| [lab-cloud-migration](https://www.dos2unix.cn/tutorial/lab-cloud-migration.html) | Docker Compose + PostgreSQL | 静态审查 | 2026-12-12 | 未实跑 |
+
 ## 本轮验证限制
 
 - 本机没有 kind，所有依赖 kind 的演练只做了静态审查；不能用 Docker Desktop 的单节点结果替代多节点调度、节点 NotReady 或 etcd quorum 结论。
 - macOS 默认没有 GNU `timeout`，实跑时用 Python/perl 包装器替代；页面仍保留 `timeout` 写法，Linux CI 和大多数服务器可直接执行。
 - 所有实跑都使用独立 Compose 项目、`/tmp` 目录和本地端口，结束后已清理容器、网络、卷和临时目录；没有连接任何生产环境。
+- 2026-12-12 新增的 12 个安全/云平台 Lab 只做静态审查，未在本机执行；依赖 LocalStack、kind、Infracost 的结论需在隔离环境复跑后再更新状态。
 - PITR 的序列值在本轮重复写入后为 38，满足“不小于 7”的验收条件；具体数值取决于测试过程，不应作为固定预期。
 
 ## 下一批建议
 
-1. 在临时 kind 集群复跑 `lab-k8s-upgrade`、`lab-velero-restore` 和 `lab-etcd-quorum`，记录节点排空、PDB 和 etcd quorum 的真实输出。
-2. 补 `lab-cert-rotation` 的集群侧（kubeadm/CSR）和 `lab-regional-failure` 的 kind 部分，把“部分通过/部分验证”收口。
-3. 把每次实跑的镜像 tag、端口、耗时和清理结果补进本页，形成可回归的执行记录。
+1. 在一次性 VM/kind/LocalStack 环境复跑新增的 12 个安全/云平台 Lab，优先 `lab-k8s-security`、`lab-cloud-vpc`、`lab-cloud-migration`。
+2. 在临时 kind 集群复跑 `lab-k8s-upgrade`、`lab-velero-restore` 和 `lab-etcd-quorum`，记录节点排空、PDB 和 etcd quorum 的真实输出。
+3. 补 `lab-cert-rotation` 的集群侧（kubeadm/CSR）和 `lab-regional-failure` 的 kind 部分，把“部分通过/部分验证”收口。
+4. 把每次实跑的镜像 tag、端口、耗时和清理结果补进本页，形成可回归的执行记录。
