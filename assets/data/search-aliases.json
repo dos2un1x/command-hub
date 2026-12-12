@@ -1,593 +1,4 @@
 {
-  "kubectl": [
-    "k8s",
-    "kubernetes",
-    "集群管理"
-  ],
-  "k9s": [
-    "kubernetes ui"
-  ],
-  "krew": [
-    "kubectl plugin"
-  ],
-  "kubectx": [
-    "kubens",
-    "context switch"
-  ],
-  "python": [
-    "python3",
-    "py"
-  ],
-  "pip": [
-    "pip3"
-  ],
-  "rg": [
-    "ripgrep",
-    "快速搜索"
-  ],
-  "fd": [
-    "fdfind",
-    "find alternative",
-    "快速查找文件"
-  ],
-  "bat": [
-    "batcat"
-  ],
-  "systemctl": [
-    "systemd",
-    "服务管理",
-    "systemd 服务"
-  ],
-  "journalctl": [
-    "systemd-journald",
-    "系统日志",
-    "journal 日志"
-  ],
-  "postgresql": [
-    "postgres",
-    "pg",
-    "关系数据库"
-  ],
-  "psql": [
-    "postgres",
-    "pg"
-  ],
-  "elasticsearch": [
-    "es",
-    "全文搜索"
-  ],
-  "opensearch": [
-    "os"
-  ],
-  "redis-cli": [
-    "redis"
-  ],
-  "kafka-topics": [
-    "kafka"
-  ],
-  "terraform": [
-    "tofu",
-    "opentofu",
-    "iac",
-    "基础设施即代码"
-  ],
-  "vllm": [
-    "llm inference",
-    "推理服务",
-    "llm serving"
-  ],
-  "sglang": [
-    "llm inference",
-    "推理服务",
-    "llm serving"
-  ],
-  "ollama": [
-    "llm",
-    "本地模型",
-    "llm 运行"
-  ],
-  "nvidia-smi": [
-    "gpu"
-  ],
-  "prometheus": [
-    "promql",
-    "监控",
-    "metrics"
-  ],
-  "loki": [
-    "logql",
-    "日志聚合"
-  ],
-  "grafana": [
-    "dashboards",
-    "监控面板",
-    "dashboard"
-  ],
-  "helm": [
-    "helmfile",
-    "k8s 包管理",
-    "chart"
-  ],
-  "docker": [
-    "docker-compose",
-    "容器",
-    "container"
-  ],
-  "curl": [
-    "httpie",
-    "http 请求",
-    "接口调试"
-  ],
-  "ssh": [
-    "sshd",
-    "远程登录",
-    "安全 shell"
-  ],
-  "scp": [
-    "sftp",
-    "远程复制",
-    "文件传输"
-  ],
-  "rsync": [
-    "sync",
-    "文件同步",
-    "增量同步"
-  ],
-  "winrm": [
-    "powershell remoting",
-    "wsman"
-  ],
-  "gpo-diagnostics": [
-    "group policy",
-    "gpresult",
-    "gpo"
-  ],
-  "ad-replication": [
-    "active directory",
-    "repadmin",
-    "dcdiag"
-  ],
-  "defender-intune": [
-    "defender",
-    "intune",
-    "asr"
-  ],
-  "mdm": [
-    "mobile device management",
-    "dep",
-    "ade"
-  ],
-  "filevault": [
-    "fdesetup",
-    "disk encryption"
-  ],
-  "keychain": [
-    "security command",
-    "certificates"
-  ],
-  "gpu-xid": [
-    "xid",
-    "gpu error",
-    "ecc",
-    "gpu xid",
-    "显卡错误"
-  ],
-  "nccl-hang": [
-    "nccl",
-    "collective hang",
-    "slow rank",
-    "nccl 卡死",
-    "nccl hang"
-  ],
-  "vllm-oom": [
-    "vllm",
-    "kv cache",
-    "oom",
-    "vllm oom",
-    "显存不足"
-  ],
-  "model-load-failed": [
-    "model load",
-    "safetensors",
-    "trust remote code",
-    "模型加载失败",
-    "load failed"
-  ],
-  "inference-latency": [
-    "ttft",
-    "tpot",
-    "latency",
-    "推理延迟"
-  ],
-  "ray-scheduling": [
-    "ray",
-    "pending",
-    "gpu scheduling"
-  ],
-  "training-loss-anomaly": [
-    "loss nan",
-    "loss spike",
-    "training divergence",
-    "loss 异常",
-    "训练 loss"
-  ],
-  "checkpoint-corruption": [
-    "checkpoint",
-    "resume training",
-    "checkpoint 损坏",
-    "断点损坏"
-  ],
-  "distributed-training-hang": [
-    "distributed training",
-    "hang",
-    "nccl timeout",
-    "训练卡死",
-    "distributed hang"
-  ],
-  "gpu-node-lifecycle": [
-    "gpu node",
-    "device plugin",
-    "mig"
-  ],
-  "runbook-redis-failover": [
-    "redis failover",
-    "sentinel",
-    "cluster failover"
-  ],
-  "runbook-kafka-broker-replace": [
-    "kafka broker",
-    "broker replacement"
-  ],
-  "runbook-dns-failover": [
-    "dns failover",
-    "nameserver migration"
-  ],
-  "runbook-backup-restore-verification": [
-    "backup verification",
-    "restore drill"
-  ],
-  "lab-regional-failure": [
-    "game day",
-    "regional failure"
-  ],
-  "rag-retrieval-quality-incident": [
-    "rag quality",
-    "retrieval",
-    "recall",
-    "rag 召回",
-    "召回质量"
-  ],
-  "embedding-model-migration": [
-    "embedding migration",
-    "reindex",
-    "vector migration"
-  ],
-  "agent-runtime-observability": [
-    "agent observability",
-    "agent trace",
-    "tool calls",
-    "agent 可观测"
-  ],
-  "inference-autoscaling": [
-    "inference autoscaling",
-    "hpa",
-    "keda",
-    "推理扩缩容",
-    "autoscaling"
-  ],
-  "lab-velero-restore": [
-    "velero restore",
-    "backup restore"
-  ],
-  "lab-postgres-pitr": [
-    "pitr",
-    "point in time recovery"
-  ],
-  "lab-kafka-restore": [
-    "kafka restore"
-  ],
-  "lab-es-restore": [
-    "elasticsearch restore"
-  ],
-  "ls": [
-    "list files",
-    "列出文件",
-    "目录列表"
-  ],
-  "grep": [
-    "search text",
-    "文本搜索",
-    "正则搜索"
-  ],
-  "sed": [
-    "stream editor",
-    "文本替换",
-    "流编辑器"
-  ],
-  "awk": [
-    "文本处理",
-    "字段处理"
-  ],
-  "find": [
-    "查找文件",
-    "文件搜索"
-  ],
-  "xargs": [
-    "批量参数",
-    "管道参数"
-  ],
-  "jq": [
-    "json 查询",
-    "json 处理"
-  ],
-  "yq": [
-    "yaml 查询",
-    "yaml 处理"
-  ],
-  "ps": [
-    "process list",
-    "进程列表"
-  ],
-  "top": [
-    "进程监控",
-    "系统负载"
-  ],
-  "htop": [
-    "进程监控",
-    "交互式 top"
-  ],
-  "ss": [
-    "socket statistics",
-    "端口查看",
-    "netstat 替代"
-  ],
-  "ip": [
-    "网络配置",
-    "iproute2",
-    "ifconfig 替代"
-  ],
-  "df": [
-    "磁盘空间",
-    "文件系统使用率"
-  ],
-  "du": [
-    "目录大小",
-    "磁盘占用"
-  ],
-  "lsof": [
-    "打开文件",
-    "端口占用"
-  ],
-  "strace": [
-    "系统调用跟踪",
-    "syscall trace"
-  ],
-  "tcpdump": [
-    "抓包",
-    "packet capture"
-  ],
-  "dig": [
-    "dns 查询",
-    "域名解析"
-  ],
-  "nslookup": [
-    "dns 查询",
-    "域名解析"
-  ],
-  "openssl": [
-    "证书",
-    "tls",
-    "ssl"
-  ],
-  "chmod": [
-    "文件权限",
-    "权限位"
-  ],
-  "chown": [
-    "文件所有者",
-    "属主"
-  ],
-  "sudo": [
-    "提权",
-    "超级用户"
-  ],
-  "kill": [
-    "终止进程",
-    "信号"
-  ],
-  "pkill": [
-    "按名称杀进程",
-    "批量终止"
-  ],
-  "crontab": [
-    "定时任务",
-    "计划任务"
-  ],
-  "vmstat": [
-    "内存统计",
-    "虚拟内存"
-  ],
-  "iostat": [
-    "磁盘 io",
-    "io 统计"
-  ],
-  "perf": [
-    "性能分析",
-    "性能采样"
-  ],
-  "bpftrace": [
-    "ebpf",
-    "动态追踪"
-  ],
-  "dmesg": [
-    "内核日志",
-    "kernel log"
-  ],
-  "mount": [
-    "挂载",
-    "文件系统挂载"
-  ],
-  "iptables": [
-    "防火墙",
-    "nat"
-  ],
-  "nft": [
-    "nftables",
-    "防火墙"
-  ],
-  "nc": [
-    "netcat",
-    "端口测试"
-  ],
-  "nmap": [
-    "端口扫描",
-    "网络扫描"
-  ],
-  "tar": [
-    "压缩归档",
-    "打包"
-  ],
-  "wget": [
-    "下载文件",
-    "http 下载"
-  ],
-  "git": [
-    "版本控制",
-    "git 命令"
-  ],
-  "podman": [
-    "容器",
-    "docker 替代"
-  ],
-  "kustomize": [
-    "k8s 配置管理",
-    "overlay"
-  ],
-  "argocd": [
-    "gitops",
-    "argo cd"
-  ],
-  "flux": [
-    "gitops",
-    "fluxcd"
-  ],
-  "etcd": [
-    "键值存储",
-    "k8s 数据库"
-  ],
-  "coredns": [
-    "k8s dns",
-    "dns 服务"
-  ],
-  "calico": [
-    "k8s 网络",
-    "cni"
-  ],
-  "cilium": [
-    "k8s 网络",
-    "ebpf cni"
-  ],
-  "istio": [
-    "服务网格",
-    "service mesh"
-  ],
-  "gateway-api": [
-    "k8s 网关",
-    "gateway"
-  ],
-  "velero": [
-    "k8s 备份",
-    "备份恢复"
-  ],
-  "cert-manager": [
-    "证书管理",
-    "k8s 证书"
-  ],
-  "harbor": [
-    "镜像仓库",
-    "registry"
-  ],
-  "vault": [
-    "密钥管理",
-    "secret"
-  ],
-  "keycloak": [
-    "单点登录",
-    "sso"
-  ],
-  "kyverno": [
-    "k8s 策略",
-    "policy"
-  ],
-  "gatekeeper": [
-    "opa",
-    "k8s 策略"
-  ],
-  "falco": [
-    "运行时安全",
-    "容器安全"
-  ],
-  "kafka": [
-    "消息队列",
-    "消息中间件"
-  ],
-  "mysql": [
-    "关系数据库",
-    "mariadb"
-  ],
-  "starrocks": [
-    "olap",
-    "分析数据库"
-  ],
-  "minio": [
-    "对象存储",
-    "s3"
-  ],
-  "ceph": [
-    "分布式存储",
-    "块存储",
-    "ceph"
-  ],
-  "temporal": [
-    "工作流引擎",
-    "持久化工作流"
-  ],
-  "airflow": [
-    "调度平台",
-    "dag"
-  ],
-  "tekton": [
-    "ci/cd",
-    "pipeline"
-  ],
-  "argo-workflows": [
-    "工作流",
-    "argo"
-  ],
-  "argo-rollouts": [
-    "渐进式发布",
-    "canary"
-  ],
-  "ansible": [
-    "配置管理",
-    "playbook"
-  ],
-  "pulumi": [
-    "iac",
-    "基础设施即代码"
-  ],
-  "github-actions": [
-    "ci/cd",
-    "actions"
-  ],
-  "gitlab-ci": [
-    "ci/cd",
-    "pipeline"
-  ],
-  "jenkins": [
-    "ci/cd",
-    "流水线"
-  ],
   "502-bad-gateway": [
     "502",
     "bad gateway",
@@ -598,413 +9,74 @@
     "gateway timeout",
     "网关超时"
   ],
-  "crashloopbackoff": [
-    "crash loop",
-    "容器重启",
-    "反复退出"
-  ],
-  "oom-killed": [
-    "oom",
-    "内存溢出",
-    "被杀"
-  ],
-  "imagepullbackoff": [
-    "镜像拉取失败",
-    "image pull"
-  ],
-  "pod-pending": [
-    "pod 未调度",
-    "pending"
-  ],
-  "certificate-expired": [
-    "证书过期",
-    "tls 过期"
-  ],
-  "x509-unknown-authority": [
-    "x509",
-    "证书不受信任",
-    "ca 未知"
-  ],
-  "connection-refused": [
-    "连接拒绝",
-    "端口未监听"
-  ],
-  "connection-reset-by-peer": [
-    "连接重置",
-    "reset by peer"
-  ],
-  "context-deadline-exceeded": [
-    "超时",
-    "deadline"
-  ],
-  "no-space-left": [
-    "磁盘满",
-    "空间不足"
-  ],
-  "inode-exhausted": [
-    "inode 满",
-    "文件数耗尽"
-  ],
-  "redis-memory-full": [
-    "redis oom",
-    "内存满"
-  ],
-  "mysql-deadlock": [
-    "死锁",
-    "1213"
-  ],
-  "postgres-connection-exhausted": [
-    "连接数满",
-    "too many connections"
-  ],
-  "kafka-consumer-lag": [
-    "消费积压",
-    "lag"
-  ],
-  "docker-cheatsheet": [
-    "docker 速查",
-    "容器速查"
-  ],
-  "k8s-troubleshooting-cheatsheet": [
-    "k8s 排障",
-    "kubernetes 排障"
-  ],
-  "linux-permission-cheatsheet": [
-    "权限速查",
-    "chmod 速查"
-  ],
-  "bash-cheatsheet": [
-    "bash 语法",
-    "shell 速查"
-  ],
-  "systemd-cheatsheet": [
-    "systemd 速查",
-    "服务管理"
-  ],
-  "network-troubleshooting-cheatsheet": [
-    "网络排障",
-    "tcp 排障"
-  ],
-  "http-status-cheatsheet": [
-    "http 状态码",
-    "状态码"
-  ],
-  "tls-cheatsheet": [
-    "tls 速查",
-    "证书速查"
-  ],
-  "dns-cheatsheet": [
-    "dns 速查",
-    "域名解析"
-  ],
-  "gpu-cheatsheet": [
-    "gpu 速查",
-    "显存"
-  ],
-  "tensorrt-llm": [
-    "推理加速",
-    "nvidia 推理",
-    "tensorrt llm"
-  ],
-  "ragflow": [
-    "rag 平台",
-    "知识库",
-    "ragflow",
-    "rag"
-  ],
-  "dify": [
-    "llm 应用",
-    "工作流"
-  ],
-  "langchain": [
-    "llm 框架",
-    "agent 框架",
-    "langchain",
-    "rag 框架"
-  ],
-  "llamaindex": [
-    "rag 框架",
-    "索引",
-    "llamaindex"
-  ],
-  "langgraph": [
-    "agent 编排",
-    "状态图",
-    "langgraph"
-  ],
-  "crewai": [
-    "多 agent",
-    "agent 框架",
-    "crewai"
-  ],
-  "autogen": [
-    "多 agent",
-    "agent 框架",
-    "autogen"
-  ],
-  "mcp": [
-    "model context protocol",
-    "工具协议",
-    "mcp"
-  ],
-  "dspy": [
-    "prompt 优化",
-    "llm 编程",
-    "dspy",
-    "提示优化"
-  ],
-  "pydantic-ai": [
-    "agent 框架",
-    "类型安全",
-    "pydantic ai"
-  ],
-  "smolagents": [
-    "agent 框架",
-    "轻量 agent",
-    "smolagents"
-  ],
-  "graphrag": [
-    "知识图谱 rag",
-    "graph rag",
-    "graphrag",
-    "图谱 rag"
-  ],
-  "reranker": [
-    "重排",
-    "rerank",
-    "重排序",
-    "reranker"
-  ],
-  "wsl": [
-    "windows linux 子系统",
-    "linux on windows"
-  ],
-  "reg": [
-    "注册表",
-    "registry"
-  ],
-  "robocopy": [
-    "windows 复制",
-    "文件同步"
-  ],
-  "launchctl": [
-    "macos 服务",
-    "launchd"
-  ],
-  "pmset": [
-    "macos 电源",
-    "电源管理"
-  ],
-  "softwareupdate": [
-    "macos 更新",
-    "系统更新"
-  ],
-  "tmutil": [
-    "time machine",
-    "macos 备份"
-  ],
-  "diskutil": [
-    "macos 磁盘",
-    "磁盘工具"
-  ],
-  "security": [
-    "macos 钥匙串",
-    "keychain"
-  ],
-  "defaults": [
-    "macos 偏好",
-    "plist"
-  ],
-  "brew": [
-    "homebrew",
-    "包管理"
-  ],
-  "xcode-select": [
-    "xcode",
-    "开发工具"
-  ],
-  "glossary-index": [
-    "术语表",
-    "glossary",
-    "缩写"
-  ],
-  "error-code-index": [
-    "错误码",
-    "状态码",
-    "报错查询"
-  ],
-  "build-index": [
-    "搭建教程",
-    "build index"
-  ],
-  "migration-index": [
-    "迁移教程",
-    "升级教程"
-  ],
-  "linux-long-tail-index": [
-    "长尾命令",
-    "冷门命令"
-  ],
-  "gnu-vs-bsd-cli": [
-    "gnu bsd",
-    "mac 命令差异",
-    "参数差异"
-  ],
-  "deprecated-commands": [
-    "废弃命令",
-    "命令替代"
-  ],
-  "role-sre-onboarding": [
-    "sre 入职",
-    "sre 学习"
-  ],
-  "role-backend-oncall": [
-    "后端 oncall",
-    "后端值班"
-  ],
-  "role-data-platform": [
-    "数据平台学习",
-    "数据平台运维"
-  ],
-  "role-ai-infra-oncall": [
-    "ai 运维",
-    "推理运维"
-  ],
-  "vlan": [
-    "802.1q",
-    "虚拟局域网",
-    "vlan",
-    "trunk"
-  ],
-  "trunk": [
-    "trunk port",
-    "802.1q"
-  ],
-  "ospf": [
-    "开放式最短路径优先",
-    "ospf",
-    "动态路由"
-  ],
-  "bgp-routing": [
-    "bgp",
-    "边界网关协议"
+  "Compare-Object": [
+    "对象比较"
+  ],
+  "Export-Csv": [
+    "csv导出"
+  ],
+  "Get-CimInstance": [
+    "wmi",
+    "cim"
+  ],
+  "Get-WinEvent": [
+    "事件日志",
+    "event log"
+  ],
+  "a2a": [
+    "a2a",
+    "agent 通信"
+  ],
+  "aaa": [
+    "aaa",
+    "认证授权计费",
+    "radius",
+    "tacacs"
   ],
   "acl": [
     "访问控制列表",
     "acl"
   ],
-  "nat": [
-    "地址转换",
-    "pat",
-    "nat"
+  "ad-replication": [
+    "active directory",
+    "repadmin",
+    "dcdiag"
   ],
-  "wireshark": [
-    "抓包",
-    "packet capture"
+  "agent-memory": [
+    "agent 记忆",
+    "记忆"
   ],
-  "cisco-ios": [
-    "思科",
-    "ios"
+  "agent-runtime-observability": [
+    "agent observability",
+    "agent trace",
+    "tool calls",
+    "agent 可观测"
   ],
-  "huawei-vrp": [
-    "华为",
-    "vrp"
+  "aggregate-functions": [
+    "聚合函数",
+    "count",
+    "sum",
+    "avg"
   ],
-  "h3c-comware": [
-    "华三",
-    "comware"
+  "aggregation-pitfalls": [
+    "聚合错误",
+    "only_full_group_by"
   ],
-  "juniper-junos": [
-    "瞻博",
-    "junos"
+  "ai-llm-observability": [
+    "LLM 可观测性",
+    "AI 监控"
   ],
-  "ruijie-rgos": [
-    "锐捷",
-    "rgos"
+  "airflow": [
+    "调度平台",
+    "dag"
   ],
-  "proxmox-ve": [
-    "pve",
-    "proxmox",
-    "proxmox ve"
+  "alert-design": [
+    "告警设计",
+    "告警规则"
   ],
-  "pve-cli": [
-    "qm",
-    "pct",
-    "pve 命令",
-    "pvesm"
-  ],
-  "vmware-vsphere": [
-    "vsphere",
-    "vcenter",
-    "esxi",
-    "vmware"
-  ],
-  "esxcli": [
-    "esxi",
-    "vmware"
-  ],
-  "govc": [
-    "vmware",
-    "vcenter"
-  ],
-  "virsh": [
-    "kvm",
-    "libvirt"
-  ],
-  "kvm-qemu": [
-    "kvm",
-    "qemu",
-    "libvirt"
-  ],
-  "openstack-cli": [
-    "openstack"
-  ],
-  "ceph-cli": [
-    "ceph",
-    "rbd"
-  ],
-  "truenas": [
-    "nas",
-    "存储",
-    "truenas"
-  ],
-  "zfs-storage": [
-    "zfs",
-    "存储池"
-  ],
-  "smartctl": [
-    "smart",
-    "硬盘健康"
-  ],
-  "nvme": [
-    "ssd",
-    "nvme-cli"
-  ],
-  "ipmitool": [
-    "ipmi",
-    "bmc",
-    "ilo",
-    "idrac"
-  ],
-  "megacli": [
-    "raid",
-    "lsi"
-  ],
-  "storcli": [
-    "raid",
-    "lsi"
-  ],
-  "racadm": [
-    "idrac",
-    "dell"
-  ],
-  "aws-ec2": [
-    "ec2",
-    "aws"
-  ],
-  "aws-s3": [
-    "s3",
-    "对象存储"
+  "alertmanager-route": [
+    "alertmanager",
+    "告警路由"
   ],
   "aliyun-ecs": [
     "ecs",
@@ -1014,300 +86,555 @@
     "oss",
     "对象存储"
   ],
-  "tencent-cvm": [
-    "cvm",
-    "腾讯云"
+  "alter-table": [
+    "改表",
+    "alter table"
   ],
-  "huawei-ecs": [
-    "ecs",
-    "华为云"
+  "ansible": [
+    "配置管理",
+    "playbook"
   ],
-  "ppt-create": [
-    "powerpoint",
-    "演示文稿"
+  "argo-rollouts": [
+    "渐进式发布",
+    "canary"
   ],
-  "ppt-transitions-animations": [
-    "动画",
-    "切换"
+  "argo-workflows": [
+    "工作流",
+    "argo"
   ],
-  "ppt-presenter-view": [
-    "演讲者视图"
+  "argocd": [
+    "gitops",
+    "argo cd"
   ],
-  "ppt-export-templates": [
-    "导出ppt",
-    "模板"
+  "arp-inspection": [
+    "arp 检测",
+    "arp inspection",
+    "dai"
   ],
-  "excel-power-pivot": [
-    "powerpivot",
-    "数据模型",
-    "power pivot"
+  "autogen": [
+    "多 agent",
+    "agent 框架",
+    "autogen"
   ],
-  "excel-what-if": [
-    "模拟分析",
-    "单变量求解"
+  "awk": [
+    "文本处理",
+    "字段处理"
   ],
-  "excel-dashboard": [
-    "仪表盘",
-    "dashboard"
+  "aws-ec2": [
+    "ec2",
+    "aws"
   ],
-  "word-headers-footers": [
-    "页眉页脚"
+  "aws-s3": [
+    "s3",
+    "对象存储"
   ],
-  "word-tables": [
-    "word表格"
+  "axolotl": [
+    "axolotl",
+    "微调"
   ],
-  "word-forms": [
-    "窗体",
-    "表单"
+  "bash-cheatsheet": [
+    "bash 语法",
+    "shell 速查"
   ],
-  "sql-advanced-joins": [
-    "多表连接",
-    "自连接"
+  "bash-robust-script": [
+    "bash",
+    "shell 脚本"
   ],
-  "sql-window-practice": [
-    "窗口函数实战"
+  "bat": [
+    "batcat"
   ],
-  "sql-query-optimization": [
-    "慢查询",
-    "sql优化"
+  "benchmarking": [
+    "benchmark",
+    "基准测试"
   ],
-  "sql-transaction-isolation": [
-    "事务隔离级别",
-    "死锁"
+  "bfd": [
+    "bfd",
+    "双向转发检测"
   ],
-  "sql-dialect-differences": [
-    "mysql postgresql sqlite 差异",
-    "方言"
+  "bgp-routing": [
+    "bgp",
+    "边界网关协议"
   ],
-  "sql-data-modeling": [
-    "数据库设计",
-    "范式"
+  "bias-fairness": [
+    "偏见",
+    "公平性"
   ],
-  "sql-import-export": [
-    "导入导出",
-    "csv"
+  "bpftrace": [
+    "ebpf",
+    "动态追踪"
   ],
-  "sql-reporting-project": [
-    "sql报表",
-    "实战"
+  "brew": [
+    "homebrew",
+    "包管理"
   ],
-  "sql-cheatsheet": [
-    "sql速查"
+  "browser-agent": [
+    "浏览器 agent",
+    "browser agent"
   ],
-  "sql-practice-questions": [
-    "sql练习"
+  "build-index": [
+    "搭建教程",
+    "build index"
   ],
-  "networksetup": [
-    "mac网络设置"
+  "c-compilation": [
+    "gcc",
+    "编译链接"
   ],
-  "scutil": [
-    "mac dns"
+  "calico": [
+    "k8s 网络",
+    "cni"
   ],
-  "systemsetup": [
-    "mac系统设置"
+  "cdc-ingestion": [
+    "cdc",
+    "debezium",
+    "变更数据捕获"
   ],
-  "fdesetup": [
-    "filevault"
+  "ceph": [
+    "分布式存储",
+    "块存储",
+    "ceph"
   ],
-  "spctl": [
-    "gatekeeper"
+  "ceph-cli": [
+    "ceph",
+    "rbd"
   ],
-  "log": [
-    "统一日志",
-    "unified logging"
+  "cert-manager": [
+    "证书管理",
+    "k8s 证书"
   ],
-  "sysdiagnose": [
-    "诊断报告"
-  ],
-  "plutil": [
-    "plist"
-  ],
-  "pkgutil": [
-    "pkg",
-    "软件包"
-  ],
-  "installer": [
-    "pkg安装"
-  ],
-  "wsl-gpu": [
-    "wsl cuda",
-    "wsl gpu"
-  ],
-  "wsl-systemd": [
-    "wsl systemd"
-  ],
-  "wsl-network": [
-    "wsl 网络"
-  ],
-  "wsl-docker": [
-    "wsl docker"
-  ],
-  "Get-WinEvent": [
-    "事件日志",
-    "event log"
-  ],
-  "Get-CimInstance": [
-    "wmi",
-    "cim"
-  ],
-  "Export-Csv": [
-    "csv导出"
-  ],
-  "Compare-Object": [
-    "对象比较"
+  "certificate-expired": [
+    "证书过期",
+    "tls 过期"
   ],
   "certutil": [
     "证书",
     "certificate"
   ],
-  "manage-bde": [
-    "bitlocker"
+  "checkpoint-corruption": [
+    "checkpoint",
+    "resume training",
+    "checkpoint 损坏",
+    "断点损坏"
   ],
-  "minio-server": [
-    "minio",
+  "china-mlps": [
+    "等保",
+    "等保2.0",
+    "网络安全等级保护",
+    "mlps"
+  ],
+  "chmod": [
+    "文件权限",
+    "权限位"
+  ],
+  "chown": [
+    "文件所有者",
+    "属主"
+  ],
+  "chunking": [
+    "分块",
+    "chunking"
+  ],
+  "ci-quality-gates": [
+    "质量门禁",
+    "ci 门禁"
+  ],
+  "cilium": [
+    "k8s 网络",
+    "ebpf cni"
+  ],
+  "cisco-ios": [
+    "思科",
+    "ios"
+  ],
+  "clickhouse-replica-lag": [
+    "clickhouse 副本延迟"
+  ],
+  "cloud-cost-visibility": [
+    "finops",
+    "云成本",
+    "账单"
+  ],
+  "cloud-disaster-recovery": [
+    "灾备",
+    "rto",
+    "rpo"
+  ],
+  "cloud-dns": [
+    "route53",
+    "云解析",
+    "dnspod"
+  ],
+  "cloud-iam": [
+    "iam",
+    "identity and access management",
+    "身份与访问管理"
+  ],
+  "cloud-iam-design": [
+    "iam",
+    "云身份",
+    "角色"
+  ],
+  "cloud-init": [
+    "cloud-init",
+    "cloudinit"
+  ],
+  "cloud-key-management": [
+    "kms",
+    "key management service",
+    "密钥管理"
+  ],
+  "cloud-kubernetes-cost": [
+    "kubecost",
+    "opencost",
+    "k8s成本"
+  ],
+  "cloud-landing-zone": [
+    "landing zone",
+    "账号工厂"
+  ],
+  "cloud-managed-k8s-ops": [
+    "托管kubernetes运维",
+    "eks运维"
+  ],
+  "cloud-managed-kubernetes": [
+    "eks",
+    "aks",
+    "gke",
+    "ack",
+    "tke",
+    "cce",
+    "托管k8s"
+  ],
+  "cloud-migration-assessment": [
+    "上云",
+    "迁移评估",
+    "6r"
+  ],
+  "cloud-object-storage": [
+    "s3",
+    "oss",
+    "cos",
+    "obs",
     "对象存储"
   ],
-  "harbor-registry": [
-    "harbor",
-    "镜像仓库"
+  "cloud-security-groups": [
+    "安全组",
+    "nacl",
+    "nsg"
   ],
-  "consul-config": [
-    "consul",
-    "服务发现"
+  "cloud-vpc-design": [
+    "vpc",
+    "vnet",
+    "子网",
+    "路由表"
   ],
-  "etcd-config": [
-    "etcd",
-    "键值存储"
-  ],
-  "pulsar-cluster": [
-    "pulsar",
-    "消息队列"
-  ],
-  "nats-jetstream": [
-    "nats",
-    "jetstream"
-  ],
-  "dolphinscheduler": [
-    "dolphinscheduler",
-    "调度"
-  ],
-  "xxl-job": [
-    "xxl-job",
-    "任务调度"
-  ],
-  "vespa": [
-    "向量检索",
-    "vespa"
-  ],
-  "faiss": [
-    "向量索引",
-    "faiss"
-  ],
-  "otel-collector": [
-    "opentelemetry collector",
-    "otel"
-  ],
-  "grafana-dashboard": [
-    "grafana 仪表盘"
-  ],
-  "loki-query": [
-    "logql",
-    "loki"
-  ],
-  "alertmanager-route": [
-    "alertmanager",
-    "告警路由"
-  ],
-  "flagger": [
-    "金丝雀发布",
-    "canary"
-  ],
-  "helm-diff": [
-    "helm diff"
-  ],
-  "keptn": [
-    "交付门禁"
-  ],
-  "sonarqube": [
-    "sonar",
-    "代码质量"
-  ],
-  "shellcheck": [
-    "shell 检查"
-  ],
-  "markdownlint": [
-    "markdown 检查"
-  ],
-  "kafka-consumer-groups": [
-    "消费组",
-    "kafka lag"
-  ],
-  "rabbitmqadmin": [
-    "rabbitmq 管理"
-  ],
-  "external-dns": [
-    "外部 dns"
-  ],
-  "ingress-nginx": [
-    "ingress",
-    "nginx ingress"
-  ],
-  "prometheus-operator": [
-    "prometheus operator"
-  ],
-  "kube-prometheus-stack": [
-    "kube-prometheus"
-  ],
-  "opentelemetry-operator": [
-    "otel operator"
-  ],
-  "grafana-operator": [
-    "grafana operator"
-  ],
-  "minio-operator": [
-    "minio operator"
+  "cloud-well-architected": [
+    "well-architected",
+    "云架构评审"
   ],
   "cloudnative-pg": [
     "cnpg",
     "postgres operator"
   ],
-  "mongodb-connection-failed": [
-    "mongodb 连接失败"
+  "cmake-build": [
+    "cmake"
   ],
-  "clickhouse-replica-lag": [
-    "clickhouse 副本延迟"
+  "comfyui": [
+    "comfyui",
+    "图像生成"
   ],
-  "pulsar-connection-failed": [
-    "pulsar 连接失败"
+  "common-errors": [
+    "sql 报错",
+    "常见错误"
   ],
-  "trino-query-failed": [
-    "trino 查询失败"
+  "computer-use": [
+    "computer use",
+    "电脑操作"
   ],
-  "node-oom": [
-    "node 内存溢出",
-    "node oom"
+  "config-backup": [
+    "配置备份",
+    "config backup"
   ],
-  "python-import-error": [
-    "modulenotfound"
+  "connection-refused": [
+    "连接拒绝",
+    "端口未监听"
   ],
-  "php-502-bad-gateway": [
-    "php 502"
+  "connection-reset-by-peer": [
+    "连接重置",
+    "reset by peer"
+  ],
+  "consul-config": [
+    "consul",
+    "服务发现"
+  ],
+  "context-deadline-exceeded": [
+    "超时",
+    "deadline"
+  ],
+  "coredns": [
+    "k8s dns",
+    "dns 服务"
+  ],
+  "coverage-py": [
+    "覆盖率",
+    "coverage"
+  ],
+  "crashloopbackoff": [
+    "crash loop",
+    "容器重启",
+    "反复退出"
+  ],
+  "create-table": [
+    "建表",
+    "create table"
+  ],
+  "crewai": [
+    "多 agent",
+    "agent 框架",
+    "crewai"
+  ],
+  "crontab": [
+    "定时任务",
+    "计划任务"
+  ],
+  "csrf": [
+    "cross-site request forgery",
+    "跨站请求伪造"
+  ],
+  "cte": [
+    "cte",
+    "with",
+    "公用表表达式"
+  ],
+  "cuda": [
+    "cuda",
+    "显卡计算"
+  ],
+  "curl": [
+    "httpie",
+    "http 请求",
+    "接口调试"
+  ],
+  "cypress": [
+    "端到端",
+    "e2e"
+  ],
+  "dashboard-design": [
+    "仪表盘设计",
+    "Grafana 仪表盘"
+  ],
+  "data-catalog": [
+    "datahub",
+    "数据目录",
+    "元数据"
+  ],
+  "data-contracts": [
+    "数据契约",
+    "sla"
+  ],
+  "data-engineering-hub": [
+    "数据工程",
+    "数据平台"
+  ],
+  "data-engineering-learning-path": [
+    "数据工程学习路径",
+    "数据工程入门"
+  ],
+  "data-lineage": [
+    "血缘",
+    "lineage"
+  ],
+  "data-platform-sre": [
+    "数据平台sre",
+    "数据运维"
+  ],
+  "data-quality-dimensions": [
+    "数据质量",
+    "质量维度"
+  ],
+  "data-types-null": [
+    "数据类型",
+    "null 类型"
+  ],
+  "date-string-functions": [
+    "日期函数",
+    "字符串函数"
+  ],
+  "dbt-fundamentals": [
+    "dbt",
+    "数据转换"
+  ],
+  "dcgm-exporter": [
+    "dcgm",
+    "gpu 监控"
+  ],
+  "deepeval": [
+    "deepeval",
+    "评估"
+  ],
+  "deepspeed": [
+    "deepspeed",
+    "分布式训练"
+  ],
+  "defaults": [
+    "macos 偏好",
+    "plist"
+  ],
+  "defender-intune": [
+    "defender",
+    "intune",
+    "asr"
+  ],
+  "delete": [
+    "删除",
+    "delete"
+  ],
+  "dependency-management": [
+    "lockfile",
+    "semver"
+  ],
+  "deprecated-commands": [
+    "废弃命令",
+    "命令替代"
+  ],
+  "df": [
+    "磁盘空间",
+    "文件系统使用率"
+  ],
+  "dhcp-snooping": [
+    "dhcp snooping",
+    "dhcp 监听"
+  ],
+  "dify": [
+    "llm 应用",
+    "工作流"
+  ],
+  "dig": [
+    "dns 查询",
+    "域名解析"
+  ],
+  "diskutil": [
+    "macos 磁盘",
+    "磁盘工具"
+  ],
+  "distinct": [
+    "去重",
+    "distinct"
+  ],
+  "distributed-training-hang": [
+    "distributed training",
+    "hang",
+    "nccl timeout",
+    "训练卡死",
+    "distributed hang"
+  ],
+  "dmesg": [
+    "内核日志",
+    "kernel log"
+  ],
+  "dns-cheatsheet": [
+    "dns 速查",
+    "域名解析"
+  ],
+  "docker": [
+    "docker-compose",
+    "容器",
+    "container"
+  ],
+  "docker-cheatsheet": [
+    "docker 速查",
+    "容器速查"
+  ],
+  "docling": [
+    "docling",
+    "文档解析"
+  ],
+  "dolphinscheduler": [
+    "dolphinscheduler",
+    "调度"
   ],
   "dotnet-crash": [
     "dotnet 崩溃"
   ],
-  "windows-bsod": [
-    "蓝屏",
-    "bsod"
+  "dspy": [
+    "prompt 优化",
+    "llm 编程",
+    "dspy",
+    "提示优化"
   ],
-  "windows-ad-login-failed": [
-    "ad 登录失败"
+  "du": [
+    "目录大小",
+    "磁盘占用"
   ],
-  "macos-slow-boot": [
-    "mac 启动慢"
+  "elasticsearch": [
+    "es",
+    "全文搜索"
   ],
-  "macos-app-crash": [
-    "mac 应用崩溃"
+  "embedding-model-migration": [
+    "embedding migration",
+    "reindex",
+    "vector migration"
+  ],
+  "embedding-models": [
+    "嵌入模型",
+    "embedding"
+  ],
+  "error-code-index": [
+    "错误码",
+    "状态码",
+    "报错查询"
+  ],
+  "esxcli": [
+    "esxi",
+    "vmware"
+  ],
+  "etcd": [
+    "键值存储",
+    "k8s 数据库"
+  ],
+  "etcd-config": [
+    "etcd",
+    "键值存储"
+  ],
+  "ethernet": [
+    "以太网",
+    "ethernet"
+  ],
+  "exactly-once": [
+    "精确一次",
+    "exactly once"
+  ],
+  "excel-conditional-formatting": [
+    "条件格式"
+  ],
+  "excel-countifs": [
+    "条件计数",
+    "countifs"
+  ],
+  "excel-dashboard": [
+    "仪表盘",
+    "dashboard"
+  ],
+  "excel-data-validation": [
+    "数据验证",
+    "下拉列表"
+  ],
+  "excel-dynamic-arrays": [
+    "动态数组",
+    "溢出",
+    "spill"
+  ],
+  "excel-functions": [
+    "函数",
+    "公式",
+    "excel 函数"
+  ],
+  "excel-if": [
+    "条件判断",
+    "if 函数"
+  ],
+  "excel-index-match": [
+    "index match",
+    "查找组合"
   ],
   "excel-pivot-table": [
     "透视表",
@@ -1315,396 +642,523 @@
     "pivot table",
     "pivot"
   ],
+  "excel-power-pivot": [
+    "powerpivot",
+    "数据模型",
+    "power pivot"
+  ],
+  "excel-power-query": [
+    "power query",
+    "数据清洗"
+  ],
   "excel-shortcuts": [
     "快捷键",
     "excel 快捷键",
     "键盘快捷键"
   ],
-  "excel-functions": [
-    "函数",
-    "公式",
-    "excel 函数"
+  "excel-sumifs": [
+    "条件求和",
+    "sumifs"
   ],
   "excel-vlookup": [
     "vlookup",
     "查找",
     "纵向查找"
   ],
+  "excel-what-if": [
+    "模拟分析",
+    "单变量求解"
+  ],
   "excel-xlookup": [
     "xlookup",
     "查找函数",
     "反向查找"
   ],
-  "excel-index-match": [
-    "index match",
-    "查找组合"
+  "explain-basics": [
+    "执行计划",
+    "explain"
   ],
-  "excel-sumifs": [
-    "条件求和",
-    "sumifs"
+  "external-dns": [
+    "外部 dns"
   ],
-  "excel-countifs": [
-    "条件计数",
-    "countifs"
+  "faiss": [
+    "向量索引",
+    "faiss"
   ],
-  "excel-if": [
-    "条件判断",
-    "if 函数"
+  "falco": [
+    "运行时安全",
+    "容器安全"
   ],
-  "excel-dynamic-arrays": [
-    "动态数组",
-    "溢出",
-    "spill"
+  "fd": [
+    "fdfind",
+    "find alternative",
+    "快速查找文件"
   ],
-  "excel-power-query": [
-    "power query",
-    "数据清洗"
+  "fdesetup": [
+    "filevault"
   ],
-  "excel-data-validation": [
-    "数据验证",
-    "下拉列表"
+  "feature-store": [
+    "特征平台",
+    "feature store"
   ],
-  "excel-conditional-formatting": [
-    "条件格式"
+  "filevault": [
+    "fdesetup",
+    "disk encryption"
   ],
-  "word-styles": [
-    "样式",
-    "word 样式"
+  "find": [
+    "查找文件",
+    "文件搜索"
   ],
-  "word-toc": [
-    "目录",
-    "word 目录"
+  "firewall-zone": [
+    "安全区域",
+    "防火墙区域"
   ],
-  "word-mail-merge": [
-    "邮件合并"
+  "flagger": [
+    "金丝雀发布",
+    "canary"
   ],
-  "word-track-changes": [
-    "修订",
-    "track changes"
+  "flaky-tests": [
+    "flaky",
+    "不稳定测试"
   ],
-  "word-fields": [
-    "域",
-    "word 域"
+  "flux": [
+    "gitops",
+    "fluxcd"
   ],
-  "word-shortcuts": [
-    "word 快捷键"
+  "fp8-inference": [
+    "fp8",
+    "推理量化"
   ],
-  "ppt-shortcuts": [
-    "ppt 快捷键",
-    "powerpoint 快捷键"
+  "frontend-rum": [
+    "RUM",
+    "前端监控"
   ],
-  "ppt-master-slides": [
-    "母版",
-    "幻灯片母版"
+  "fsdp": [
+    "fsdp",
+    "分布式训练"
   ],
-  "vba-basics": [
-    "vba",
-    "宏"
+  "garak": [
+    "garak",
+    "红队"
   ],
-  "vba-range-cells": [
-    "range",
-    "单元格"
+  "gatekeeper": [
+    "opa",
+    "k8s 策略"
   ],
-  "vba-loops": [
-    "vba 循环"
+  "gateway-api": [
+    "k8s 网关",
+    "gateway"
   ],
-  "vba-error-handling": [
-    "vba 错误处理"
+  "gguf": [
+    "gguf",
+    "量化格式"
   ],
-  "select-basics": [
-    "select",
-    "查询",
-    "查数据"
+  "git": [
+    "版本控制",
+    "git 命令"
   ],
-  "where-basics": [
-    "where",
-    "筛选",
-    "条件查询"
+  "github-actions": [
+    "ci/cd",
+    "actions"
   ],
-  "null-comparison": [
-    "null",
-    "空值",
-    "三值逻辑"
+  "gitlab-ci": [
+    "ci/cd",
+    "pipeline"
   ],
-  "like-in-between": [
-    "like",
-    "模糊查询",
-    "between"
+  "glossary-index": [
+    "术语表",
+    "glossary",
+    "缩写"
   ],
-  "order-by-limit": [
-    "排序",
-    "分页",
-    "limit"
+  "gnu-vs-bsd-cli": [
+    "gnu bsd",
+    "mac 命令差异",
+    "参数差异"
   ],
-  "distinct": [
-    "去重",
-    "distinct"
+  "go-concurrency": [
+    "goroutine",
+    "channel",
+    "context"
   ],
-  "aggregate-functions": [
-    "聚合函数",
-    "count",
-    "sum",
-    "avg"
+  "govc": [
+    "vmware",
+    "vcenter"
+  ],
+  "gpo-diagnostics": [
+    "group policy",
+    "gpresult",
+    "gpo"
+  ],
+  "gpu-cheatsheet": [
+    "gpu 速查",
+    "显存"
+  ],
+  "gpu-node-lifecycle": [
+    "gpu node",
+    "device plugin",
+    "mig"
+  ],
+  "gpu-xid": [
+    "xid",
+    "gpu error",
+    "ecc",
+    "gpu xid",
+    "显卡错误"
+  ],
+  "grafana": [
+    "dashboards",
+    "监控面板",
+    "dashboard"
+  ],
+  "grafana-dashboard": [
+    "grafana 仪表盘"
+  ],
+  "grafana-operator": [
+    "grafana operator"
+  ],
+  "graphrag": [
+    "知识图谱 rag",
+    "graph rag",
+    "graphrag",
+    "图谱 rag"
+  ],
+  "grep": [
+    "search text",
+    "文本搜索",
+    "正则搜索"
   ],
   "group-by": [
     "分组",
     "group by"
   ],
+  "guardrails-ai": [
+    "guardrails",
+    "护栏"
+  ],
+  "h3c-comware": [
+    "华三",
+    "comware"
+  ],
+  "hami": [
+    "hami",
+    "gpu 共享"
+  ],
+  "harbor": [
+    "镜像仓库",
+    "registry"
+  ],
+  "harbor-registry": [
+    "harbor",
+    "镜像仓库"
+  ],
   "having": [
     "having",
     "分组筛选"
+  ],
+  "helm": [
+    "helmfile",
+    "k8s 包管理",
+    "chart"
+  ],
+  "helm-diff": [
+    "helm diff"
+  ],
+  "htop": [
+    "进程监控",
+    "交互式 top"
+  ],
+  "http-status-cheatsheet": [
+    "http 状态码",
+    "状态码"
+  ],
+  "huawei-ecs": [
+    "ecs",
+    "华为云"
+  ],
+  "huawei-vrp": [
+    "华为",
+    "vrp"
+  ],
+  "huggingface-cli": [
+    "hf",
+    "huggingface"
+  ],
+  "human-in-the-loop": [
+    "人工介入",
+    "human in the loop"
+  ],
+  "hybrid-search": [
+    "混合检索",
+    "hybrid search"
+  ],
+  "hypervisor-types": [
+    "hypervisor",
+    "hypervisor 类型"
+  ],
+  "ids-ips": [
+    "ids",
+    "ips",
+    "入侵检测",
+    "入侵防御"
+  ],
+  "image-supply-chain": [
+    "sbom",
+    "software bill of materials",
+    "软件物料清单"
+  ],
+  "imagepullbackoff": [
+    "镜像拉取失败",
+    "image pull"
+  ],
+  "incident-lifecycle": [
+    "事故响应",
+    "故障处理"
+  ],
+  "index-basics": [
+    "索引",
+    "index"
+  ],
+  "inference-autoscaling": [
+    "inference autoscaling",
+    "hpa",
+    "keda",
+    "推理扩缩容",
+    "autoscaling"
+  ],
+  "inference-latency": [
+    "ttft",
+    "tpot",
+    "latency",
+    "推理延迟"
+  ],
+  "ingress-nginx": [
+    "ingress",
+    "nginx ingress"
   ],
   "inner-join": [
     "内连接",
     "inner join",
     "join"
   ],
-  "left-join": [
-    "左连接",
-    "left join"
-  ],
-  "join-types": [
-    "连接类型",
-    "cross join",
-    "自连接"
-  ],
-  "subquery": [
-    "子查询",
-    "subquery",
-    "exists"
-  ],
-  "union": [
-    "union",
-    "合并查询"
+  "inode-exhausted": [
+    "inode 满",
+    "文件数耗尽"
   ],
   "insert": [
     "插入",
     "insert"
   ],
-  "update": [
-    "更新",
-    "update"
-  ],
-  "delete": [
-    "删除",
-    "delete"
-  ],
-  "create-table": [
-    "建表",
-    "create table"
-  ],
-  "alter-table": [
-    "改表",
-    "alter table"
-  ],
-  "transactions": [
-    "事务",
-    "transaction",
-    "回滚"
-  ],
-  "index-basics": [
-    "索引",
-    "index"
-  ],
-  "explain-basics": [
-    "执行计划",
-    "explain"
-  ],
-  "window-functions": [
-    "窗口函数",
-    "window function",
-    "排名"
-  ],
-  "cte": [
-    "cte",
-    "with",
-    "公用表表达式"
-  ],
-  "sql-injection": [
-    "sql 注入",
-    "注入",
-    "参数化"
-  ],
-  "common-errors": [
-    "sql 报错",
-    "常见错误"
-  ],
-  "table-relationships": [
-    "表关系",
-    "外键",
-    "主键"
-  ],
-  "data-types-null": [
-    "数据类型",
-    "null 类型"
-  ],
-  "what-is-database": [
-    "数据库入门",
-    "关系型数据库"
-  ],
-  "sample-database": [
-    "示例库",
-    "练习库",
-    "sql_tutorial"
-  ],
   "install-mysql": [
     "安装 mysql",
     "mysql 安装"
   ],
-  "sql-syntax-and-order": [
-    "sql 语法",
-    "执行顺序"
+  "installer": [
+    "pkg安装"
   ],
-  "aggregation-pitfalls": [
-    "聚合错误",
-    "only_full_group_by"
+  "iostat": [
+    "磁盘 io",
+    "io 统计"
   ],
-  "date-string-functions": [
-    "日期函数",
-    "字符串函数"
+  "ip": [
+    "网络配置",
+    "iproute2",
+    "ifconfig 替代"
   ],
-  "stp": [
-    "stp",
-    "生成树",
-    "spanning tree"
-  ],
-  "spanning-tree-troubleshooting": [
-    "生成树排障",
-    "stp 排障"
-  ],
-  "link-aggregation": [
-    "链路聚合",
-    "lacp",
-    "eth-trunk"
-  ],
-  "port-security": [
-    "端口安全",
-    "port security"
-  ],
-  "dhcp-snooping": [
-    "dhcp snooping",
-    "dhcp 监听"
-  ],
-  "arp-inspection": [
-    "arp 检测",
-    "arp inspection",
-    "dai"
-  ],
-  "static-route": [
-    "静态路由",
-    "static route"
-  ],
-  "route-policy": [
-    "路由策略",
-    "route policy"
-  ],
-  "vrf": [
-    "vrf",
-    "虚拟路由"
-  ],
-  "bfd": [
-    "bfd",
-    "双向转发检测"
-  ],
-  "firewall-zone": [
-    "安全区域",
-    "防火墙区域"
+  "ipmitool": [
+    "ipmi",
+    "bmc",
+    "ilo",
+    "idrac"
   ],
   "ipsec-vpn": [
     "ipsec",
     "vpn",
     "ipsec vpn"
   ],
-  "aaa": [
-    "aaa",
-    "认证授权计费",
-    "radius",
-    "tacacs"
+  "iptables": [
+    "防火墙",
+    "nat"
   ],
-  "lldp": [
-    "lldp",
-    "邻居发现"
+  "istio": [
+    "服务网格",
+    "service mesh"
   ],
-  "netflow": [
-    "netflow",
-    "流量分析"
+  "jacoco": [
+    "覆盖率",
+    "java 覆盖率"
   ],
-  "snmp": [
-    "snmp",
-    "简单网络管理协议"
+  "java-jdk": [
+    "openjdk",
+    "jdk"
   ],
-  "ntp": [
-    "ntp",
-    "时间同步"
+  "jenkins": [
+    "ci/cd",
+    "流水线"
   ],
-  "config-backup": [
-    "配置备份",
-    "config backup"
+  "jmeter": [
+    "jmeter",
+    "压测"
   ],
-  "vendor-command-compare": [
-    "厂商命令对照",
-    "cisco 华为 h3c"
+  "join-types": [
+    "连接类型",
+    "cross join",
+    "自连接"
   ],
-  "port-isolation": [
-    "端口隔离",
-    "port isolation"
+  "journalctl": [
+    "systemd-journald",
+    "系统日志",
+    "journal 日志"
   ],
-  "network-engineering-basics": [
-    "网络工程基础",
-    "网络入门"
+  "jq": [
+    "json 查询",
+    "json 处理"
   ],
-  "network-ops-troubleshooting": [
-    "网络排障",
-    "分层排障"
+  "juniper-junos": [
+    "瞻博",
+    "junos"
   ],
-  "osi-model": [
-    "osi",
-    "七层模型"
+  "junit5": [
+    "junit",
+    "java 单元测试"
   ],
-  "ethernet": [
-    "以太网",
-    "ethernet"
+  "jvm-memory-gc": [
+    "gc",
+    "g1",
+    "zgc"
   ],
-  "virtualization-basics": [
-    "虚拟化入门",
-    "hypervisor 基础"
+  "k6": [
+    "性能测试",
+    "压测",
+    "load test"
   ],
-  "hypervisor-types": [
-    "hypervisor",
-    "hypervisor 类型"
+  "k8s-troubleshooting-cheatsheet": [
+    "k8s 排障",
+    "kubernetes 排障"
   ],
-  "pve-cluster": [
-    "pve 集群",
-    "corosync"
+  "k9s": [
+    "kubernetes ui"
   ],
-  "pve-storage": [
-    "pve 存储",
-    "pve storage"
+  "kafka": [
+    "消息队列",
+    "消息中间件"
   ],
-  "pve-network": [
-    "pve 网络",
-    "pve bridge"
+  "kafka-consumer-groups": [
+    "消费组",
+    "kafka lag"
   ],
-  "pve-backup": [
-    "pve 备份",
-    "vzdump"
+  "kafka-consumer-lag": [
+    "消费积压",
+    "lag"
   ],
-  "vmware-network": [
-    "vsphere 网络",
-    "标准交换机",
-    "分布式交换机"
+  "kafka-topics": [
+    "kafka"
   ],
-  "vmware-storage": [
-    "vmware 存储",
-    "datastore"
+  "keptn": [
+    "交付门禁"
   ],
-  "vmware-snapshot": [
-    "vmware 快照",
-    "snapshot"
+  "keychain": [
+    "security command",
+    "certificates"
   ],
-  "virt-install": [
-    "virt-install",
-    "kvm 安装"
+  "keycloak": [
+    "单点登录",
+    "sso"
+  ],
+  "kill": [
+    "终止进程",
+    "信号"
+  ],
+  "krew": [
+    "kubectl plugin"
+  ],
+  "kube-prometheus-stack": [
+    "kube-prometheus"
+  ],
+  "kubectl": [
+    "k8s",
+    "kubernetes",
+    "集群管理"
+  ],
+  "kubectx": [
+    "kubens",
+    "context switch"
+  ],
+  "kubeflow": [
+    "kubeflow",
+    "ml 平台"
+  ],
+  "kustomize": [
+    "k8s 配置管理",
+    "overlay"
+  ],
+  "kvm-qemu": [
+    "kvm",
+    "qemu",
+    "libvirt"
+  ],
+  "kyverno": [
+    "k8s 策略",
+    "policy"
+  ],
+  "lab-es-restore": [
+    "elasticsearch restore"
+  ],
+  "lab-kafka-restore": [
+    "kafka restore"
+  ],
+  "lab-postgres-pitr": [
+    "pitr",
+    "point in time recovery"
+  ],
+  "lab-regional-failure": [
+    "game day",
+    "regional failure"
+  ],
+  "lab-velero-restore": [
+    "velero restore",
+    "backup restore"
+  ],
+  "label-studio": [
+    "label studio",
+    "数据标注"
+  ],
+  "lakehouse-architecture": [
+    "lakehouse",
+    "湖仓",
+    "iceberg",
+    "hudi",
+    "delta"
+  ],
+  "langchain": [
+    "llm 框架",
+    "agent 框架",
+    "langchain",
+    "rag 框架"
+  ],
+  "langfuse": [
+    "langfuse",
+    "llm 可观测"
+  ],
+  "langgraph": [
+    "agent 编排",
+    "状态图",
+    "langgraph"
+  ],
+  "langsmith": [
+    "langsmith",
+    "llm 可观测"
+  ],
+  "language-selection": [
+    "语言选型",
+    "选语言"
+  ],
+  "launchctl": [
+    "macos 服务",
+    "launchd"
+  ],
+  "left-join": [
+    "左连接",
+    "left join"
   ],
   "libvirt-network": [
     "libvirt 网络",
@@ -1714,49 +1168,449 @@
     "libvirt 存储",
     "存储池"
   ],
+  "like-in-between": [
+    "like",
+    "模糊查询",
+    "between"
+  ],
+  "link-aggregation": [
+    "链路聚合",
+    "lacp",
+    "eth-trunk"
+  ],
+  "linux-long-tail-index": [
+    "长尾命令",
+    "冷门命令"
+  ],
+  "linux-permission-cheatsheet": [
+    "权限速查",
+    "chmod 速查"
+  ],
+  "llama-factory": [
+    "llama factory",
+    "微调"
+  ],
+  "llama-guard": [
+    "llama guard",
+    "内容安全"
+  ],
+  "llamaindex": [
+    "rag 框架",
+    "索引",
+    "llamaindex"
+  ],
+  "lldp": [
+    "lldp",
+    "邻居发现"
+  ],
+  "llm-as-judge": [
+    "llm 评审",
+    "llm as judge"
+  ],
+  "lm-eval": [
+    "lm eval",
+    "模型评估"
+  ],
+  "lmdeploy": [
+    "lmdeploy",
+    "推理"
+  ],
+  "locust": [
+    "locust",
+    "压测"
+  ],
+  "log": [
+    "统一日志",
+    "unified logging"
+  ],
+  "loki": [
+    "logql",
+    "日志聚合"
+  ],
+  "loki-logql": [
+    "LogQL",
+    "Loki 查询"
+  ],
+  "loki-query": [
+    "logql",
+    "loki"
+  ],
+  "ls": [
+    "list files",
+    "列出文件",
+    "目录列表"
+  ],
+  "lsof": [
+    "打开文件",
+    "端口占用"
+  ],
+  "macos-app-crash": [
+    "mac 应用崩溃"
+  ],
+  "macos-slow-boot": [
+    "mac 启动慢"
+  ],
+  "manage-bde": [
+    "bitlocker"
+  ],
+  "markdownlint": [
+    "markdown 检查"
+  ],
+  "mcp": [
+    "model context protocol",
+    "工具协议",
+    "mcp"
+  ],
+  "mcp-server": [
+    "mcp server",
+    "mcp 服务"
+  ],
+  "mdm": [
+    "mobile device management",
+    "dep",
+    "ade"
+  ],
+  "megacli": [
+    "raid",
+    "lsi"
+  ],
+  "megatron-lm": [
+    "megatron",
+    "大模型训练"
+  ],
+  "metrics-layer": [
+    "指标层",
+    "指标平台"
+  ],
+  "metrics-types": [
+    "指标类型",
+    "counter gauge histogram"
+  ],
+  "migration-index": [
+    "迁移教程",
+    "升级教程"
+  ],
+  "milvus-ops": [
+    "milvus 运维",
+    "向量库运维"
+  ],
+  "minio": [
+    "对象存储",
+    "s3"
+  ],
+  "minio-operator": [
+    "minio operator"
+  ],
+  "minio-server": [
+    "minio",
+    "对象存储"
+  ],
+  "mlflow": [
+    "mlflow",
+    "实验跟踪"
+  ],
+  "model-card": [
+    "模型卡",
+    "model card"
+  ],
+  "model-load-failed": [
+    "model load",
+    "safetensors",
+    "trust remote code",
+    "模型加载失败",
+    "load failed"
+  ],
+  "model-registry": [
+    "模型注册",
+    "model registry"
+  ],
+  "mongodb-connection-failed": [
+    "mongodb 连接失败"
+  ],
+  "mount": [
+    "挂载",
+    "文件系统挂载"
+  ],
+  "multimodal-rag": [
+    "多模态 rag",
+    "multimodal rag"
+  ],
+  "mysql": [
+    "关系数据库",
+    "mariadb"
+  ],
+  "mysql-deadlock": [
+    "死锁",
+    "1213"
+  ],
+  "nat": [
+    "地址转换",
+    "pat",
+    "nat"
+  ],
+  "nats-jetstream": [
+    "nats",
+    "jetstream"
+  ],
+  "nc": [
+    "netcat",
+    "端口测试"
+  ],
+  "nccl": [
+    "nccl",
+    "多卡通信"
+  ],
+  "nccl-hang": [
+    "nccl",
+    "collective hang",
+    "slow rank",
+    "nccl 卡死",
+    "nccl hang"
+  ],
+  "nccl-tests": [
+    "nccl 测试",
+    "nccl-tests"
+  ],
+  "netflow": [
+    "netflow",
+    "流量分析"
+  ],
+  "network-engineering-basics": [
+    "网络工程基础",
+    "网络入门"
+  ],
+  "network-ops-troubleshooting": [
+    "网络排障",
+    "分层排障"
+  ],
+  "network-troubleshooting-cheatsheet": [
+    "网络排障",
+    "tcp 排障"
+  ],
+  "networksetup": [
+    "mac网络设置"
+  ],
+  "nft": [
+    "nftables",
+    "防火墙"
+  ],
+  "nmap": [
+    "端口扫描",
+    "网络扫描"
+  ],
+  "no-space-left": [
+    "磁盘满",
+    "空间不足"
+  ],
+  "node-oom": [
+    "node 内存溢出",
+    "node oom"
+  ],
+  "nslookup": [
+    "dns 查询",
+    "域名解析"
+  ],
+  "ntp": [
+    "ntp",
+    "时间同步"
+  ],
+  "null-comparison": [
+    "null",
+    "空值",
+    "三值逻辑"
+  ],
+  "nvidia-mig": [
+    "mig",
+    "gpu 切分"
+  ],
+  "nvidia-smi": [
+    "gpu"
+  ],
+  "nvme": [
+    "ssd",
+    "nvme-cli"
+  ],
+  "observability": [
+    "opentelemetry",
+    "可观测"
+  ],
+  "observability-architecture": [
+    "可观测性架构"
+  ],
+  "observability-cost-model": [
+    "可观测性成本",
+    "成本优化"
+  ],
+  "observability-hub": [
+    "可观测性主题",
+    "监控体系"
+  ],
+  "observability-overview": [
+    "可观测性",
+    "observability 入门"
+  ],
+  "ollama": [
+    "llm",
+    "本地模型",
+    "llm 运行"
+  ],
+  "oom-killed": [
+    "oom",
+    "内存溢出",
+    "被杀"
+  ],
+  "openai-agents-sdk": [
+    "openai agents",
+    "agent sdk"
+  ],
+  "opensearch": [
+    "os"
+  ],
+  "openssl": [
+    "证书",
+    "tls",
+    "ssl"
+  ],
   "openstack": [
     "openstack",
     "私有云"
   ],
-  "zfs": [
-    "zfs",
-    "文件系统"
+  "openstack-cli": [
+    "openstack"
   ],
-  "vm-lifecycle": [
-    "虚拟机生命周期",
-    "vm 生命周期"
+  "opentelemetry-operator": [
+    "otel operator"
   ],
-  "vm-migration": [
-    "虚拟机迁移",
-    "vm 迁移"
+  "order-by-limit": [
+    "排序",
+    "分页",
+    "limit"
   ],
-  "vm-backup": [
-    "虚拟机备份",
-    "vm 备份"
+  "osi-model": [
+    "osi",
+    "七层模型"
   ],
-  "vm-performance": [
-    "虚拟机性能",
-    "vm 性能"
+  "ospf": [
+    "开放式最短路径优先",
+    "ospf",
+    "动态路由"
   ],
-  "vm-security": [
-    "虚拟机安全",
-    "vm 安全"
+  "otel-architecture": [
+    "OpenTelemetry 架构",
+    "OTel"
   ],
-  "snapshot-backup": [
-    "快照备份",
-    "snapshot"
+  "otel-collector": [
+    "opentelemetry collector",
+    "otel"
   ],
-  "virtual-disk": [
-    "虚拟磁盘",
-    "virtual disk"
+  "otel-sdk": [
+    "OTel SDK"
   ],
-  "virtual-network": [
-    "虚拟网络",
-    "virtual network"
+  "owasp-llm-top10": [
+    "owasp llm",
+    "llm 安全"
   ],
-  "cloud-init": [
-    "cloud-init",
-    "cloudinit"
+  "owasp-top10": [
+    "owasp",
+    "owasp top 10",
+    "web 安全"
+  ],
+  "pact": [
+    "契约测试",
+    "contract testing"
+  ],
+  "peft": [
+    "lora",
+    "peft",
+    "微调"
+  ],
+  "perf": [
+    "性能分析",
+    "性能采样"
+  ],
+  "php-502-bad-gateway": [
+    "php 502"
+  ],
+  "pip": [
+    "pip3"
+  ],
+  "pipeline-design": [
+    "dag",
+    "管道设计",
+    "数据工作流"
+  ],
+  "pkgutil": [
+    "pkg",
+    "软件包"
+  ],
+  "pkill": [
+    "按名称杀进程",
+    "批量终止"
+  ],
+  "playwright": [
+    "端到端",
+    "e2e",
+    "浏览器测试"
+  ],
+  "plutil": [
+    "plist"
+  ],
+  "pmset": [
+    "macos 电源",
+    "电源管理"
+  ],
+  "pod-pending": [
+    "pod 未调度",
+    "pending"
+  ],
+  "podman": [
+    "容器",
+    "docker 替代"
+  ],
+  "port-isolation": [
+    "端口隔离",
+    "port isolation"
+  ],
+  "port-security": [
+    "端口安全",
+    "port security"
+  ],
+  "postgres-connection-exhausted": [
+    "连接数满",
+    "too many connections"
+  ],
+  "postgresql": [
+    "postgres",
+    "pg",
+    "关系数据库"
+  ],
+  "postman-newman": [
+    "postman",
+    "newman",
+    "接口测试"
+  ],
+  "ppt-create": [
+    "powerpoint",
+    "演示文稿"
+  ],
+  "ppt-export-templates": [
+    "导出ppt",
+    "模板"
+  ],
+  "ppt-master-slides": [
+    "母版",
+    "幻灯片母版"
+  ],
+  "ppt-presenter-view": [
+    "演讲者视图"
+  ],
+  "ppt-shortcuts": [
+    "ppt 快捷键",
+    "powerpoint 快捷键"
+  ],
+  "ppt-transitions-animations": [
+    "动画",
+    "切换"
   ],
   "private-cloud-architecture": [
     "私有云架构",
@@ -1770,273 +1624,93 @@
     "私有云运维",
     "private cloud ops"
   ],
-  "virtualization-troubleshooting": [
-    "虚拟化排障",
-    "virtualization troubleshooting"
+  "privileged-access-management": [
+    "pam",
+    "privileged access management",
+    "特权访问管理"
   ],
-  "quantization": [
-    "量化",
-    "quantization",
-    "int8",
-    "fp8"
+  "profiling": [
+    "profiler",
+    "火焰图"
   ],
-  "vllm-tuning": [
-    "vllm 调优",
-    "推理调优"
+  "programming-hub": [
+    "编程语言",
+    "语言学习"
   ],
-  "speculative-decoding": [
-    "投机解码",
-    "speculative decoding"
+  "programming-learning-path": [
+    "编程语言学习路径",
+    "语言入门"
   ],
-  "reranker-tuning": [
-    "重排序调优",
-    "reranker 调优"
+  "prometheus": [
+    "promql",
+    "监控",
+    "metrics"
   ],
-  "embedding-models": [
-    "嵌入模型",
-    "embedding"
-  ],
-  "vector-db-selection": [
-    "向量数据库",
-    "vector database"
-  ],
-  "milvus-ops": [
-    "milvus 运维",
-    "向量库运维"
-  ],
-  "mcp-server": [
-    "mcp server",
-    "mcp 服务"
-  ],
-  "a2a": [
-    "a2a",
-    "agent 通信"
-  ],
-  "openai-agents-sdk": [
-    "openai agents",
-    "agent sdk"
-  ],
-  "llm-as-judge": [
-    "llm 评审",
-    "llm as judge"
-  ],
-  "ragas": [
-    "ragas",
-    "rag 评估"
-  ],
-  "deepeval": [
-    "deepeval",
-    "评估"
-  ],
-  "promptfoo": [
-    "promptfoo",
-    "提示测试"
-  ],
-  "garak": [
-    "garak",
-    "红队"
-  ],
-  "guardrails-ai": [
-    "guardrails",
-    "护栏"
-  ],
-  "llama-guard": [
-    "llama guard",
-    "内容安全"
+  "prometheus-operator": [
+    "prometheus operator"
   ],
   "prompt-injection": [
     "提示注入",
     "prompt injection"
   ],
-  "red-teaming": [
-    "红队",
-    "red teaming"
+  "promptfoo": [
+    "promptfoo",
+    "提示测试"
   ],
-  "owasp-llm-top10": [
-    "owasp llm",
-    "llm 安全"
+  "promql-basics": [
+    "PromQL",
+    "Prometheus 查询"
   ],
-  "cuda": [
-    "cuda",
-    "显卡计算"
+  "proxmox-ve": [
+    "pve",
+    "proxmox",
+    "proxmox ve"
   ],
-  "nccl": [
-    "nccl",
-    "多卡通信"
+  "ps": [
+    "process list",
+    "进程列表"
   ],
-  "nccl-tests": [
-    "nccl 测试",
-    "nccl-tests"
+  "psql": [
+    "postgres",
+    "pg"
   ],
-  "dcgm-exporter": [
-    "dcgm",
-    "gpu 监控"
+  "pulsar-cluster": [
+    "pulsar",
+    "消息队列"
   ],
-  "hami": [
-    "hami",
-    "gpu 共享"
+  "pulsar-connection-failed": [
+    "pulsar 连接失败"
   ],
-  "nvidia-mig": [
-    "mig",
-    "gpu 切分"
+  "pulumi": [
+    "iac",
+    "基础设施即代码"
   ],
-  "peft": [
-    "lora",
-    "peft",
-    "微调"
+  "pve-backup": [
+    "pve 备份",
+    "vzdump"
   ],
-  "trl": [
-    "trl",
-    "rlhf",
-    "dpo"
+  "pve-cli": [
+    "qm",
+    "pct",
+    "pve 命令",
+    "pvesm"
   ],
-  "unsloth": [
-    "unsloth",
-    "微调"
+  "pve-cluster": [
+    "pve 集群",
+    "corosync"
   ],
-  "axolotl": [
-    "axolotl",
-    "微调"
+  "pve-network": [
+    "pve 网络",
+    "pve bridge"
   ],
-  "llama-factory": [
-    "llama factory",
-    "微调"
+  "pve-storage": [
+    "pve 存储",
+    "pve storage"
   ],
-  "deepspeed": [
-    "deepspeed",
-    "分布式训练"
-  ],
-  "fsdp": [
-    "fsdp",
-    "分布式训练"
-  ],
-  "megatron-lm": [
-    "megatron",
-    "大模型训练"
-  ],
-  "torchrun": [
-    "torchrun",
-    "分布式训练"
-  ],
-  "ray-train": [
-    "ray train",
-    "分布式训练"
-  ],
-  "kubeflow": [
-    "kubeflow",
-    "ml 平台"
-  ],
-  "mlflow": [
-    "mlflow",
-    "实验跟踪"
-  ],
-  "wandb": [
-    "wandb",
-    "实验跟踪"
-  ],
-  "langfuse": [
-    "langfuse",
-    "llm 可观测"
-  ],
-  "langsmith": [
-    "langsmith",
-    "llm 可观测"
-  ],
-  "label-studio": [
-    "label studio",
-    "数据标注"
-  ],
-  "lm-eval": [
-    "lm eval",
-    "模型评估"
-  ],
-  "gguf": [
-    "gguf",
-    "量化格式"
-  ],
-  "fp8-inference": [
-    "fp8",
-    "推理量化"
-  ],
-  "triton-inference-server": [
-    "triton",
-    "推理服务"
-  ],
-  "tgi": [
-    "tgi",
-    "text generation inference"
-  ],
-  "lmdeploy": [
-    "lmdeploy",
-    "推理"
-  ],
-  "xinference": [
-    "xinference",
-    "推理"
-  ],
-  "huggingface-cli": [
-    "hf",
-    "huggingface"
-  ],
-  "whisper": [
-    "whisper",
-    "语音识别"
-  ],
-  "comfyui": [
-    "comfyui",
-    "图像生成"
-  ],
-  "docling": [
-    "docling",
-    "文档解析"
-  ],
-  "chunking": [
-    "分块",
-    "chunking"
-  ],
-  "query-rewriting": [
-    "查询改写",
-    "query rewriting"
-  ],
-  "hybrid-search": [
-    "混合检索",
-    "hybrid search"
-  ],
-  "multimodal-rag": [
-    "多模态 rag",
-    "multimodal rag"
-  ],
-  "agent-memory": [
-    "agent 记忆",
-    "记忆"
-  ],
-  "tool-calling": [
-    "工具调用",
-    "function calling"
-  ],
-  "computer-use": [
-    "computer use",
-    "电脑操作"
-  ],
-  "browser-agent": [
-    "浏览器 agent",
-    "browser agent"
-  ],
-  "human-in-the-loop": [
-    "人工介入",
-    "human in the loop"
-  ],
-  "bias-fairness": [
-    "偏见",
-    "公平性"
-  ],
-  "model-card": [
-    "模型卡",
-    "model card"
-  ],
-  "model-registry": [
-    "模型注册",
-    "model registry"
+  "pydantic-ai": [
+    "agent 框架",
+    "类型安全",
+    "pydantic ai"
   ],
   "pytest": [
     "单元测试",
@@ -2046,107 +1720,758 @@
     "fixture",
     "conftest"
   ],
-  "junit5": [
-    "junit",
-    "java 单元测试"
+  "python": [
+    "python3",
+    "py"
   ],
-  "coverage-py": [
-    "覆盖率",
-    "coverage"
+  "python-idioms": [
+    "pythonic",
+    "python 惯用法"
   ],
-  "postman-newman": [
-    "postman",
-    "newman",
-    "接口测试"
+  "python-import-error": [
+    "modulenotfound"
+  ],
+  "python-packaging": [
+    "pyproject",
+    "uv",
+    "poetry"
+  ],
+  "quantization": [
+    "量化",
+    "quantization",
+    "int8",
+    "fp8"
+  ],
+  "query-rewriting": [
+    "查询改写",
+    "query rewriting"
+  ],
+  "rabbitmqadmin": [
+    "rabbitmq 管理"
+  ],
+  "racadm": [
+    "idrac",
+    "dell"
+  ],
+  "rag-retrieval-quality-incident": [
+    "rag quality",
+    "retrieval",
+    "recall",
+    "rag 召回",
+    "召回质量"
+  ],
+  "ragas": [
+    "ragas",
+    "rag 评估"
+  ],
+  "ragflow": [
+    "rag 平台",
+    "知识库",
+    "ragflow",
+    "rag"
+  ],
+  "ray-scheduling": [
+    "ray",
+    "pending",
+    "gpu scheduling"
+  ],
+  "ray-train": [
+    "ray train",
+    "分布式训练"
+  ],
+  "red-teaming": [
+    "红队",
+    "red teaming"
+  ],
+  "redis-cli": [
+    "redis"
+  ],
+  "redis-memory-full": [
+    "redis oom",
+    "内存满"
+  ],
+  "reg": [
+    "注册表",
+    "registry"
+  ],
+  "reranker": [
+    "重排",
+    "rerank",
+    "重排序",
+    "reranker"
+  ],
+  "reranker-tuning": [
+    "重排序调优",
+    "reranker 调优"
   ],
   "rest-assured": [
     "rest assured",
     "java 接口测试"
   ],
-  "supertest": [
-    "supertest",
-    "node 接口测试"
+  "rg": [
+    "ripgrep",
+    "快速搜索"
   ],
-  "playwright": [
-    "端到端",
-    "e2e",
-    "浏览器测试"
+  "robocopy": [
+    "windows 复制",
+    "文件同步"
   ],
-  "cypress": [
-    "端到端",
-    "e2e"
+  "role-ai-infra-oncall": [
+    "ai 运维",
+    "推理运维"
+  ],
+  "role-backend-oncall": [
+    "后端 oncall",
+    "后端值班"
+  ],
+  "role-data-platform": [
+    "数据平台学习",
+    "数据平台运维"
+  ],
+  "role-sre-onboarding": [
+    "sre 入职",
+    "sre 学习"
+  ],
+  "route-policy": [
+    "路由策略",
+    "route policy"
+  ],
+  "rsync": [
+    "sync",
+    "文件同步",
+    "增量同步"
+  ],
+  "ruijie-rgos": [
+    "锐捷",
+    "rgos"
+  ],
+  "runbook-backup-restore-verification": [
+    "backup verification",
+    "restore drill"
+  ],
+  "runbook-dns-failover": [
+    "dns failover",
+    "nameserver migration"
+  ],
+  "runbook-kafka-broker-replace": [
+    "kafka broker",
+    "broker replacement"
+  ],
+  "runbook-redis-failover": [
+    "redis failover",
+    "sentinel",
+    "cluster failover"
+  ],
+  "rust-ownership": [
+    "borrow checker",
+    "所有权"
+  ],
+  "sample-database": [
+    "示例库",
+    "练习库",
+    "sql_tutorial"
+  ],
+  "scp": [
+    "sftp",
+    "远程复制",
+    "文件传输"
+  ],
+  "scutil": [
+    "mac dns"
+  ],
+  "security": [
+    "macos 钥匙串",
+    "keychain"
+  ],
+  "sed": [
+    "stream editor",
+    "文本替换",
+    "流编辑器"
+  ],
+  "select-basics": [
+    "select",
+    "查询",
+    "查数据"
   ],
   "selenium": [
     "selenium",
     "浏览器自动化"
   ],
-  "k6": [
-    "性能测试",
-    "压测",
-    "load test"
+  "sglang": [
+    "llm inference",
+    "推理服务",
+    "llm serving"
   ],
-  "jmeter": [
-    "jmeter",
-    "压测"
+  "shellcheck": [
+    "shell 检查"
   ],
-  "locust": [
-    "locust",
-    "压测"
+  "siem-logging": [
+    "siem",
+    "安全信息和事件管理",
+    "日志分析"
+  ],
+  "sli-slo-sla": [
+    "SLO",
+    "SLI",
+    "SLA",
+    "错误预算",
+    "error budget"
+  ],
+  "smartctl": [
+    "smart",
+    "硬盘健康"
+  ],
+  "smolagents": [
+    "agent 框架",
+    "轻量 agent",
+    "smolagents"
+  ],
+  "snapshot-backup": [
+    "快照备份",
+    "snapshot"
+  ],
+  "snmp": [
+    "snmp",
+    "简单网络管理协议"
+  ],
+  "soc-basics": [
+    "soc",
+    "security operations center",
+    "安全运营中心"
+  ],
+  "softwareupdate": [
+    "macos 更新",
+    "系统更新"
+  ],
+  "sonarqube": [
+    "sonar",
+    "代码质量"
+  ],
+  "spanning-tree-troubleshooting": [
+    "生成树排障",
+    "stp 排障"
+  ],
+  "spctl": [
+    "gatekeeper"
+  ],
+  "speculative-decoding": [
+    "投机解码",
+    "speculative decoding"
+  ],
+  "sql-advanced-joins": [
+    "多表连接",
+    "自连接"
+  ],
+  "sql-cheatsheet": [
+    "sql速查"
+  ],
+  "sql-data-modeling": [
+    "数据库设计",
+    "范式"
+  ],
+  "sql-dialect-differences": [
+    "mysql postgresql sqlite 差异",
+    "方言"
+  ],
+  "sql-import-export": [
+    "导入导出",
+    "csv"
+  ],
+  "sql-injection": [
+    "sql 注入",
+    "注入",
+    "参数化"
+  ],
+  "sql-practice-questions": [
+    "sql练习"
+  ],
+  "sql-query-optimization": [
+    "慢查询",
+    "sql优化"
+  ],
+  "sql-reporting-project": [
+    "sql报表",
+    "实战"
+  ],
+  "sql-syntax-and-order": [
+    "sql 语法",
+    "执行顺序"
+  ],
+  "sql-transaction-isolation": [
+    "事务隔离级别",
+    "死锁"
+  ],
+  "sql-window-practice": [
+    "窗口函数实战"
+  ],
+  "ss": [
+    "socket statistics",
+    "端口查看",
+    "netstat 替代"
+  ],
+  "ssh": [
+    "sshd",
+    "远程登录",
+    "安全 shell"
+  ],
+  "ssrf": [
+    "server-side request forgery",
+    "服务端请求伪造"
+  ],
+  "starrocks": [
+    "olap",
+    "分析数据库"
+  ],
+  "static-route": [
+    "静态路由",
+    "static route"
+  ],
+  "storcli": [
+    "raid",
+    "lsi"
+  ],
+  "stp": [
+    "stp",
+    "生成树",
+    "spanning tree"
+  ],
+  "strace": [
+    "系统调用跟踪",
+    "syscall trace"
+  ],
+  "streaming-architecture": [
+    "流处理",
+    "实时架构"
+  ],
+  "structured-logging": [
+    "结构化日志"
+  ],
+  "subquery": [
+    "子查询",
+    "subquery",
+    "exists"
+  ],
+  "sudo": [
+    "提权",
+    "超级用户"
+  ],
+  "supertest": [
+    "supertest",
+    "node 接口测试"
+  ],
+  "sysdiagnose": [
+    "诊断报告"
+  ],
+  "systemctl": [
+    "systemd",
+    "服务管理",
+    "systemd 服务"
+  ],
+  "systemd-cheatsheet": [
+    "systemd 速查",
+    "服务管理"
+  ],
+  "systemsetup": [
+    "mac系统设置"
+  ],
+  "table-relationships": [
+    "表关系",
+    "外键",
+    "主键"
+  ],
+  "tar": [
+    "压缩归档",
+    "打包"
+  ],
+  "tcpdump": [
+    "抓包",
+    "packet capture"
+  ],
+  "tekton": [
+    "ci/cd",
+    "pipeline"
+  ],
+  "temporal": [
+    "工作流引擎",
+    "持久化工作流"
+  ],
+  "tencent-cvm": [
+    "cvm",
+    "腾讯云"
+  ],
+  "tensorrt-llm": [
+    "推理加速",
+    "nvidia 推理",
+    "tensorrt llm"
+  ],
+  "terraform": [
+    "tofu",
+    "opentofu",
+    "iac",
+    "基础设施即代码"
+  ],
+  "test-data-management": [
+    "测试数据",
+    "测试 fixture"
   ],
   "testcontainers": [
     "testcontainers",
     "集成测试",
     "容器测试"
   ],
-  "pact": [
-    "契约测试",
-    "contract testing"
+  "tgi": [
+    "tgi",
+    "text generation inference"
   ],
-  "wiremock": [
-    "wiremock",
-    "mock server"
+  "three-pillars": [
+    "三大支柱",
+    "metrics logs traces"
   ],
-  "jacoco": [
-    "覆盖率",
-    "java 覆盖率"
+  "tls-cheatsheet": [
+    "tls 速查",
+    "证书速查"
   ],
-  "flaky-tests": [
-    "flaky",
-    "不稳定测试"
+  "tmutil": [
+    "time machine",
+    "macos 备份"
   ],
-  "ci-quality-gates": [
-    "质量门禁",
-    "ci 门禁"
+  "tool-calling": [
+    "工具调用",
+    "function calling"
   ],
-  "test-data-management": [
-    "测试数据",
-    "测试 fixture"
+  "top": [
+    "进程监控",
+    "系统负载"
   ],
-  "xss": [
-    "cross-site scripting",
-    "跨站脚本"
+  "torchrun": [
+    "torchrun",
+    "分布式训练"
   ],
-  "csrf": [
-    "cross-site request forgery",
-    "跨站请求伪造"
+  "trace-sampling": [
+    "追踪采样",
+    "采样率"
   ],
-  "ssrf": [
-    "server-side request forgery",
-    "服务端请求伪造"
+  "tracing-model": [
+    "分布式追踪",
+    "trace span"
+  ],
+  "training-loss-anomaly": [
+    "loss nan",
+    "loss spike",
+    "training divergence",
+    "loss 异常",
+    "训练 loss"
+  ],
+  "transactions": [
+    "事务",
+    "transaction",
+    "回滚"
+  ],
+  "trino-query-failed": [
+    "trino 查询失败"
+  ],
+  "triton-inference-server": [
+    "triton",
+    "推理服务"
+  ],
+  "trl": [
+    "trl",
+    "rlhf",
+    "dpo"
+  ],
+  "truenas": [
+    "nas",
+    "存储",
+    "truenas"
+  ],
+  "trunk": [
+    "trunk port",
+    "802.1q"
+  ],
+  "typescript-types": [
+    "typescript",
+    "ts"
+  ],
+  "union": [
+    "union",
+    "合并查询"
+  ],
+  "unsloth": [
+    "unsloth",
+    "微调"
+  ],
+  "update": [
+    "更新",
+    "update"
+  ],
+  "vault": [
+    "密钥管理",
+    "secret"
+  ],
+  "vba-basics": [
+    "vba",
+    "宏"
+  ],
+  "vba-error-handling": [
+    "vba 错误处理"
+  ],
+  "vba-loops": [
+    "vba 循环"
+  ],
+  "vba-range-cells": [
+    "range",
+    "单元格"
+  ],
+  "vector-data-pipeline": [
+    "向量管道",
+    "rag 数据管道"
+  ],
+  "vector-db-selection": [
+    "向量数据库",
+    "vector database"
+  ],
+  "velero": [
+    "k8s 备份",
+    "备份恢复"
+  ],
+  "vendor-command-compare": [
+    "厂商命令对照",
+    "cisco 华为 h3c"
+  ],
+  "version-managers": [
+    "pyenv",
+    "nvm",
+    "asdf",
+    "mise"
+  ],
+  "vespa": [
+    "向量检索",
+    "vespa"
+  ],
+  "virsh": [
+    "kvm",
+    "libvirt"
+  ],
+  "virt-install": [
+    "virt-install",
+    "kvm 安装"
+  ],
+  "virtual-disk": [
+    "虚拟磁盘",
+    "virtual disk"
+  ],
+  "virtual-network": [
+    "虚拟网络",
+    "virtual network"
+  ],
+  "virtualization-basics": [
+    "虚拟化入门",
+    "hypervisor 基础"
+  ],
+  "virtualization-troubleshooting": [
+    "虚拟化排障",
+    "virtualization troubleshooting"
+  ],
+  "vlan": [
+    "802.1q",
+    "虚拟局域网",
+    "vlan",
+    "trunk"
+  ],
+  "vllm": [
+    "llm inference",
+    "推理服务",
+    "llm serving"
+  ],
+  "vllm-oom": [
+    "vllm",
+    "kv cache",
+    "oom",
+    "vllm oom",
+    "显存不足"
+  ],
+  "vllm-tuning": [
+    "vllm 调优",
+    "推理调优"
+  ],
+  "vm-backup": [
+    "虚拟机备份",
+    "vm 备份"
+  ],
+  "vm-lifecycle": [
+    "虚拟机生命周期",
+    "vm 生命周期"
+  ],
+  "vm-migration": [
+    "虚拟机迁移",
+    "vm 迁移"
+  ],
+  "vm-performance": [
+    "虚拟机性能",
+    "vm 性能"
+  ],
+  "vm-security": [
+    "虚拟机安全",
+    "vm 安全"
+  ],
+  "vmstat": [
+    "内存统计",
+    "虚拟内存"
+  ],
+  "vmware-network": [
+    "vsphere 网络",
+    "标准交换机",
+    "分布式交换机"
+  ],
+  "vmware-snapshot": [
+    "vmware 快照",
+    "snapshot"
+  ],
+  "vmware-storage": [
+    "vmware 存储",
+    "datastore"
+  ],
+  "vmware-vsphere": [
+    "vsphere",
+    "vcenter",
+    "esxi",
+    "vmware"
+  ],
+  "vrf": [
+    "vrf",
+    "虚拟路由"
   ],
   "waf": [
     "web application firewall",
     "web应用防火墙"
   ],
-  "owasp-top10": [
-    "owasp",
-    "owasp top 10",
-    "web 安全"
+  "wandb": [
+    "wandb",
+    "实验跟踪"
   ],
-  "siem-logging": [
-    "siem",
-    "安全信息和事件管理",
-    "日志分析"
+  "warehouse-design": [
+    "数仓",
+    "数据仓库",
+    "分层建模"
+  ],
+  "wget": [
+    "下载文件",
+    "http 下载"
+  ],
+  "what-is-database": [
+    "数据库入门",
+    "关系型数据库"
+  ],
+  "where-basics": [
+    "where",
+    "筛选",
+    "条件查询"
+  ],
+  "whisper": [
+    "whisper",
+    "语音识别"
+  ],
+  "window-functions": [
+    "窗口函数",
+    "window function",
+    "排名"
+  ],
+  "windows-ad-login-failed": [
+    "ad 登录失败"
+  ],
+  "windows-bsod": [
+    "蓝屏",
+    "bsod"
+  ],
+  "winrm": [
+    "powershell remoting",
+    "wsman"
+  ],
+  "wiremock": [
+    "wiremock",
+    "mock server"
+  ],
+  "wireshark": [
+    "抓包",
+    "packet capture"
+  ],
+  "word-fields": [
+    "域",
+    "word 域"
+  ],
+  "word-forms": [
+    "窗体",
+    "表单"
+  ],
+  "word-headers-footers": [
+    "页眉页脚"
+  ],
+  "word-mail-merge": [
+    "邮件合并"
+  ],
+  "word-shortcuts": [
+    "word 快捷键"
+  ],
+  "word-styles": [
+    "样式",
+    "word 样式"
+  ],
+  "word-tables": [
+    "word表格"
+  ],
+  "word-toc": [
+    "目录",
+    "word 目录"
+  ],
+  "word-track-changes": [
+    "修订",
+    "track changes"
+  ],
+  "wsl": [
+    "windows linux 子系统",
+    "linux on windows"
+  ],
+  "wsl-docker": [
+    "wsl docker"
+  ],
+  "wsl-gpu": [
+    "wsl cuda",
+    "wsl gpu"
+  ],
+  "wsl-network": [
+    "wsl 网络"
+  ],
+  "wsl-systemd": [
+    "wsl systemd"
+  ],
+  "x509-unknown-authority": [
+    "x509",
+    "证书不受信任",
+    "ca 未知"
+  ],
+  "xargs": [
+    "批量参数",
+    "管道参数"
+  ],
+  "xcode-select": [
+    "xcode",
+    "开发工具"
+  ],
+  "xinference": [
+    "xinference",
+    "推理"
+  ],
+  "xss": [
+    "cross-site scripting",
+    "跨站脚本"
+  ],
+  "xxl-job": [
+    "xxl-job",
+    "任务调度"
+  ],
+  "yq": [
+    "yaml 查询",
+    "yaml 处理"
   ],
   "zero-trust-identity": [
     "零信任",
@@ -2158,261 +2483,12 @@
     "零信任网络",
     "微隔离"
   ],
-  "china-mlps": [
-    "等保",
-    "等保2.0",
-    "网络安全等级保护",
-    "mlps"
+  "zfs": [
+    "zfs",
+    "文件系统"
   ],
-  "cloud-iam": [
-    "iam",
-    "identity and access management",
-    "身份与访问管理"
-  ],
-  "cloud-key-management": [
-    "kms",
-    "key management service",
-    "密钥管理"
-  ],
-  "ids-ips": [
-    "ids",
-    "ips",
-    "入侵检测",
-    "入侵防御"
-  ],
-  "soc-basics": [
-    "soc",
-    "security operations center",
-    "安全运营中心"
-  ],
-  "image-supply-chain": [
-    "sbom",
-    "software bill of materials",
-    "软件物料清单"
-  ],
-  "privileged-access-management": [
-    "pam",
-    "privileged access management",
-    "特权访问管理"
-  ],
-  "cloud-vpc-design": [
-    "vpc",
-    "vnet",
-    "子网",
-    "路由表"
-  ],
-  "cloud-object-storage": [
-    "s3",
-    "oss",
-    "cos",
-    "obs",
-    "对象存储"
-  ],
-  "cloud-managed-kubernetes": [
-    "eks",
-    "aks",
-    "gke",
-    "ack",
-    "tke",
-    "cce",
-    "托管k8s"
-  ],
-  "cloud-managed-k8s-ops": [
-    "托管kubernetes运维",
-    "eks运维"
-  ],
-  "cloud-cost-visibility": [
-    "finops",
-    "云成本",
-    "账单"
-  ],
-  "cloud-migration-assessment": [
-    "上云",
-    "迁移评估",
-    "6r"
-  ],
-  "cloud-iam-design": [
-    "iam",
-    "云身份",
-    "角色"
-  ],
-  "cloud-disaster-recovery": [
-    "灾备",
-    "rto",
-    "rpo"
-  ],
-  "cloud-landing-zone": [
-    "landing zone",
-    "账号工厂"
-  ],
-  "cloud-security-groups": [
-    "安全组",
-    "nacl",
-    "nsg"
-  ],
-  "cloud-dns": [
-    "route53",
-    "云解析",
-    "dnspod"
-  ],
-  "cloud-kubernetes-cost": [
-    "kubecost",
-    "opencost",
-    "k8s成本"
-  ],
-  "cloud-well-architected": [
-    "well-architected",
-    "云架构评审"
-  ],
-  "cdc-ingestion": [
-    "cdc",
-    "debezium",
-    "变更数据捕获"
-  ],
-  "pipeline-design": [
-    "dag",
-    "管道设计",
-    "数据工作流"
-  ],
-  "dbt-fundamentals": [
-    "dbt",
-    "数据转换"
-  ],
-  "warehouse-design": [
-    "数仓",
-    "数据仓库",
-    "分层建模"
-  ],
-  "lakehouse-architecture": [
-    "lakehouse",
-    "湖仓",
-    "iceberg",
-    "hudi",
-    "delta"
-  ],
-  "data-quality-dimensions": [
-    "数据质量",
-    "质量维度"
-  ],
-  "data-catalog": [
-    "datahub",
-    "数据目录",
-    "元数据"
-  ],
-  "data-lineage": [
-    "血缘",
-    "lineage"
-  ],
-  "feature-store": [
-    "特征平台",
-    "feature store"
-  ],
-  "vector-data-pipeline": [
-    "向量管道",
-    "rag 数据管道"
-  ],
-  "streaming-architecture": [
-    "流处理",
-    "实时架构"
-  ],
-  "exactly-once": [
-    "精确一次",
-    "exactly once"
-  ],
-  "data-contracts": [
-    "数据契约",
-    "sla"
-  ],
-  "data-platform-sre": [
-    "数据平台sre",
-    "数据运维"
-  ],
-  "metrics-layer": [
-    "指标层",
-    "指标平台"
-  ],
-  "data-engineering-hub": [
-    "数据工程",
-    "数据平台"
-  ],
-  "data-engineering-learning-path": [
-    "数据工程学习路径",
-    "数据工程入门"
-  ],
-  "python-idioms": [
-    "pythonic",
-    "python 惯用法"
-  ],
-  "python-packaging": [
-    "pyproject",
-    "uv",
-    "poetry"
-  ],
-  "go-concurrency": [
-    "goroutine",
-    "channel",
-    "context"
-  ],
-  "java-jdk": [
-    "openjdk",
-    "jdk"
-  ],
-  "jvm-memory-gc": [
-    "gc",
-    "g1",
-    "zgc"
-  ],
-  "typescript-types": [
-    "typescript",
-    "ts"
-  ],
-  "rust-ownership": [
-    "borrow checker",
-    "所有权"
-  ],
-  "c-compilation": [
-    "gcc",
-    "编译链接"
-  ],
-  "cmake-build": [
-    "cmake"
-  ],
-  "bash-robust-script": [
-    "bash",
-    "shell 脚本"
-  ],
-  "version-managers": [
-    "pyenv",
-    "nvm",
-    "asdf",
-    "mise"
-  ],
-  "dependency-management": [
-    "lockfile",
-    "semver"
-  ],
-  "benchmarking": [
-    "benchmark",
-    "基准测试"
-  ],
-  "profiling": [
-    "profiler",
-    "火焰图"
-  ],
-  "observability": [
-    "opentelemetry",
-    "可观测"
-  ],
-  "language-selection": [
-    "语言选型",
-    "选语言"
-  ],
-  "programming-hub": [
-    "编程语言",
-    "语言学习"
-  ],
-  "programming-learning-path": [
-    "编程语言学习路径",
-    "语言入门"
+  "zfs-storage": [
+    "zfs",
+    "存储池"
   ]
 }

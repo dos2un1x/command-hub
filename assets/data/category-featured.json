@@ -823,5 +823,55 @@
     "benchmarking",
     "profiling",
     "concurrency-safety"
+  ],
+  "observability/fundamentals": [
+    "observability-overview",
+    "three-pillars",
+    "sli-slo-sla"
+  ],
+  "observability/metrics": [
+    "metrics-types",
+    "promql-basics",
+    "prometheus-architecture"
+  ],
+  "observability/logs": [
+    "structured-logging",
+    "log-pipeline",
+    "loki-logql"
+  ],
+  "observability/tracing": [
+    "tracing-model",
+    "context-propagation",
+    "jaeger-tempo"
+  ],
+  "observability/otel": [
+    "otel-architecture",
+    "otel-collector",
+    "otel-semantic-conventions"
+  ],
+  "observability/alerting": [
+    "alert-design",
+    "slo-burn-rate",
+    "alertmanager-routing"
+  ],
+  "observability/dashboards": [
+    "dashboard-design",
+    "red-use-method",
+    "grafana-basics"
+  ],
+  "observability/platform": [
+    "observability-architecture",
+    "storage-backends",
+    "observability-cost"
+  ],
+  "observability/incident": [
+    "incident-lifecycle",
+    "observability-during-incident",
+    "postmortem"
+  ],
+  "observability/applications": [
+    "frontend-rum",
+    "kubernetes-observability",
+    "ai-llm-observability"
   ]
 }

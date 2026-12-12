@@ -25,7 +25,7 @@ const args = process.argv.slice(2);
 const json = args.includes('--json');
 const strict = args.includes('--strict');
 const scanAll = args.includes('--all');
-const DEFAULT_BRANCHES = new Set(['ai', 'k8s', 'middleware', 'security', 'cloud', 'data', 'lang']);
+const DEFAULT_BRANCHES = new Set(['ai', 'k8s', 'middleware', 'security', 'cloud', 'data', 'lang', 'observability']);
 const maxArg = args.find((a) => a.startsWith('--max-age='));
 const maxAgeDays = maxArg ? Number(maxArg.split('=')[1]) : FRESHNESS_MAX_AGE_DAYS;
 
