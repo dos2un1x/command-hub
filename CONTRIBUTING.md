@@ -198,9 +198,9 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 
 页面可以在分支间迁移，更新 `categories.json` 与站内链接即可。
 
-## 新增页面必须归类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL / 测试与质量)
+## 新增页面必须归类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 数据工程 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL / 测试与质量)
 
-十七个分支都已接入二级分类,页面必须在对应文件里归类:
+十八个分支都已接入二级分类,页面必须在对应文件里归类:
 
 - `command/linux/categories.json`:17 个分类、874 条
 - `command/windows/categories.json`:6 个分类、103 条
@@ -210,9 +210,10 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 - `command/troubleshoot/categories.json`:10 个分类、182 条
 - `command/security/categories.json`:10 个分类、80 条
 - `command/cloud/categories.json`:10 个分类、80 条
+- `command/data/categories.json`:10 个分类、80 条
 - `command/network/categories.json`:6 个分类、36 条
 - `command/virtualization/categories.json`:6 个分类、36 条
-- `command/guide/categories.json`:13 个分类、221 条
+- `command/guide/categories.json`:13 个分类、224 条
 - `command/middleware/categories.json`:11 个分类、81 条
 - `command/tutorial/categories.json`:3 个分类、102 条
 - `command/ai/categories.json`:7 个分类、146 条

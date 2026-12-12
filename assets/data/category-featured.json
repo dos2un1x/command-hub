@@ -723,5 +723,55 @@
     "cloud-migration-assessment",
     "cloud-database-cutover",
     "cloud-dr-drills"
+  ],
+  "data/fundamentals": [
+    "data-engineering-overview",
+    "data-architecture",
+    "data-modeling"
+  ],
+  "data/ingestion": [
+    "batch-ingestion",
+    "cdc-ingestion",
+    "streaming-ingestion"
+  ],
+  "data/orchestration": [
+    "pipeline-design",
+    "airflow-patterns",
+    "dbt-orchestration"
+  ],
+  "data/transformation": [
+    "dbt-fundamentals",
+    "spark-transformations",
+    "flink-transformations"
+  ],
+  "data/warehouse": [
+    "warehouse-design",
+    "lakehouse-architecture",
+    "table-formats"
+  ],
+  "data/streaming": [
+    "streaming-architecture",
+    "kafka-streams",
+    "flink-streaming"
+  ],
+  "data/quality": [
+    "data-quality-dimensions",
+    "dbt-tests",
+    "data-observability"
+  ],
+  "data/governance": [
+    "data-catalog",
+    "data-lineage",
+    "data-access-control"
+  ],
+  "data/platform": [
+    "data-platform-architecture",
+    "spark-on-k8s",
+    "data-platform-monitoring"
+  ],
+  "data/applications": [
+    "metrics-layer",
+    "feature-store",
+    "vector-data-pipeline"
   ]
 }

@@ -2263,5 +2263,80 @@
   "cloud-well-architected": [
     "well-architected",
     "云架构评审"
+  ],
+  "cdc-ingestion": [
+    "cdc",
+    "debezium",
+    "变更数据捕获"
+  ],
+  "pipeline-design": [
+    "dag",
+    "管道设计",
+    "数据工作流"
+  ],
+  "dbt-fundamentals": [
+    "dbt",
+    "数据转换"
+  ],
+  "warehouse-design": [
+    "数仓",
+    "数据仓库",
+    "分层建模"
+  ],
+  "lakehouse-architecture": [
+    "lakehouse",
+    "湖仓",
+    "iceberg",
+    "hudi",
+    "delta"
+  ],
+  "data-quality-dimensions": [
+    "数据质量",
+    "质量维度"
+  ],
+  "data-catalog": [
+    "datahub",
+    "数据目录",
+    "元数据"
+  ],
+  "data-lineage": [
+    "血缘",
+    "lineage"
+  ],
+  "feature-store": [
+    "特征平台",
+    "feature store"
+  ],
+  "vector-data-pipeline": [
+    "向量管道",
+    "rag 数据管道"
+  ],
+  "streaming-architecture": [
+    "流处理",
+    "实时架构"
+  ],
+  "exactly-once": [
+    "精确一次",
+    "exactly once"
+  ],
+  "data-contracts": [
+    "数据契约",
+    "sla"
+  ],
+  "data-platform-sre": [
+    "数据平台sre",
+    "数据运维"
+  ],
+  "metrics-layer": [
+    "指标层",
+    "指标平台"
+  ],
+  "data-engineering-hub": [
+    "数据工程",
+    "数据平台"
+  ],
+  "data-engineering-learning-path": [
+    "数据工程学习路径",
+    "数据工程入门"
   ]
 }
