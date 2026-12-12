@@ -51,6 +51,11 @@ test('analyzePage:三级标题的易错点与相关条目也算覆盖', () => {
   assert.equal(analyzed.hasRelated, true);
 });
 
+test('analyzePage:常见错误与常见反模式也算误区覆盖', () => {
+  assert.equal(analyzePage(completePage.replace('## 易错点与排错', '## 常见错误')).hasPitfalls, true);
+  assert.equal(analyzePage(completePage.replace('## 易错点与排错', '## 常见反模式')).hasPitfalls, true);
+});
+
 test('analyzePage:缺少章节和空自测都算未覆盖', () => {
   const page = analyzePage('demo\n===\n描述\n## 补充说明\n\n## 读完自测\n');
   assert.equal(page.hasQuiz, false);

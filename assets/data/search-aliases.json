@@ -2121,5 +2121,78 @@
   "test-data-management": [
     "测试数据",
     "测试 fixture"
+  ],
+  "xss": [
+    "cross-site scripting",
+    "跨站脚本"
+  ],
+  "csrf": [
+    "cross-site request forgery",
+    "跨站请求伪造"
+  ],
+  "ssrf": [
+    "server-side request forgery",
+    "服务端请求伪造"
+  ],
+  "waf": [
+    "web application firewall",
+    "web应用防火墙"
+  ],
+  "owasp-top10": [
+    "owasp",
+    "owasp top 10",
+    "web 安全"
+  ],
+  "siem-logging": [
+    "siem",
+    "安全信息和事件管理",
+    "日志分析"
+  ],
+  "zero-trust-identity": [
+    "零信任",
+    "zero trust",
+    "ztna",
+    "持续验证"
+  ],
+  "zero-trust-network": [
+    "零信任网络",
+    "微隔离"
+  ],
+  "china-mlps": [
+    "等保",
+    "等保2.0",
+    "网络安全等级保护",
+    "mlps"
+  ],
+  "cloud-iam": [
+    "iam",
+    "identity and access management",
+    "身份与访问管理"
+  ],
+  "cloud-key-management": [
+    "kms",
+    "key management service",
+    "密钥管理"
+  ],
+  "ids-ips": [
+    "ids",
+    "ips",
+    "入侵检测",
+    "入侵防御"
+  ],
+  "soc-basics": [
+    "soc",
+    "security operations center",
+    "安全运营中心"
+  ],
+  "image-supply-chain": [
+    "sbom",
+    "software bill of materials",
+    "软件物料清单"
+  ],
+  "privileged-access-management": [
+    "pam",
+    "privileged access management",
+    "特权访问管理"
   ]
 }

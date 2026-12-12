@@ -623,5 +623,55 @@
     "ci-quality-gates",
     "flaky-tests",
     "jacoco"
+  ],
+  "security/basics": [
+    "security-principles",
+    "threat-modeling",
+    "security-architecture"
+  ],
+  "security/identity": [
+    "authentication-authorization",
+    "oauth2-oidc",
+    "privileged-access-management"
+  ],
+  "security/host": [
+    "linux-hardening",
+    "selinux-apparmor",
+    "windows-hardening"
+  ],
+  "security/network-security": [
+    "firewall-architecture",
+    "tls-security",
+    "zero-trust-network"
+  ],
+  "security/web-security": [
+    "owasp-top10",
+    "sql-injection",
+    "xss"
+  ],
+  "security/container-security": [
+    "image-supply-chain",
+    "k8s-rbac-hardening",
+    "container-runtime-security"
+  ],
+  "security/cloud-data": [
+    "cloud-iam",
+    "secrets-management",
+    "backup-security"
+  ],
+  "security/operations": [
+    "incident-response",
+    "detection-engineering",
+    "soc-basics"
+  ],
+  "security/offensive": [
+    "pentest-methodology",
+    "vulnerability-scanning",
+    "red-team-lab"
+  ],
+  "security/governance": [
+    "secure-sdlc",
+    "china-mlps",
+    "iso27001"
   ]
 }
