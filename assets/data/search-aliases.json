@@ -2194,5 +2194,74 @@
     "pam",
     "privileged access management",
     "特权访问管理"
+  ],
+  "cloud-vpc-design": [
+    "vpc",
+    "vnet",
+    "子网",
+    "路由表"
+  ],
+  "cloud-object-storage": [
+    "s3",
+    "oss",
+    "cos",
+    "obs",
+    "对象存储"
+  ],
+  "cloud-managed-kubernetes": [
+    "eks",
+    "aks",
+    "gke",
+    "ack",
+    "tke",
+    "cce",
+    "托管k8s"
+  ],
+  "cloud-managed-k8s-ops": [
+    "托管kubernetes运维",
+    "eks运维"
+  ],
+  "cloud-cost-visibility": [
+    "finops",
+    "云成本",
+    "账单"
+  ],
+  "cloud-migration-assessment": [
+    "上云",
+    "迁移评估",
+    "6r"
+  ],
+  "cloud-iam-design": [
+    "iam",
+    "云身份",
+    "角色"
+  ],
+  "cloud-disaster-recovery": [
+    "灾备",
+    "rto",
+    "rpo"
+  ],
+  "cloud-landing-zone": [
+    "landing zone",
+    "账号工厂"
+  ],
+  "cloud-security-groups": [
+    "安全组",
+    "nacl",
+    "nsg"
+  ],
+  "cloud-dns": [
+    "route53",
+    "云解析",
+    "dnspod"
+  ],
+  "cloud-kubernetes-cost": [
+    "kubecost",
+    "opencost",
+    "k8s成本"
+  ],
+  "cloud-well-architected": [
+    "well-architected",
+    "云架构评审"
   ]
 }

@@ -673,5 +673,55 @@
     "secure-sdlc",
     "china-mlps",
     "iso27001"
+  ],
+  "cloud/fundamentals": [
+    "cloud-well-architected",
+    "cloud-landing-zone",
+    "cloud-high-availability"
+  ],
+  "cloud/compute": [
+    "cloud-vm-selection",
+    "cloud-managed-kubernetes",
+    "cloud-serverless-functions"
+  ],
+  "cloud/storage": [
+    "cloud-object-storage",
+    "cloud-block-storage",
+    "cloud-storage-lifecycle"
+  ],
+  "cloud/network": [
+    "cloud-vpc-design",
+    "cloud-security-groups",
+    "cloud-load-balancing"
+  ],
+  "cloud/identity": [
+    "cloud-iam-design",
+    "cloud-identity-federation",
+    "cloud-audit-logging"
+  ],
+  "cloud/data": [
+    "cloud-managed-database",
+    "cloud-data-warehouse",
+    "cloud-data-lake"
+  ],
+  "cloud/cloud-native": [
+    "cloud-managed-k8s-ops",
+    "cloud-serverless-containers",
+    "cloud-gitops"
+  ],
+  "cloud/operations": [
+    "cloud-monitoring",
+    "cloud-logging",
+    "cloud-incident-response"
+  ],
+  "cloud/finops": [
+    "cloud-cost-visibility",
+    "cloud-rightsizing",
+    "cloud-kubernetes-cost"
+  ],
+  "cloud/migration": [
+    "cloud-migration-assessment",
+    "cloud-database-cutover",
+    "cloud-dr-drills"
   ]
 }
