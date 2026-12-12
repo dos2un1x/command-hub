@@ -773,5 +773,55 @@
     "metrics-layer",
     "feature-store",
     "vector-data-pipeline"
+  ],
+  "lang/fundamentals": [
+    "language-landscape",
+    "type-systems",
+    "language-selection"
+  ],
+  "lang/python": [
+    "python-idioms",
+    "python-packaging",
+    "python-async"
+  ],
+  "lang/go": [
+    "go-modules",
+    "go-concurrency",
+    "go-testing"
+  ],
+  "lang/java": [
+    "java-jdk",
+    "java-concurrency",
+    "jvm-memory-gc"
+  ],
+  "lang/js-ts": [
+    "js-event-loop",
+    "typescript-types",
+    "node-runtime"
+  ],
+  "lang/rust": [
+    "rust-ownership",
+    "rust-traits",
+    "rust-cargo"
+  ],
+  "lang/c-cpp": [
+    "c-compilation",
+    "cpp-modern",
+    "cmake-build"
+  ],
+  "lang/scripting": [
+    "bash-robust-script",
+    "bash-text-processing",
+    "bash-testing"
+  ],
+  "lang/toolchain": [
+    "version-managers",
+    "dependency-management",
+    "lint-format"
+  ],
+  "lang/runtime": [
+    "benchmarking",
+    "profiling",
+    "concurrency-safety"
   ]
 }

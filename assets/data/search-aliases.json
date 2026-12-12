@@ -2338,5 +2338,81 @@
   "data-engineering-learning-path": [
     "数据工程学习路径",
     "数据工程入门"
+  ],
+  "python-idioms": [
+    "pythonic",
+    "python 惯用法"
+  ],
+  "python-packaging": [
+    "pyproject",
+    "uv",
+    "poetry"
+  ],
+  "go-concurrency": [
+    "goroutine",
+    "channel",
+    "context"
+  ],
+  "java-jdk": [
+    "openjdk",
+    "jdk"
+  ],
+  "jvm-memory-gc": [
+    "gc",
+    "g1",
+    "zgc"
+  ],
+  "typescript-types": [
+    "typescript",
+    "ts"
+  ],
+  "rust-ownership": [
+    "borrow checker",
+    "所有权"
+  ],
+  "c-compilation": [
+    "gcc",
+    "编译链接"
+  ],
+  "cmake-build": [
+    "cmake"
+  ],
+  "bash-robust-script": [
+    "bash",
+    "shell 脚本"
+  ],
+  "version-managers": [
+    "pyenv",
+    "nvm",
+    "asdf",
+    "mise"
+  ],
+  "dependency-management": [
+    "lockfile",
+    "semver"
+  ],
+  "benchmarking": [
+    "benchmark",
+    "基准测试"
+  ],
+  "profiling": [
+    "profiler",
+    "火焰图"
+  ],
+  "observability": [
+    "opentelemetry",
+    "可观测"
+  ],
+  "language-selection": [
+    "语言选型",
+    "选语言"
+  ],
+  "programming-hub": [
+    "编程语言",
+    "语言学习"
+  ],
+  "programming-learning-path": [
+    "编程语言学习路径",
+    "语言入门"
   ]
 }
