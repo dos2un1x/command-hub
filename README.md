@@ -1,6 +1,8 @@
 # 命令速查栈(多分支)
 
-Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL / 测试与质量 多分支速查栈。支持多分支切换,新增分支不需要改代码。
+Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 数据工程 / 编程语言 / 可观测性 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL / 测试与质量 二十分支速查栈。支持多分支切换,新增分支不需要改代码。
+
+当前版本:`v4.0.0`([Release Notes](https://github.com/dos2un1x/command-hub/releases/tag/v4.0.0))。全站 20 个分支、175 个分类、2,779 个内容页。
 
 ## 快速开始
 
