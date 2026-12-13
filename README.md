@@ -81,10 +81,10 @@ public/  public.zip        发布暂存与打包产物(gitignore,由 npm run pac
 
 站点在“查”之外提供一条“学”的路径,相关页面集中在指南分支的“学习路径”类目:
 
-- `/guide/learning-paths.html`:总入口,列出 21 条领域路径、4 条岗位路径、19 个心智模型和 47 个故障演练,并给出六周推进建议;技术选型从 `technology-selection-map` 的七条决策树进入。
+- `/guide/learning-paths.html`:总入口,列出 21 条学习路径、4 条岗位路径、19 个心智模型和 47 个故障演练,并给出六周推进建议;技术选型从 `technology-selection-map` 的七条决策树进入。
 - 学习路径:多数领域 4 个阶段,SQL 与虚拟化路径为 5 个阶段,每阶段含阅读顺序(通常 7–13 个真实站内链接)、动手任务和过关标准,如 `linux-learning-path`、`k8s-learning-path`;另有可观测性、数据库、网络三条跨域路径。
 - 心智模型:每个领域一页,只讲 5–7 个核心概念和它们的关系,如 `linux-mental-model`、`observability-mental-model`。
-- 故障演练:教程分支 `lab` 类目的 35 页(12 个基础、10 个进阶、13 个变更/恢复),在 kind、Docker Compose 或临时目录里注入故障,按“观察 → 判断 → 修复 → 复盘”练习,不碰生产;其中 13 个变更/恢复演练覆盖 K8s 升级、证书轮换、数据库切换、etcd 快照恢复、区域故障、Redis 切换、Kafka broker 替换、备份恢复验证、Velero 恢复、PostgreSQL PITR、Kafka 恢复、Elasticsearch 恢复和 DNS 提供商切换;`lab-learning-path` 给出四周基础计划和进阶插入方式;各 Lab 的实际执行程度、验证限制和下一批计划见 [LAB-SMOKE-STATUS.md](LAB-SMOKE-STATUS.md)。
+- 故障演练:教程分支 `lab` 类目的 47 页(12 个基础、10 个进阶、13 个变更/恢复,以及 12 个安全/云平台专项),在 kind、Docker Compose 或临时目录里注入故障,按“观察 → 判断 → 修复 → 复盘”练习,不碰生产;其中 13 个变更/恢复演练覆盖 K8s 升级、证书轮换、数据库切换、etcd 快照恢复、区域故障、Redis 切换、Kafka broker 替换、备份恢复验证、Velero 恢复、PostgreSQL PITR、Kafka 恢复、Elasticsearch 恢复和 DNS 提供商切换;安全/云平台专项覆盖安全检测、Web 靶场、K8s 安全、mTLS、SIEM 管道、事件响应、云 VPC、对象存储、托管 K8s、Serverless、云成本与云迁移;`lab-learning-path` 给出四周基础计划和进阶插入方式;各 Lab 的实际执行程度、验证限制和下一批计划见 [LAB-SMOKE-STATUS.md](LAB-SMOKE-STATUS.md)。
 - 故障复盘:排障分支的 15 篇匿名化合成案例(如 `incident-dns-ndots`、`incident-etcd-quorum`),按“现象 → 时间线 → 影响面 → 误导线索 → 根因 → 修复 → 预防”展开,用于练习从错误线索中收敛。
 - 恢复 Runbook:指南分支的 `runbook-etcd-restore`、`runbook-velero-restore`、`runbook-postgres-pitr`、`runbook-kafka-restore`、`runbook-es-restore`、`runbook-k8s-upgrade`、`runbook-cert-rotation`、`runbook-db-failover`、`runbook-redis-failover`、`runbook-kafka-broker-replace`、`runbook-dns-failover`、`runbook-backup-restore-verification`,按“前置检查 → 恢复步骤 → 验证 → 失败回滚”组织;新增页面均从事故响应手册、排障学习路径和灾难恢复页手工入链,其中升级、证书、切换、etcd 恢复和区域综合演练有对应的 `lab-*` 演练页。
 - 平台生命周期:`platform-lifecycle-matrix` 汇总操作系统、Kubernetes 与 DevOps 工具的支持窗口和升级节点;`version-eol-matrix` 继续维护 K8s/AI/中间件的版本与 EOL。
@@ -356,7 +356,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 标题与描述的文本处理在 `scripts/lib/seo.mjs`,页面级参数在 `scripts/build.mjs` 的渲染段集中生成,不再使用模板拼接。
 `list.html`、`snake.html`、`tetris.html`、`404.html` 均为 `noindex,follow`。
 
-当前构建规模:2,982 个 HTML、2,779 个内容页、sitemap 2,977 条、站内链接 143,665 条(校验零 404)。
+当前构建规模:2,982 个 HTML、2,779 个内容页、sitemap 2,977 条、站内链接 143,668 条(校验零 404)。
 
 ## 二级分类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 数据工程 / 编程语言 / 可观测性 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / Office / SQL / 测试与质量)
 
@@ -583,7 +583,7 @@ npm run test:visits-api      # SQLite + MySQL 5.7 两套 Docker 集成测试
 | 可观测性 | 80 | 10 个分类：可观测性基础、指标与 Prometheus、日志、链路追踪、OpenTelemetry、告警与 SLO、Dashboard、平台与成本、事故响应、应用与 AI 可观测性；配套 `observability-hub`，复用现有可观测性学习路径 |
 | 网络工程 | 36 | VLAN/Trunk、链路聚合、STP、端口安全、DHCP Snooping、ARP Inspection、静态路由、OSPF、BGP、路由策略、VRF、BFD、ACL、NAT、安全区域、IPsec VPN、AAA、Cisco/华为/H3C/Juniper/锐捷命令对照,以及 Wireshark/NetFlow/SNMP/NTP/配置备份与分层排障 |
 | 虚拟化与私有云 | 36 | Hypervisor、虚拟机生命周期、虚拟网络/磁盘/快照、Proxmox VE、VMware vSphere、KVM/libvirt、OpenStack、Ceph、TrueNAS、ZFS,以及迁移、备份、性能、安全和私有云运维 |
-| 指南 | 228 | 工具对比、速查表、路线图/检查清单、学习路径与心智模型、主题入口、Windows 系统操作、PowerShell 概念、Vim 系列、快捷键与跨平台对照,以及恢复 Runbook、公开事故复盘、复盘索引、技术选型决策地图、速查表索引、快捷键总览和平台生命周期矩阵;学习路径覆盖 21 条领域路径、4 条岗位路径和 19 个心智模型,并串联教程分支的 47 个故障演练,覆盖选型、上线检查、性能排查、可观测性、容器安全、CI/CD 成熟度、SRE 值班、迁移、成本、事故响应、AI 基础设施、RAG、GPU 集群、数据工程、编程语言与测试质量 |
+| 指南 | 228 | 工具对比、速查表、路线图/检查清单、学习路径与心智模型、主题入口、Windows 系统操作、PowerShell 概念、Vim 系列、快捷键与跨平台对照,以及恢复 Runbook、公开事故复盘、复盘索引、技术选型决策地图、速查表索引、快捷键总览和平台生命周期矩阵;学习路径覆盖 21 条学习路径、4 条岗位路径和 19 个心智模型,并串联教程分支的 47 个故障演练,覆盖选型、上线检查、性能排查、可观测性、容器安全、CI/CD 成熟度、SRE 值班、迁移、成本、事故响应、AI 基础设施、RAG、GPU 集群、数据工程、编程语言与测试质量 |
 | 中间件 | 81 | Elasticsearch/OpenSearch/Logstash/Kibana/Filebeat/Vector、Kafka/ZooKeeper/Schema Registry/ksqlDB/RabbitMQ、Nginx/HAProxy/Keepalived/Keycloak、Nexus/JFrog、PostgreSQL/PgBouncer/ProxySQL/MySQL Router,以及 MQTT、Nacos/Apollo、Temporal/Airflow、Qdrant/Milvus、Valkey/KeyDB,以及 RocketMQ/Dubbo/ShardingSphere/Seata/Canal/Arthas 等 Java 生态中间件;补充 MinIO/Harbor、Consul/etcd、Pulsar/NATS JetStream、DolphinScheduler/XXL-JOB、Vespa/FAISS |
 | 教程 | 102 | 迁移与升级(MySQL→PostgreSQL、Elasticsearch→OpenSearch、Prometheus→VictoriaMetrics、VM/Compose→Kubernetes 等)、搭建实战(Argo Workflows、Tekton、Flux、Gatekeeper、Falco、OpenBao、Temporal、Airflow、ClickHouse、StarRocks、MinIO、Ceph 等),以及 47 个本地故障演练(磁盘满/inode/CPU/网络/K8s/MySQL/PostgreSQL/Kafka/Redis/OOM/镜像/证书/Helm/etcd/K8s 升级/数据库切换/区域故障,以及安全检测/Web 靶场/K8s 安全/mTLS/SIEM/事件响应/云 VPC/对象存储/托管 K8s/Serverless/云成本/云迁移等专项) |
 | AI 与 MLOps | 146 | GPU 监控与容器运行时、CUDA/NCCL、Ollama/vLLM/SGLang/TGI/TensorRT-LLM 推理、torchrun/DeepSpeed/Ray/Megatron 训练、PEFT/TRL/Axolotl/Unsloth 微调、LangChain/LlamaIndex/RAGFlow/Dify 应用、MLflow/DVC/W&B/Langfuse 实验与可观测性,以及 Ragas/DeepEval/Guardrails/Llama Guard/promptfoo/Inspect AI/garak/LangSmith 评估与红队、LangGraph/CrewAI/AutoGen/MCP/DSPy/Pydantic AI/smolagents/OpenAI Agents SDK/A2A Agent、GraphRAG/reranker/Milvus 运维、推理调优/量化/投机解码、Weaviate/Chroma 运维、Triton/Ray Serve/Slurm/模型注册,以及 GPU Xid、NCCL 卡死、vLLM OOM、模型加载失败、推理延迟、Ray 调度、训练 loss 异常、checkpoint 损坏、分布式训练卡死、GPU 节点生命周期、RAG 召回质量、embedding 迁移、Agent 运行时观测和推理自动扩缩容等运行态排障 |
