@@ -42,6 +42,12 @@
     "repadmin",
     "dcdiag"
   ],
+  "agent-and-mcp-defense": [
+    "mcp安全",
+    "agent安全",
+    "agent 安全",
+    "mcp 安全"
+  ],
   "agent-memory": [
     "agent 记忆",
     "记忆"
@@ -51,6 +57,10 @@
     "agent trace",
     "tool calls",
     "agent 可观测"
+  ],
+  "agentic-evals": [
+    "agent评测",
+    "agent 评测"
   ],
   "aggregate-functions": [
     "聚合函数",
@@ -62,9 +72,74 @@
     "聚合错误",
     "only_full_group_by"
   ],
+  "ai-attack-defense-overview": [
+    "ai攻击防御",
+    "ai 防御",
+    "ai攻击"
+  ],
+  "ai-audit-and-assurance": [
+    "ai审计",
+    "ai保证",
+    "ai assurance"
+  ],
+  "ai-incident-landscape": [
+    "ai事故",
+    "ai事件",
+    "ai incident"
+  ],
+  "ai-incident-reporting": [
+    "ai事件报告",
+    "严重事件报告"
+  ],
   "ai-llm-observability": [
     "LLM 可观测性",
     "AI 监控"
+  ],
+  "ai-management-system": [
+    "ai治理体系",
+    "ai管理"
+  ],
+  "ai-powered-attack-defense": [
+    "ai赋能攻击",
+    "ai网络攻击",
+    "ai 攻击"
+  ],
+  "ai-risk-taxonomy": [
+    "ai风险",
+    "风险分类",
+    "ai风险分类"
+  ],
+  "ai-safety-2027-landscape": [
+    "ai安全2027",
+    "ai时间线",
+    "2027 ai安全"
+  ],
+  "ai-safety-glossary": [
+    "ai安全术语",
+    "ai术语"
+  ],
+  "ai-safety-overview": [
+    "ai安全",
+    "ai 安全",
+    "ai safety",
+    "ai security overview"
+  ],
+  "ai-safety-roles": [
+    "ai安全角色",
+    "ai治理角色"
+  ],
+  "ai-security-monitoring-response": [
+    "ai监控",
+    "ai安全运营",
+    "ai soc"
+  ],
+  "ai-supply-chain-defense": [
+    "ai供应链",
+    "ai供应链安全"
+  ],
+  "ai-threat-modeling": [
+    "ai威胁建模",
+    "ai 威胁建模"
   ],
   "airflow": [
     "调度平台",
@@ -93,6 +168,11 @@
   "ansible": [
     "配置管理",
     "playbook"
+  ],
+  "anthropic-rsp": [
+    "rsp",
+    "负责任扩展政策",
+    "asl"
   ],
   "argo-rollouts": [
     "渐进式发布",
@@ -183,6 +263,11 @@
     "k8s 网络",
     "cni"
   ],
+  "capability-thresholds": [
+    "能力阈值",
+    "capability threshold",
+    "ccl"
+  ],
   "cdc-ingestion": [
     "cdc",
     "debezium",
@@ -214,6 +299,12 @@
     "resume training",
     "checkpoint 损坏",
     "断点损坏"
+  ],
+  "china-ai-governance": [
+    "tc260",
+    "人工智能安全治理框架",
+    "生成式ai办法",
+    "ai备案"
   ],
   "china-mlps": [
     "等保",
@@ -418,6 +509,10 @@
     "端到端",
     "e2e"
   ],
+  "dangerous-capability-evals": [
+    "危险能力评测",
+    "危险能力评估"
+  ],
   "dashboard-design": [
     "仪表盘设计",
     "Grafana 仪表盘"
@@ -470,6 +565,16 @@
   "deepeval": [
     "deepeval",
     "评估"
+  ],
+  "deepfake-and-social-engineering-defense": [
+    "深伪",
+    "深度伪造",
+    "ai诈骗",
+    "社工"
+  ],
+  "deepmind-frontier-safety-framework": [
+    "fsf",
+    "frontier safety framework"
   ],
   "deepspeed": [
     "deepspeed",
@@ -565,6 +670,11 @@
     "目录大小",
     "磁盘占用"
   ],
+  "dual-use-and-disclosure": [
+    "漏洞披露",
+    "ai漏洞披露",
+    "双重用途"
+  ],
   "elasticsearch": [
     "es",
     "全文搜索"
@@ -598,6 +708,21 @@
   "ethernet": [
     "以太网",
     "ethernet"
+  ],
+  "eu-ai-act": [
+    "eu ai act",
+    "欧盟ai法案",
+    "ai法案",
+    "ai act"
+  ],
+  "eval-awareness": [
+    "评测感知",
+    "evaluation awareness",
+    "情境感知"
+  ],
+  "eval-methodology": [
+    "评测方法",
+    "eval methodology"
   ],
   "exactly-once": [
     "精确一次",
@@ -732,6 +857,16 @@
   "frontend-rum": [
     "RUM",
     "前端监控"
+  ],
+  "frontier-safety-commitments": [
+    "前沿安全承诺",
+    "首尔承诺",
+    "布莱切利"
+  ],
+  "frontier-safety-frameworks": [
+    "前沿安全框架",
+    "frontier safety",
+    "rsp pf fsf"
   ],
   "fsdp": [
     "fsdp",
@@ -979,6 +1114,11 @@
     "防火墙",
     "nat"
   ],
+  "iso-42001": [
+    "iso 42001",
+    "iso/iec 42001",
+    "ai管理体系"
+  ],
   "istio": [
     "服务网格",
     "service mesh"
@@ -986,6 +1126,11 @@
   "jacoco": [
     "覆盖率",
     "java 覆盖率"
+  ],
+  "jailbreak-and-guardrails": [
+    "越狱",
+    "jailbreak",
+    "越狱与护栏"
   ],
   "java-jdk": [
     "openjdk",
@@ -1394,6 +1539,11 @@
     "nftables",
     "防火墙"
   ],
+  "nist-ai-rmf": [
+    "nist ai rmf",
+    "ai rmf",
+    "ai 600-1"
+  ],
   "nmap": [
     "端口扫描",
     "网络扫描"
@@ -1462,6 +1612,11 @@
   "openai-agents-sdk": [
     "openai agents",
     "agent sdk"
+  ],
+  "openai-preparedness-framework": [
+    "preparedness framework",
+    "pf",
+    "准备度框架"
   ],
   "opensearch": [
     "os"
@@ -1612,6 +1767,10 @@
     "动画",
     "切换"
   ],
+  "predeployment-testing": [
+    "发布前测试",
+    "发布前评估"
+  ],
   "private-cloud-architecture": [
     "私有云架构",
     "private cloud"
@@ -1652,6 +1811,10 @@
   "prompt-injection": [
     "提示注入",
     "prompt injection"
+  ],
+  "prompt-injection-defense": [
+    "提示注入防御",
+    "prompt injection defense"
   ],
   "promptfoo": [
     "promptfoo",
@@ -1812,6 +1975,11 @@
     "ripgrep",
     "快速搜索"
   ],
+  "risk-reports-and-system-cards": [
+    "系统卡",
+    "system card",
+    "风险报告"
+  ],
   "robocopy": [
     "windows 复制",
     "文件同步"
@@ -1866,10 +2034,20 @@
     "borrow checker",
     "所有权"
   ],
+  "safety-cases": [
+    "安全论证",
+    "safety case"
+  ],
   "sample-database": [
     "示例库",
     "练习库",
     "sql_tutorial"
+  ],
+  "sandbagging-and-gaming": [
+    "sandbagging",
+    "放水",
+    "奖励作弊",
+    "刷榜"
   ],
   "scp": [
     "sftp",
@@ -2123,9 +2301,20 @@
     "tgi",
     "text generation inference"
   ],
+  "third-party-evaluation": [
+    "第三方评测",
+    "第三方评估",
+    "aisi",
+    "metr",
+    "apollo"
+  ],
   "three-pillars": [
     "三大支柱",
     "metrics logs traces"
+  ],
+  "time-horizon-evals": [
+    "任务时长",
+    "time horizon"
   ],
   "tls-cheatsheet": [
     "tls 速查",
@@ -2203,6 +2392,12 @@
   "update": [
     "更新",
     "update"
+  ],
+  "us-ai-regulation": [
+    "sb 53",
+    "raise act",
+    "aisma",
+    "美国ai监管"
   ],
   "vault": [
     "密钥管理",

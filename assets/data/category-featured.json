@@ -873,5 +873,30 @@
     "frontend-rum",
     "kubernetes-observability",
     "ai-llm-observability"
+  ],
+  "aisafety/fundamentals": [
+    "ai-safety-overview",
+    "ai-threat-modeling",
+    "ai-safety-2027-landscape"
+  ],
+  "aisafety/frontier-frameworks": [
+    "frontier-safety-frameworks",
+    "anthropic-rsp",
+    "capability-thresholds"
+  ],
+  "aisafety/evaluations": [
+    "dangerous-capability-evals",
+    "eval-awareness",
+    "third-party-evaluation"
+  ],
+  "aisafety/governance": [
+    "eu-ai-act",
+    "china-ai-governance",
+    "ai-incident-reporting"
+  ],
+  "aisafety/attack-defense": [
+    "ai-attack-defense-overview",
+    "prompt-injection-defense",
+    "agent-and-mcp-defense"
   ]
 }
