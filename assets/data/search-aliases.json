@@ -48,15 +48,33 @@
     "agent 安全",
     "mcp 安全"
   ],
+  "agent-identity-permissions": [
+    "agent身份",
+    "agent权限",
+    "非人类身份"
+  ],
   "agent-memory": [
     "agent 记忆",
     "记忆"
+  ],
+  "agent-memory-poisoning": [
+    "记忆投毒",
+    "agent记忆投毒",
+    "memory poisoning"
+  ],
+  "agent-runtime-monitoring": [
+    "agent监控",
+    "agent运行时监控"
   ],
   "agent-runtime-observability": [
     "agent observability",
     "agent trace",
     "tool calls",
     "agent 可观测"
+  ],
+  "agent-sandboxing": [
+    "agent沙箱",
+    "代码执行隔离"
   ],
   "agentic-evals": [
     "agent评测",
@@ -82,6 +100,31 @@
     "ai保证",
     "ai assurance"
   ],
+  "ai-autonomy-and-human-oversight": [
+    "人类监督",
+    "自动化偏见",
+    "human oversight"
+  ],
+  "ai-bom": [
+    "aibom",
+    "ai物料清单",
+    "ai bom"
+  ],
+  "ai-child-safety": [
+    "未成年人安全",
+    "儿童安全",
+    "csam"
+  ],
+  "ai-companion-and-mental-health": [
+    "ai陪伴",
+    "心理健康",
+    "ai companion"
+  ],
+  "ai-control": [
+    "ai控制",
+    "ai control",
+    "ai控制协议"
+  ],
   "ai-incident-landscape": [
     "ai事故",
     "ai事件",
@@ -91,6 +134,10 @@
     "ai事件报告",
     "严重事件报告"
   ],
+  "ai-incident-response": [
+    "ai事件响应",
+    "ai应急响应"
+  ],
   "ai-llm-observability": [
     "LLM 可观测性",
     "AI 监控"
@@ -99,10 +146,29 @@
     "ai治理体系",
     "ai管理"
   ],
+  "ai-monitoring-and-detection": [
+    "ai检测",
+    "ai异常检测"
+  ],
   "ai-powered-attack-defense": [
     "ai赋能攻击",
     "ai网络攻击",
     "ai 攻击"
+  ],
+  "ai-privacy-and-pii": [
+    "ai隐私",
+    "pii",
+    "个人信息保护"
+  ],
+  "ai-red-teaming-method": [
+    "ai红队",
+    "红队方法",
+    "red teaming method"
+  ],
+  "ai-redteam-tooling": [
+    "红队工具",
+    "红队工具链",
+    "pyrit"
   ],
   "ai-risk-taxonomy": [
     "ai风险",
@@ -118,6 +184,10 @@
     "ai安全术语",
     "ai术语"
   ],
+  "ai-safety-metrics": [
+    "ai安全指标",
+    "ai安全度量"
+  ],
   "ai-safety-overview": [
     "ai安全",
     "ai 安全",
@@ -128,18 +198,42 @@
     "ai安全角色",
     "ai治理角色"
   ],
+  "ai-safety-testing-ci": [
+    "ai安全测试",
+    "ai安全ci",
+    "安全测试门禁"
+  ],
+  "ai-safety-tooling-map": [
+    "ai安全工具",
+    "ai安全工具全景"
+  ],
+  "ai-safety-training-culture": [
+    "ai安全培训",
+    "上报文化"
+  ],
   "ai-security-monitoring-response": [
     "ai监控",
     "ai安全运营",
     "ai soc"
   ],
+  "ai-security-operations": [
+    "ai安全运营中心"
+  ],
   "ai-supply-chain-defense": [
     "ai供应链",
     "ai供应链安全"
   ],
+  "ai-supply-chain-security": [
+    "ai 供应链"
+  ],
   "ai-threat-modeling": [
     "ai威胁建模",
     "ai 威胁建模"
+  ],
+  "ai-vulnerability-management": [
+    "ai漏洞管理",
+    "aivss",
+    "ai漏洞评分"
   ],
   "airflow": [
     "调度平台",
@@ -152,6 +246,11 @@
   "alertmanager-route": [
     "alertmanager",
     "告警路由"
+  ],
+  "alignment-basics": [
+    "对齐",
+    "对齐基础",
+    "alignment"
   ],
   "aliyun-ecs": [
     "ecs",
@@ -251,6 +350,11 @@
     "浏览器 agent",
     "browser agent"
   ],
+  "browser-and-computer-use-security": [
+    "浏览器agent安全",
+    "computer use安全",
+    "浏览器安全"
+  ],
   "build-index": [
     "搭建教程",
     "build index"
@@ -267,6 +371,11 @@
     "能力阈值",
     "capability threshold",
     "ccl"
+  ],
+  "cbrn-misuse": [
+    "cbrn",
+    "生化滥用",
+    "生物安全"
   ],
   "cdc-ingestion": [
     "cdc",
@@ -293,6 +402,11 @@
   "certutil": [
     "证书",
     "certificate"
+  ],
+  "chain-of-thought-monitoring": [
+    "思维链监控",
+    "cot监控",
+    "cot monitorability"
   ],
   "checkpoint-corruption": [
     "checkpoint",
@@ -457,6 +571,11 @@
     "consul",
     "服务发现"
   ],
+  "containment-sandboxing": [
+    "研发隔离",
+    "containment",
+    "前沿研发隔离"
+  ],
   "context-deadline-exceeded": [
     "超时",
     "deadline"
@@ -505,6 +624,10 @@
     "http 请求",
     "接口调试"
   ],
+  "cyber-offense-ai": [
+    "ai网络攻防",
+    "ai cyber"
+  ],
   "cypress": [
     "端到端",
     "e2e"
@@ -542,6 +665,11 @@
     "数据平台sre",
     "数据运维"
   ],
+  "data-poisoning": [
+    "数据投毒",
+    "后门",
+    "data poisoning"
+  ],
   "data-quality-dimensions": [
     "数据质量",
     "质量维度"
@@ -562,9 +690,19 @@
     "dcgm",
     "gpu 监控"
   ],
+  "deceptive-alignment": [
+    "欺骗性对齐",
+    "deceptive alignment",
+    "scheming"
+  ],
   "deepeval": [
     "deepeval",
     "评估"
+  ],
+  "deepfake-and-provenance": [
+    "内容溯源",
+    "c2pa",
+    "深伪溯源"
   ],
   "deepfake-and-social-engineering-defense": [
     "深伪",
@@ -1053,6 +1191,12 @@
     "索引",
     "index"
   ],
+  "indirect-injection-and-exfiltration": [
+    "间接提示注入",
+    "间接注入",
+    "数据外泄",
+    "exfiltration"
+  ],
   "inference-autoscaling": [
     "inference autoscaling",
     "hpa",
@@ -1089,6 +1233,12 @@
   ],
   "installer": [
     "pkg安装"
+  ],
+  "interpretability-for-safety": [
+    "可解释性",
+    "interpretability",
+    "稀疏自编码器",
+    "sae"
   ],
   "iostat": [
     "磁盘 io",
@@ -1352,6 +1502,11 @@
     "llm 评审",
     "llm as judge"
   ],
+  "llm-guardrails-architecture": [
+    "护栏架构",
+    "llm护栏",
+    "llm guardrails"
+  ],
   "lm-eval": [
     "lm eval",
     "模型评估"
@@ -1398,6 +1553,11 @@
   "manage-bde": [
     "bitlocker"
   ],
+  "manipulation-and-influence": [
+    "操纵",
+    "影响力行动",
+    "选举干预"
+  ],
   "markdownlint": [
     "markdown 检查"
   ],
@@ -1405,6 +1565,9 @@
     "model context protocol",
     "工具协议",
     "mcp"
+  ],
+  "mcp-security": [
+    "模型上下文协议安全"
   ],
   "mcp-server": [
     "mcp server",
@@ -1458,6 +1621,12 @@
     "模型卡",
     "model card"
   ],
+  "model-extraction-and-watermarking": [
+    "模型窃取",
+    "模型提取",
+    "模型水印",
+    "model extraction"
+  ],
   "model-load-failed": [
     "model load",
     "safetensors",
@@ -1465,9 +1634,19 @@
     "模型加载失败",
     "load failed"
   ],
+  "model-provenance-signing": [
+    "模型签名",
+    "模型溯源",
+    "model provenance"
+  ],
   "model-registry": [
     "模型注册",
     "model registry"
+  ],
+  "model-weights-security": [
+    "模型权重安全",
+    "权重保护",
+    "model weights"
   ],
   "mongodb-connection-failed": [
     "mongodb 连接失败"
@@ -1475,6 +1654,10 @@
   "mount": [
     "挂载",
     "文件系统挂载"
+  ],
+  "multi-agent-security": [
+    "多agent安全",
+    "multi-agent security"
   ],
   "multimodal-rag": [
     "多模态 rag",
@@ -1609,6 +1792,11 @@
     "内存溢出",
     "被杀"
   ],
+  "open-weight-model-risk": [
+    "开放权重",
+    "开放权重模型",
+    "open weight"
+  ],
   "openai-agents-sdk": [
     "openai agents",
     "agent sdk"
@@ -1661,9 +1849,19 @@
   "otel-sdk": [
     "OTel SDK"
   ],
+  "owasp-agentic-top10": [
+    "owasp agentic",
+    "agentic top10",
+    "asi top10"
+  ],
   "owasp-llm-top10": [
     "owasp llm",
     "llm 安全"
+  ],
+  "owasp-llm-top10-2026": [
+    "owasp llm 2026",
+    "llm top10 2026",
+    "owasp llm top 10 2026"
   ],
   "owasp-top10": [
     "owasp",
@@ -1916,6 +2114,11 @@
     "idrac",
     "dell"
   ],
+  "rag-and-retrieval-security": [
+    "rag安全",
+    "检索安全",
+    "检索增强安全"
+  ],
   "rag-retrieval-quality-incident": [
     "rag quality",
     "retrieval",
@@ -1970,6 +2173,10 @@
   "rest-assured": [
     "rest assured",
     "java 接口测试"
+  ],
+  "reward-hacking": [
+    "reward hacking",
+    "规格博弈"
   ],
   "rg": [
     "ripgrep",
@@ -2048,6 +2255,10 @@
     "放水",
     "奖励作弊",
     "刷榜"
+  ],
+  "scalable-oversight": [
+    "可扩展监督",
+    "scalable oversight"
   ],
   "scp": [
     "sftp",
@@ -2257,6 +2468,10 @@
     "外键",
     "主键"
   ],
+  "tabletop-exercises-ai": [
+    "ai桌面演练",
+    "桌面演练"
+  ],
   "tar": [
     "压缩归档",
     "打包"
@@ -2301,6 +2516,10 @@
     "tgi",
     "text generation inference"
   ],
+  "third-party-ai-risk": [
+    "第三方ai风险",
+    "ai供应商风险"
+  ],
   "third-party-evaluation": [
     "第三方评测",
     "第三方评估",
@@ -2327,6 +2546,10 @@
   "tool-calling": [
     "工具调用",
     "function calling"
+  ],
+  "tool-use-security": [
+    "工具调用安全",
+    "工具安全"
   ],
   "top": [
     "进程监控",

@@ -2,7 +2,7 @@
 
 Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 数据工程 / 编程语言 / 可观测性 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / AI 安全 / Office / SQL / 测试与质量 二十一分支速查栈。支持多分支切换,新增分支不需要改代码。
 
-当前版本:`v4.0.0`([Release Notes](https://github.com/dos2un1x/command-hub/releases/tag/v4.0.0))。全站 21 个分支、180 个分类、2,822 个内容页。
+当前版本:`v4.0.0`([Release Notes](https://github.com/dos2un1x/command-hub/releases/tag/v4.0.0))。全站 21 个分支、186 个分类、2,870 个内容页。
 
 ## 快速开始
 
@@ -92,7 +92,7 @@ public/  public.zip        发布暂存与打包产物(gitignore,由 npm run pac
 - 公开事故复盘:指南分支收录 AWS S3 2017、GitLab 2017、GitHub 2018、Cloudflare 2019/2020、CircleCI 2023、Slack 2021、Datadog 2023、Roblox 2021、Facebook 2021、Google Cloud 2019、AWS Kinesis 2020 共 12 篇摘要与检查清单,事实以原始报告为准;`public-postmortem-index` 按根因分组,把事故、教训和对应 Runbook 串起来。
 - 精确错误页:排障分支覆盖 `x509`、`connection reset`、`context deadline exceeded`、`i/o timeout`、`TLS handshake timeout` 等精确报错;Windows/macOS 排障单独成类。
 - 企业运维:Windows 侧新增 WinRM、GPO 诊断、AD 复制排障、Defender/Intune;macOS 侧新增 MDM、FileVault、钥匙串,覆盖注册、策略下发、复制健康和凭据管理。
-- 读完自测:全部 2,822 个页面在页尾有 3 道自测题,答案折叠;`/review.html` 从全站 8,465 道题中抽题,支持按分支筛选、只练错题、连续答对两次移出随机池、每日一题和掌握进度。
+- 读完自测:全部 2,870 个页面在页尾有 3 道自测题,答案折叠;`/review.html` 从全站 8,609 道题中抽题,支持按分支筛选、只练错题、连续答对两次移出随机池、每日一题和掌握进度。
 - 版本与生命周期:指南分支的 `version-eol-matrix` 集中记录 Kubernetes、AI 推理与中间件的当前版本、EOL/归档状态和迁移建议;`npm run freshness` 负责检查这些页面的最后核对日期。该页的表格由 `assets/data/version-eol.json` 生成,`npm run version-table:check` 校验源数据与页面一致。
 - 主题入口:指南分支新增 `nginx-hub`、`kafka-hub`、`postgres-hub`、`mysql-hub`、`redis-hub`、`security-hub`、`cloud-hub`、`data-engineering-hub`、`programming-hub`、`observability-hub`,把跨分支的命令、排障、教程、恢复手册和选型页集中到一个入口;`cloud-equivalence` 对照 AWS/Azure/GCP/阿里云/腾讯云/华为云的常用服务,`common-ports` 收常用端口与防火墙注意项。
 - 结构化速查:`error-code-index` 增加 HTTP、Linux errno、MySQL 与 PostgreSQL 错误码表,数据在 `assets/data/error-codes.json`;`cloud-equivalence`、`common-ports` 与主题 Hub 由 `assets/data/*.json` 生成,`npm run data-pages:check` 校验一致性;版本表与错误码表分别用 `npm run version-table:check`、`npm run error-codes:check` 校验。
@@ -225,15 +225,21 @@ public/  public.zip        发布暂存与打包产物(gitignore,由 npm run pac
 
 ## AI 安全
 
-新分支 `aisafety` 第一辑收录 40 篇 AI 安全内容,分 5 个分类:
+新分支 `aisafety` 收录 88 篇 AI 安全内容,分 11 个分类:
 
 - **基础与风险全景**:safety/security/governance 边界、风险分类、AI 威胁建模、事故案例、角色、术语表、2027 时间线、漏洞披露边界。
 - **前沿安全框架**:RSP、Preparedness Framework、FSF 对比,能力阈值、安全论证、风险报告与系统卡、国际承诺。
 - **能力评测与红线**:危险能力评测、评测方法学、评测感知、放水与刷榜、第三方评测、任务时长评测、Agent 评测与发布前测试。
 - **治理、法规与标准**:EU AI Act、中国 TC260 框架 3.0 与备案、美国联邦与州法、NIST AI RMF、ISO/IEC 42001、AI 治理体系、审计保证与事件报告。
 - **AI 攻击防御**:防御全景、提示注入防御、越狱与护栏、Agent 与 MCP 防御、AI 供应链防御、AI 赋能攻击防御、深伪与社工防御、检测监控与响应。
+- **对齐、可解释与失控**:对齐基础、奖励作弊、可扩展监督、欺骗性对齐、AI 控制、可解释性、思维链监控与前沿研发隔离。
+- **LLM 应用安全与红队**:OWASP LLM Top 10 2026、间接注入与外泄、护栏架构、红队方法与工具、AI 漏洞管理、RAG 与浏览器/Computer Use 安全。
+- **Agent 与 MCP 安全**:OWASP Agentic Top 10、身份权限、MCP 安全、工具调用、记忆投毒、沙箱、运行时监控与多 Agent。
+- **AI 供应链与模型资产**:供应链信任链、模型权重保护、AIBOM、溯源签名、数据投毒、开放权重、第三方风险与模型提取。
+- **风险场景与防护**:CBRN、AI 赋能网络攻防、操纵与影响力、深伪与溯源、隐私、未成年人、陪伴与人类控制。
+- **安全运营与响应**:SOC for AI、事件响应、监控检测、度量、CI 测试、桌面演练、培训文化与工具全景。
 
-配套 `ai-safety-hub`、`ai-safety-learning-path` 与 `ai-safety-mental-model`。页面以一手来源为准并标注“截至 2026-12”,工具命令链接到 `ai` 分支现有页;第二辑(对齐与控制、LLM 应用安全与红队、Agent 与 MCP 安全、供应链与模型资产、风险场景、安全运营,48 页)规划中。
+配套 `ai-safety-hub`、`ai-safety-learning-path` 与 `ai-safety-mental-model`。页面以一手来源为准并标注“截至 2026-12”,工具命令链接到 `ai` 分支现有页;第一辑(前 5 类 40 页)先上线,第二辑(后 6 类 48 页)随后补齐。
 
 ## 贪吃蛇小游戏
 
@@ -368,7 +374,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 标题与描述的文本处理在 `scripts/lib/seo.mjs`,页面级参数在 `scripts/build.mjs` 的渲染段集中生成,不再使用模板拼接。
 `list.html`、`snake.html`、`tetris.html`、`404.html` 均为 `noindex,follow`。
 
-当前构建规模:3,031 个 HTML、2,822 个内容页、sitemap 3,026 条、站内链接 149,155 条(校验零 404)。
+当前构建规模:3,085 个 HTML、2,870 个内容页、sitemap 3,080 条、站内链接 152,016 条(校验零 404)。
 
 ## 二级分类(Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 数据工程 / 编程语言 / 可观测性 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / AI 安全 / Office / SQL / 测试与质量)
 
@@ -396,7 +402,7 @@ npm run package        # verify + 暂存 public/ + 打包 public.zip(可直接�
 - `command/middleware/categories.json`:11 个分类、81 条
 - `command/tutorial/categories.json`:3 个分类、102 条
 - `command/ai/categories.json`:7 个分类、146 条
-- `command/aisafety/categories.json`:5 个分类、40 条
+- `command/aisafety/categories.json`:11 个分类、88 条
 - `command/office/categories.json`:6 个分类、45 条
 - `command/sql/categories.json`:7 个分类、44 条
 - `command/testing/categories.json`:6 个分类、20 条
@@ -600,7 +606,7 @@ npm run test:visits-api      # SQLite + MySQL 5.7 两套 Docker 集成测试
 | 中间件 | 81 | Elasticsearch/OpenSearch/Logstash/Kibana/Filebeat/Vector、Kafka/ZooKeeper/Schema Registry/ksqlDB/RabbitMQ、Nginx/HAProxy/Keepalived/Keycloak、Nexus/JFrog、PostgreSQL/PgBouncer/ProxySQL/MySQL Router,以及 MQTT、Nacos/Apollo、Temporal/Airflow、Qdrant/Milvus、Valkey/KeyDB,以及 RocketMQ/Dubbo/ShardingSphere/Seata/Canal/Arthas 等 Java 生态中间件;补充 MinIO/Harbor、Consul/etcd、Pulsar/NATS JetStream、DolphinScheduler/XXL-JOB、Vespa/FAISS |
 | 教程 | 102 | 迁移与升级(MySQL→PostgreSQL、Elasticsearch→OpenSearch、Prometheus→VictoriaMetrics、VM/Compose→Kubernetes 等)、搭建实战(Argo Workflows、Tekton、Flux、Gatekeeper、Falco、OpenBao、Temporal、Airflow、ClickHouse、StarRocks、MinIO、Ceph 等),以及 47 个本地故障演练(磁盘满/inode/CPU/网络/K8s/MySQL/PostgreSQL/Kafka/Redis/OOM/镜像/证书/Helm/etcd/K8s 升级/数据库切换/区域故障,以及安全检测/Web 靶场/K8s 安全/mTLS/SIEM/事件响应/云 VPC/对象存储/托管 K8s/Serverless/云成本/云迁移等专项) |
 | AI 与 MLOps | 146 | GPU 监控与容器运行时、CUDA/NCCL、Ollama/vLLM/SGLang/TGI/TensorRT-LLM 推理、torchrun/DeepSpeed/Ray/Megatron 训练、PEFT/TRL/Axolotl/Unsloth 微调、LangChain/LlamaIndex/RAGFlow/Dify 应用、MLflow/DVC/W&B/Langfuse 实验与可观测性,以及 Ragas/DeepEval/Guardrails/Llama Guard/promptfoo/Inspect AI/garak/LangSmith 评估与红队、LangGraph/CrewAI/AutoGen/MCP/DSPy/Pydantic AI/smolagents/OpenAI Agents SDK/A2A Agent、GraphRAG/reranker/Milvus 运维、推理调优/量化/投机解码、Weaviate/Chroma 运维、Triton/Ray Serve/Slurm/模型注册,以及 GPU Xid、NCCL 卡死、vLLM OOM、模型加载失败、推理延迟、Ray 调度、训练 loss 异常、checkpoint 损坏、分布式训练卡死、GPU 节点生命周期、RAG 召回质量、embedding 迁移、Agent 运行时观测和推理自动扩缩容等运行态排障 |
-| AI 安全 | 40 | 第一辑 5 个分类：基础与风险全景、前沿安全框架、能力评测与红线、治理法规与标准、AI 攻击防御；每页含检查表/模板、3 道自测与一手参考，配套 `ai-safety-hub`、AI 安全学习路径与心智模型 |
+| AI 安全 | 88 | 11 个分类：基础与风险全景、前沿安全框架、能力评测与红线、治理法规与标准、AI 攻击防御、对齐与控制、LLM 应用安全与红队、Agent 与 MCP 安全、AI 供应链与模型资产、风险场景与防护、安全运营与响应；每页含检查表/模板、3 道自测与一手参考，配套 `ai-safety-hub`、AI 安全学习路径与心智模型 |
 | Office | 45 | Excel 快捷键、单元格与填充、排序筛选、条件格式、数据验证、冻结打印、图表;SUMIFS/IF/VLOOKUP/XLOOKUP/INDEX-MATCH/COUNTIFS/文本/日期函数;透视表、动态数组、Power Query;录制宏、VBA 语法、Range/Cells、循环、工作簿与错误处理;Word 快捷键、样式、目录、分节页眉、邮件合并、修订、域与通配符替换;PowerPoint 快捷键、母版与版式、新建/动画/演讲者视图/导出;Excel Power Pivot、模拟分析、仪表盘;Word 页眉页脚、表格、表单 |
 | SQL | 44 | 零基础入门:数据库/表/行/列/主键、MySQL 8 安装、`sql_tutorial` 五表练习库、SELECT/WHERE/ORDER BY/LIMIT/DISTINCT、COUNT/SUM/AVG/GROUP BY/HAVING、INNER/LEFT/RIGHT/CROSS JOIN、子查询/UNION、INSERT/UPDATE/DELETE、CREATE/ALTER TABLE、事务、索引与 EXPLAIN、窗口函数、CTE、日期字符串函数、SQL 注入防御与常见报错对照;进阶补充复杂 JOIN、窗口实战、查询优化、事务隔离、方言差异、数据建模、导入导出、报表项目、速查表与练习题 |
 | 测试与质量 | 20 | pytest、pytest fixture、JUnit 5、coverage.py、Postman/Newman、REST Assured、Supertest、Playwright、Cypress、Selenium、k6、JMeter、Locust、Testcontainers、Pact、WireMock、JaCoCo、flaky test 治理、CI 质量门禁与测试数据管理 |
@@ -848,7 +854,7 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 
 本站内容（除另有标注外）采用 [LICENSE](LICENSE) 的 MIT 许可，Copyright © 2026 dos2un1x。
 
-全站 2,822 页，按 21 个分支、180 个分类组织：
+全站 2,870 页，按 21 个分支、186 个分类组织：
 
 - Linux：874 页
 - Windows：103 页
@@ -867,7 +873,7 @@ Office 页面按“适用场景 → 核心操作/语法 → 示例 → 易错点
 - 中间件：81 页
 - 教程：102 页
 - AI 与 MLOps：146 页
-- AI 安全：40 页
+- AI 安全：88 页
 - Office：45 页
 - SQL：44 页
 - 测试与质量：20 页

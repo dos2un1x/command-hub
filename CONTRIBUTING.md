@@ -219,7 +219,7 @@ AI 页面按“补充说明 → 常用示例 → 易错点与排错”组织,每
 - `command/middleware/categories.json`:11 个分类、81 条
 - `command/tutorial/categories.json`:3 个分类、102 条
 - `command/ai/categories.json`:7 个分类、146 条
-- `command/aisafety/categories.json`:5 个分类、40 条
+- `command/aisafety/categories.json`:11 个分类、88 条
 - `command/office/categories.json`:6 个分类、45 条
 - `command/sql/categories.json`:7 个分类、44 条
 - `command/testing/categories.json`:6 个分类、20 条

@@ -898,5 +898,35 @@
     "ai-attack-defense-overview",
     "prompt-injection-defense",
     "agent-and-mcp-defense"
+  ],
+  "aisafety/alignment-control": [
+    "alignment-basics",
+    "deceptive-alignment",
+    "ai-control"
+  ],
+  "aisafety/llm-appsec": [
+    "owasp-llm-top10-2026",
+    "indirect-injection-and-exfiltration",
+    "ai-red-teaming-method"
+  ],
+  "aisafety/agent-security": [
+    "owasp-agentic-top10",
+    "mcp-security",
+    "agent-identity-permissions"
+  ],
+  "aisafety/supply-chain": [
+    "ai-supply-chain-security",
+    "model-weights-security",
+    "ai-bom"
+  ],
+  "aisafety/risk-domains": [
+    "cbrn-misuse",
+    "deepfake-and-provenance",
+    "ai-autonomy-and-human-oversight"
+  ],
+  "aisafety/operations": [
+    "ai-security-operations",
+    "ai-incident-response",
+    "ai-safety-tooling-map"
   ]
 }
