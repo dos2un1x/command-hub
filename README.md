@@ -2,7 +2,7 @@
 
 Linux / Windows / macOS / Kubernetes / DevOps / 排障 / 安全 / 云平台 / 数据工程 / 编程语言 / 可观测性 / 网络工程 / 虚拟化与私有云 / 指南 / 中间件 / 教程 / AI 与 MLOps / AI 安全 / Office / SQL / 测试与质量 二十一分支速查栈。支持多分支切换,新增分支不需要改代码。
 
-当前版本:`v4.0.0`([Release Notes](https://github.com/dos2un1x/command-hub/releases/tag/v4.0.0))。全站 21 个分支、186 个分类、2,870 个内容页。
+当前版本:`v4.0.1`([Release Notes](https://github.com/dos2un1x/command-hub/releases/tag/v4.0.1))。本版本新增 AI 安全分支 `aisafety`(11 个分类、88 页)与指南三件套。全站 21 个分支、186 个分类、2,870 个内容页。
 
 ## 快速开始
 
